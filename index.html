@@ -1,767 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head><script data-bard-client-injected="true">
-  document.addEventListener('input', (event) => {
-    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
-      const clonedDoc = document.cloneNode(true);
-      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
-      injectedScripts.forEach(el => el.remove());
-      window.parent.postMessage({
-        type: 'inlineEdit',
-        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
-      }, '*');
-    }
-  });
-</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
-function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
-r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
-
- MIT License
-
- Copyright (c) 2017-2023 W.Y.
-
- Permission is hereby granted, free of charge, to any person obtaining a copy
- of this software and associated documentation files (the "Software"), to deal
- in the Software without restriction, including without limitation the rights
- to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- copies of the Software, and to permit persons to whom the Software is
- furnished to do so, subject to the following conditions:
-
- The above copyright notice and this permission notice shall be included in
- all copies or substantial portions of the Software.
-
- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- SOFTWARE.
-
-*/
-function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
-function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
-function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
-function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
-var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
-function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
-function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
-function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
-function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
-return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
-function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
-function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
-c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
-function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
-function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
-function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
-function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
-function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
-function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
-d.lastIndex;b.push(e[0])}return b}
-function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
-{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
-function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
-function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
-function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
-f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
-function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
-h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
-marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
-function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
-function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
-document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
-})();</script><script data-bard-client-injected="true">
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
-
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
-      }
-    }
-  });
-
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
-function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
-
- Copyright The Closure Library Authors.
- SPDX-License-Identifier: Apache-2.0
-*/
-function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
-let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
-null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
-G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
-16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
-(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
-(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
-url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
-</script><script data-bard-client-injected="true">((function(modelInformation) {
-  const originalFetch = window.fetch;
-  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
-  let googleLlmBaseApiUrls = [
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
-  ];
-  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-    );
-  });
-  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-
-  const pendingFetchResolvers = {};
-  let nextPromiseId = 0;
-
-  function handleStringInput(input, optionsArgument) {
-    const actualUrl = input;
-    const fetchCallArgs = [actualUrl, optionsArgument];
-    const effectiveOptions = optionsArgument || {};
-    const bodyForApiKeyCheck = effectiveOptions.body;
-    const bodyForPostMessage = effectiveOptions.body;
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  function handleRequestInput(input, optionsArgument) {
-    const actualUrl = input.url;
-    const fetchCallArgs = [input, optionsArgument];
-    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (optionsArgument) {
-      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
-      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
-      if ('body' in optionsArgument) {
-        bodyForApiKeyCheck = optionsArgument.body;
-        bodyForPostMessage = optionsArgument.body;
-      } else {
-        bodyForApiKeyCheck = undefined;
-        bodyForPostMessage = input.body;
-      }
-    } else {
-      bodyForApiKeyCheck = undefined;
-      bodyForPostMessage = input.body;
-    }
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  window.fetch = function(input, optionsArgument) {
-    let actualUrl;
-    let fetchCallArgs;
-    let effectiveOptions = {};
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (typeof input === 'string') {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
-    } else if (input instanceof Request) {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
-    } else {
-      return originalFetch.apply(window, [input, optionsArgument]);
-    }
-
-    effectiveOptions.method = effectiveOptions.method || 'GET';
-    if (!effectiveOptions.headers) {
-      effectiveOptions.headers = new Headers();
-    }
-
-
-    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
-      let apiKeyIsNull = true;
-
-      const regex = new RegExp("models/([^:]+)");
-      const modelNameMatch = actualUrl.match(regex);
-      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
-
-
-      try {
-        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
-        const apiKeyParam = urlObject.searchParams.get('key');
-        if (apiKeyParam) {
-          apiKeyIsNull = false;
-        }
-      } catch (e) {
-        // Continue checks even if URL parsing fails
-      }
-
-      if (apiKeyIsNull && effectiveOptions.headers) {
-        const h = new Headers(effectiveOptions.headers);
-        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
-        if (apiKeyHeaderValue) {
-          apiKeyIsNull = false;
-          return originalFetch.apply(window, fetchCallArgs);
-        }
-      }
-
-      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
-        try {
-          const bodyData = JSON.parse(bodyForApiKeyCheck);
-          if (bodyData && bodyData.apiKey) {
-            apiKeyIsNull = false;
-            return originalFetch.apply(window, fetchCallArgs);
-          }
-        } catch (e) {
-          // Ignore JSON parsing errors
-        }
-      }
-
-      if(apiKeyIsNull) {
-        const promiseId = nextPromiseId++;
-        const promise = new Promise((resolve) => {
-          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
-            delete pendingFetchResolvers[promiseId];
-            resolve(resolvedResponse);
-          };
-        });
-
-        let serializedBodyForPostMessage;
-        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
-            serializedBodyForPostMessage = bodyForPostMessage;
-        } else if (bodyForPostMessage instanceof ReadableStream) {
-            serializedBodyForPostMessage = null;
-        } else {
-            try {
-                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
-            } catch (e) {
-                serializedBodyForPostMessage = null;
-            }
-        }
-
-        const messageOptions = {
-            method: effectiveOptions.method,
-            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
-            body: serializedBodyForPostMessage
-        };
-
-        window.parent.postMessage({
-          type: 'requestFetch',
-          url: actualUrl,
-          modelName: modelName,
-          options: messageOptions,
-          promiseId: promiseId,
-        }, '*');
-
-        return promise;
-      }
-      return originalFetch.apply(window, fetchCallArgs);
-    }
-    return originalFetch.apply(window, fetchCallArgs);
-  };
-
-  window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'resolveFetch') {
-      const { promiseId, response } = event.data;
-      if (pendingFetchResolvers[promiseId]) {
-        try {
-          const reconstructedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: new Headers(response.headers),
-          });
-          pendingFetchResolvers[promiseId](reconstructedResponse);
-        } catch (error) {
-          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
-        }
-      }
-    }
-  });
-
-}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
-  const OVERLAY_SELECTOR =
-    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
-
-  function isVisibleOverlay(element) {
-    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
-      return false;
-    }
-    if (window.getComputedStyle(element).visibility === 'hidden') {
-      return false;
-    }
-    for (let cur = element; cur; cur = cur.parentElement) {
-      if (window.getComputedStyle(cur).display === 'none') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function hasOpenOverlay() {
-    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
-    for (let i = 0; i < candidates.length; i++) {
-      if (isVisibleOverlay(candidates[i])) {
-        return true;
-      }
-    }
-    try {
-      if (document.querySelector('[popover]:popover-open')) {
-        return true;
-      }
-    } catch (e) {
-      // Ignore engines that do not support :popover-open.
-    }
-    return false;
-  }
-
-  function isNonEmptySearchInput(target) {
-    return (
-      Boolean(target) &&
-      target.tagName === 'INPUT' &&
-      typeof target.type === 'string' &&
-      target.type.toLowerCase() === 'search' &&
-      typeof target.value === 'string' &&
-      target.value.length > 0
-    );
-  }
-
-  function shouldIgnoreEscape(event) {
-    return (
-      event.key !== 'Escape' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.isComposing ||
-      event.repeat ||
-      event.keyCode === 229 ||
-      isNonEmptySearchInput(event.target)
-    );
-  }
-
-  let shouldIgnoreCaptureState = false;
-
-  window.addEventListener(
-    'keydown',
-    function(event) {
-      if (event.key === 'Escape') {
-        shouldIgnoreCaptureState =
-          hasOpenOverlay() || isNonEmptySearchInput(event.target);
-      }
-    },
-    {capture: true},
-  );
-
-  window.addEventListener('keydown', function(event) {
-    if (
-      shouldIgnoreEscape(event) ||
-      event.defaultPrevented ||
-      shouldIgnoreCaptureState
-    ) {
-      return;
-    }
-    const wasBlockedOnCapture = shouldIgnoreCaptureState;
-    queueMicrotask(function() {
-      if (event.defaultPrevented || wasBlockedOnCapture) {
-        return;
-      }
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({'type': 'escapeKey'}, '*');
-      }
-    });
-  });
-})();</script><script data-bard-client-injected="true">(function() {
-  function normalizeSlug(str) {
-    try {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^p{L}p{N}s_-]/gu, '')
-        .replace(/s+/g, '-');
-    } catch (e) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9s_-]/g, '')
-        .replace(/s+/g, '-');
-    }
-  }
-
-  function findTargetElement(hash) {
-    if (!hash || hash === '#') {
-      return null;
-    }
-    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
-    let decodedId = rawId;
-    try {
-      decodedId = decodeURIComponent(rawId);
-    } catch (e) {
-      // Ignore URI malformed errors.
-    }
-
-    // 1. Direct ID match (raw and decoded).
-    let target = document.getElementById(rawId) || document.getElementById(decodedId);
-    if (target) {
-      return target;
-    }
-
-    // 2. Name attribute match (<a name="...">).
-    try {
-      if (typeof CSS !== 'undefined' && CSS.escape) {
-        target =
-          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
-          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
-      } else {
-        const namedElements = document.getElementsByName(rawId);
-        if (namedElements && namedElements.length > 0) {
-          return namedElements[0];
-        }
-      }
-    } catch (e) {
-      // Ignore querySelector syntax errors.
-    }
-    if (target) {
-      return target;
-    }
-
-    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
-    const targetSlug = normalizeSlug(decodedId);
-    if (targetSlug) {
-      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-        if (normalizeSlug(heading.textContent || '') === targetSlug) {
-          return heading;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
-    if (!anchor) {
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    if (
-      !href ||
-      href.trim().toLowerCase().startsWith('javascript:') ||
-      anchor.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    // Check if the link is an in-page hash / anchor link.
-    if (href.startsWith('#')) {
-      event.preventDefault();
-      const targetElement = findTargetElement(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      return;
-    }
-
-    // Check if the URL has the same origin/pathname but with a hash.
-    try {
-      const url = new URL(anchor.href, window.location.href);
-      if (
-        url.hash &&
-        url.origin === window.location.origin &&
-        url.pathname === window.location.pathname
-      ) {
-        event.preventDefault();
-        const targetElement = findTargetElement(url.hash);
-        if (targetElement) {
-          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-        }
-        return;
-      }
-    } catch (e) {
-      // Fall through if URL parsing fails.
-    }
-
-    // For all external or full navigation links, prevent iframe-level navigation
-    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
-    // safely in a new tab/window.
-    if (anchor.target !== '_blank') {
-      event.preventDefault();
-      window.open(anchor.href, '_blank', 'noopener,noreferrer');
-    }
-  }, {capture: true});
-})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Another Asterion: Labyrinthine Space and the Architecture of Memory in Lorelei and the Laser Eyes</title>
 
-  <!-- Google Fonts: Antique Old-Style Serif Typography (No Handwriting Fonts) -->
+  <!-- Google Fonts: Antique Old-Style Serif Typography (Legible Book Serif, No Handwriting) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IM+Fell+English+SC&amp;family=IM+Fell+English:ital@0;1&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
@@ -776,8 +19,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       --cover-mid: #251e18;
       --paper-light: #dfd3b8;
       --paper-edge: #d2c2a1;
-      --ink: #241c15;
-      --ink-muted: #594b3d;
+      --ink: #1e1610;
+      --ink-muted: #554739;
       --oxblood: #9e1c24;
       --oxblood-bright: #b8222c;
     }
@@ -878,7 +121,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       background:
         radial-gradient(ellipse at 50% 24%, rgba(44, 35, 28, 0.72) 0%, rgba(11, 10, 9, 0.99) 74%),
         repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 32px);
-      padding: 3.6rem 1.25rem 1.5rem;
+      padding: 3.15rem 1.25rem 0.95rem;
+      scroll-margin-top: 0;
     }
 
     /* ===================================================================== */
@@ -886,7 +130,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* ===================================================================== */
     .notebook-outer-cover {
       position: relative;
-      width: min(1160px, calc(100vw - 4.25rem));
+      width: min(1260px, calc(100vw - 3.25rem));
       max-width: 100%;
       margin: 0 auto;
       padding: 10px 12px 11px;
@@ -955,7 +199,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         0 4px 16px rgba(0, 0, 0, 0.45);
     }
 
-    /* Aged Parchment / Rag Paper Surface (No Modern Graph Grid) */
+    /* Aged Parchment / Rag Paper Surface */
     .parchment-surface {
       background-color: var(--paper-light);
       background-image:
@@ -979,18 +223,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       pointer-events: none;
     }
 
-    /* Deep Realistic Curved Central Spine Gutter Shadow (Desktop) */
     .spine-crease {
       display: none;
     }
 
-    /* CRITICAL LAYOUT FIX: Strict Fixed Book Spread Height on Desktop */
     .notebook-spread {
       display: none;
       width: 100%;
       border-radius: 7px;
       overflow: hidden;
-      animation: pageFadeIn 0.38s ease forwards;
+      animation: pageFadeIn 0.36s ease forwards;
     }
     .notebook-spread.active {
       display: grid;
@@ -1023,16 +265,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       gap: 3px;
       background: #1e1813;
     }
+    .photo-grid-one {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
     .photo-grid-two {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-    }
-    .photo-grid-three {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    }
-    .photo-grid-four {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
     }
 
@@ -1050,14 +288,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     @media (max-width: 959px) {
       .photo-slot {
         aspect-ratio: 4 / 3;
-        min-height: 220px;
+        min-height: 240px;
       }
       .brass-clasp {
         display: none;
       }
     }
 
-    /* Desktop Strict Fixed Height & Two-Column Spread */
+    /* Desktop Strict Viewport-Fitted Two-Column Spread (No Internal Scrollbar Needed) */
     @media (min-width: 960px) {
       .spine-crease {
         display: block;
@@ -1082,7 +320,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
 
       .notebook-spread.active {
-        height: clamp(490px, calc(100vh - 148px), 680px);
+        height: clamp(515px, calc(100vh - 130px), 740px);
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: stretch;
       }
@@ -1091,9 +329,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         height: 100%;
         min-height: 0;
         overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(89, 75, 61, 0.35) transparent;
-        padding: clamp(1.1rem, 2.2vh, 1.75rem) clamp(1.75rem, 2.2vw, 2.4rem) clamp(0.85rem, 1.5vh, 1.2rem) clamp(1.5rem, 1.9vw, 2.1rem);
+        scrollbar-width: none;
+        padding: clamp(1.2rem, 2.4vh, 2.15rem) clamp(1.95rem, 2.6vw, 2.75rem) clamp(0.85rem, 1.5vh, 1.35rem) clamp(1.75rem, 2.3vw, 2.5rem);
+      }
+      .page-left::-webkit-scrollbar,
+      .page-right-text::-webkit-scrollbar {
+        display: none;
       }
 
       .page-right {
@@ -1116,61 +357,67 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         height: 100%;
         min-height: 0;
         overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(89, 75, 61, 0.35) transparent;
-        padding: clamp(1.1rem, 2.2vh, 1.75rem) clamp(1.5rem, 1.9vw, 2.1rem) clamp(0.85rem, 1.5vh, 1.2rem) clamp(1.75rem, 2.2vw, 2.4rem);
+        scrollbar-width: none;
+        padding: clamp(1.2rem, 2.4vh, 2.15rem) clamp(1.75rem, 2.3vw, 2.5rem) clamp(0.85rem, 1.5vh, 1.35rem) clamp(1.95rem, 2.6vw, 2.75rem);
       }
     }
 
-    /* Viewport-Adaptive Typography so Each Spread Fits Completely on One Screen */
+    /* Generous, Presbyopia-Friendly Book Typography */
     .notebook-title {
-      font-size: clamp(1.55rem, min(2.4vw, 3.1vh), 2.2rem);
-      line-height: 1.05;
-      margin-bottom: 0.2rem;
+      font-size: clamp(1.95rem, min(2.8vw, 4.4vh), 2.85rem);
+      line-height: 1.06;
+      margin-bottom: 0.25rem;
     }
     .notebook-subtitle {
-      font-size: clamp(0.85rem, min(1.05vw, 1.45vh), 0.98rem);
-      line-height: 1.3;
-      margin-bottom: clamp(0.55rem, 1.15vh, 0.9rem);
+      font-size: clamp(1.05rem, min(1.25vw, 2.1vh), 1.3rem);
+      line-height: 1.32;
+      margin-bottom: clamp(0.75rem, 1.6vh, 1.25rem);
     }
     .notebook-prose {
-      font-size: clamp(12.6px, min(1.1vw, 1.82vh), 15.2px);
-      line-height: 1.45;
+      font-size: clamp(16.5px, min(1.32vw, 2.55vh), 20.5px);
+      line-height: 1.56;
       color: var(--ink);
     }
     .notebook-prose > p + p {
-      margin-top: clamp(0.42rem, 0.85vh, 0.65rem);
+      margin-top: clamp(0.65rem, 1.35vh, 1.05rem);
     }
-    .notebook-prose-relaxed {
-      font-size: clamp(13.2px, min(1.15vw, 1.92vh), 15.8px);
-      line-height: 1.52;
-      color: var(--ink);
+    .notebook-prose-centered {
+      margin-top: auto;
+      margin-bottom: auto;
+      padding-top: 0.25rem;
+      padding-bottom: 0.5rem;
     }
-    .notebook-prose-relaxed > p + p {
-      margin-top: clamp(0.55rem, 1.15vh, 0.85rem);
+    .page-ornament {
+      margin-top: clamp(1rem, 2vh, 1.6rem);
+      text-align: center;
+      color: var(--oxblood);
+      opacity: 0.55;
+      font-size: 1.15rem;
+      letter-spacing: 0.35em;
+      user-select: none;
     }
     .notebook-ref-heading {
-      font-size: clamp(1.35rem, min(1.9vw, 2.5vh), 1.85rem);
+      font-size: clamp(1.5rem, min(2.15vw, 3.1vh), 2.15rem);
       line-height: 1.15;
-      margin-bottom: clamp(0.5rem, 1vh, 0.85rem);
-      padding-bottom: 0.35rem;
+      margin-bottom: clamp(0.7rem, 1.4vh, 1.15rem);
+      padding-bottom: 0.4rem;
     }
     .notebook-refs {
-      font-size: clamp(11.6px, min(0.96vw, 1.58vh), 13.8px);
-      line-height: 1.4;
+      font-size: clamp(15px, min(1.18vw, 2.25vh), 18px);
+      line-height: 1.52;
     }
     .notebook-refs > li + li {
-      margin-top: clamp(0.32rem, 0.7vh, 0.58rem);
+      margin-top: clamp(0.6rem, 1.25vh, 0.95rem);
     }
     .notebook-img-refs {
-      font-size: clamp(10.4px, min(0.86vw, 1.38vh), 12.2px);
-      line-height: 1.32;
+      font-size: clamp(13.8px, min(1.08vw, 2.02vh), 16.2px);
+      line-height: 1.44;
     }
     .notebook-img-refs > li + li {
-      margin-top: clamp(0.18rem, 0.38vh, 0.35rem);
+      margin-top: clamp(0.45rem, 0.95vh, 0.78rem);
     }
 
-    /* Parchment Right Page Variant for Spread V (Image References) */
+    /* Parchment Right Page Variant for Spreads X & XI */
     .page-right-text {
       position: relative;
       display: flex;
@@ -1229,14 +476,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 2.25rem 1.05rem 0.75rem;
-      background: linear-gradient(to top, rgba(16, 12, 9, 0.92) 0%, rgba(16, 12, 9, 0.62) 55%, rgba(16, 12, 9, 0) 100%);
-      color: #efe5cf;
+      padding: 2.5rem 1.2rem 0.85rem;
+      background: linear-gradient(to top, rgba(16, 12, 9, 0.94) 0%, rgba(16, 12, 9, 0.68) 58%, rgba(16, 12, 9, 0) 100%);
+      color: #f3ead6;
       pointer-events: none;
       z-index: 4;
-    }
-    .photo-grid-four .slot-caption {
-      padding: 1.85rem 0.85rem 0.65rem;
     }
     .slot-hover-hint {
       opacity: 0;
@@ -1257,22 +501,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .drop-cap::first-letter {
       float: left;
       font-family: 'IM Fell English', Georgia, serif;
-      font-size: clamp(2.15rem, 3.8vh, 2.75rem);
-      line-height: 0.84;
-      padding-right: 0.42rem;
-      padding-top: 0.12rem;
+      font-size: clamp(2.6rem, 4.7vh, 3.35rem);
+      line-height: 0.82;
+      padding-right: 0.48rem;
+      padding-top: 0.14rem;
       color: var(--oxblood);
       font-weight: 400;
     }
 
     /* Keep Borges Epilogue Quote on a Single Line on Desktop Spreads */
     .single-line-quote {
-      font-size: 0.88rem;
-      line-height: 1.4;
+      font-size: 1rem;
+      line-height: 1.45;
     }
     @media (min-width: 960px) {
       .single-line-quote {
-        font-size: clamp(11px, min(1.02vw, 1.55vh), 13.8px);
+        font-size: clamp(14px, min(1.18vw, 2.25vh), 17.5px);
         white-space: nowrap;
         letter-spacing: -0.01em;
       }
@@ -1312,7 +556,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       opacity: 1;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-1{bottom:0.25rem}.bottom-20{bottom:5rem}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-1\/2{left:50%}.left-6{left:1.5rem}.left-\[5px\]{left:5px}.right-0{right:0px}.top-0{top:0px}.top-1{top:0.25rem}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[120\]{z-index:120}.mx-auto{margin-left:auto;margin-right:auto}.my-1\.5{margin-top:0.375rem;margin-bottom:0.375rem}.-ml-\[18\.5px\]{margin-left:-18.5px}.mb-3{margin-bottom:0.75rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-1\.5{height:0.375rem}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-8{height:2rem}.h-full{height:100%}.max-h-\[55vh\]{max-height:55vh}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-2\.5{width:0.625rem}.w-44{width:11rem}.w-\[1\.5px\]{width:1.5px}.w-\[1px\]{width:1px}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[1200px\]{max-width:1200px}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-7{gap:1.75rem}.gap-x-4{column-gap:1rem}.gap-y-2{row-gap:0.5rem}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-\[\#241c15\]\/15{border-color:rgb(36 28 21 / 0.15)}.border-\[\#9e1c24\]{--tw-border-opacity:1;border-color:rgb(158 28 36 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]\/50{border-color:rgb(184 34 44 / 0.5)}.border-\[\#dfd3b8\]\/15{border-color:rgb(223 211 184 / 0.15)}.border-\[\#dfd3b8\]\/20{border-color:rgb(223 211 184 / 0.2)}.border-\[\#dfd3b8\]\/25{border-color:rgb(223 211 184 / 0.25)}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.bg-\[\#0d0a08\]{--tw-bg-opacity:1;background-color:rgb(13 10 8 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]{--tw-bg-opacity:1;background-color:rgb(24 19 16 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]\/95{background-color:rgb(24 19 16 / 0.95)}.bg-\[\#241c15\]\/\[0\.04\]{background-color:rgb(36 28 21 / 0.04)}.bg-\[\#9e1c24\]{--tw-bg-opacity:1;background-color:rgb(158 28 36 / var(--tw-bg-opacity, 1))}.bg-\[\#9e1c24\]\/25{background-color:rgb(158 28 36 / 0.25)}.bg-\[\#b8222c\]{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]{--tw-bg-opacity:1;background-color:rgb(200 188 164 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]\/50{background-color:rgb(200 188 164 / 0.5)}.bg-\[\#dfd3b8\]\/20{background-color:rgb(223 211 184 / 0.2)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pl-5{padding-left:1.25rem}.pt-0\.5{padding-top:0.125rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pl-4{padding-left:1rem}.text-left{text-align:left}.text-center{text-align:center}.-indent-4{text-indent:-1rem}.-indent-5{text-indent:-1.25rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[14px\]{font-size:14px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-snug{line-height:1.375}.tracking-\[0\.06em\]{letter-spacing:0.06em}.tracking-\[0\.16em\]{letter-spacing:0.16em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#241c15\]{--tw-text-opacity:1;color:rgb(36 28 21 / var(--tw-text-opacity, 1))}.text-\[\#594b3d\]{--tw-text-opacity:1;color:rgb(89 75 61 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]{--tw-text-opacity:1;color:rgb(200 188 164 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]\/20{color:rgb(200 188 164 / 0.2)}.text-\[\#c8bca4\]\/70{color:rgb(200 188 164 / 0.7)}.text-\[\#c8bca4\]\/80{color:rgb(200 188 164 / 0.8)}.text-\[\#c8bca4\]\/85{color:rgb(200 188 164 / 0.85)}.text-\[\#dfd3b8\]{--tw-text-opacity:1;color:rgb(223 211 184 / var(--tw-text-opacity, 1))}.text-\[\#dfd3b8\]\/80{color:rgb(223 211 184 / 0.8)}.text-\[\#e04852\]{--tw-text-opacity:1;color:rgb(224 72 82 / var(--tw-text-opacity, 1))}.text-\[\#e6dac0\]{--tw-text-opacity:1;color:rgb(230 218 192 / var(--tw-text-opacity, 1))}.text-\[\#ece2ce\]\/90{color:rgb(236 226 206 / 0.9)}.text-\[\#f3ead6\]{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.text-\[\#f8f2e4\]{--tw-text-opacity:1;color:rgb(248 242 228 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#9e1c24\]\/70{-webkit-text-decoration-color:rgb(158 28 36 / 0.7);text-decoration-color:rgb(158 28 36 / 0.7)}.underline-offset-4{text-underline-offset:4px}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-\[\#b8222c\]:hover{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.hover\:border-\[\#dfd3b8\]\/60:hover{border-color:rgb(223 211 184 / 0.6)}.hover\:bg-\[\#9e1c24\]\/50:hover{background-color:rgb(158 28 36 / 0.5)}.hover\:bg-\[\#b8222c\]:hover{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#c8bca4\]\/55:hover{color:rgb(200 188 164 / 0.55)}.hover\:text-\[\#f3ead6\]:hover{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-\[\#b8222c\]:focus{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:opacity-35:disabled{opacity:0.35}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:bottom-24{bottom:6rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[16px\]{font-size:16px}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex{display:flex}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-1{bottom:0.25rem}.bottom-20{bottom:5rem}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-1\/2{left:50%}.left-6{left:1.5rem}.left-\[5px\]{left:5px}.right-0{right:0px}.top-0{top:0px}.top-1{top:0.25rem}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[110\]{z-index:110}.z-\[120\]{z-index:120}.mx-auto{margin-left:auto;margin-right:auto}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.-ml-\[18\.5px\]{margin-left:-18.5px}.mb-2\.5{margin-bottom:0.625rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-5{margin-top:1.25rem}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-1\.5{height:0.375rem}.h-11{height:2.75rem}.h-2\.5{height:0.625rem}.h-7{height:1.75rem}.h-full{height:100%}.max-h-\[55vh\]{max-height:55vh}.max-h-\[88vh\]{max-height:88vh}.w-1\.5{width:0.375rem}.w-2\.5{width:0.625rem}.w-44{width:11rem}.w-\[1\.5px\]{width:1.5px}.w-\[1px\]{width:1px}.w-full{width:100%}.min-w-0{min-width:0px}.min-w-\[2\.1rem\]{min-width:2.1rem}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[1260px\]{max-width:1260px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-7{gap:1.75rem}.gap-x-3\.5{column-gap:0.875rem}.gap-x-4{column-gap:1rem}.gap-y-2{row-gap:0.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-\[\#241c15\]\/15{border-color:rgb(36 28 21 / 0.15)}.border-\[\#9e1c24\]{--tw-border-opacity:1;border-color:rgb(158 28 36 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]\/50{border-color:rgb(184 34 44 / 0.5)}.border-\[\#dfd3b8\]\/15{border-color:rgb(223 211 184 / 0.15)}.border-\[\#dfd3b8\]\/20{border-color:rgb(223 211 184 / 0.2)}.border-\[\#dfd3b8\]\/25{border-color:rgb(223 211 184 / 0.25)}.border-\[\#dfd3b8\]\/30{border-color:rgb(223 211 184 / 0.3)}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.bg-\[\#0d0a08\]{--tw-bg-opacity:1;background-color:rgb(13 10 8 / var(--tw-bg-opacity, 1))}.bg-\[\#120e0b\]{--tw-bg-opacity:1;background-color:rgb(18 14 11 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]{--tw-bg-opacity:1;background-color:rgb(24 19 16 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]\/95{background-color:rgb(24 19 16 / 0.95)}.bg-\[\#241c15\]\/\[0\.05\]{background-color:rgb(36 28 21 / 0.05)}.bg-\[\#9e1c24\]{--tw-bg-opacity:1;background-color:rgb(158 28 36 / var(--tw-bg-opacity, 1))}.bg-\[\#9e1c24\]\/25{background-color:rgb(158 28 36 / 0.25)}.bg-\[\#b8222c\]{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]{--tw-bg-opacity:1;background-color:rgb(200 188 164 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]\/50{background-color:rgb(200 188 164 / 0.5)}.bg-\[\#dfd3b8\]\/20{background-color:rgb(223 211 184 / 0.2)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pl-5{padding-left:1.25rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pl-4{padding-left:1rem}.text-left{text-align:left}.text-center{text-align:center}.-indent-4{text-indent:-1rem}.-indent-5{text-indent:-1.25rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[14px\]{font-size:14px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-snug{line-height:1.375}.tracking-\[0\.06em\]{letter-spacing:0.06em}.tracking-\[0\.16em\]{letter-spacing:0.16em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#1e1610\]{--tw-text-opacity:1;color:rgb(30 22 16 / var(--tw-text-opacity, 1))}.text-\[\#1e1610\]\/0{color:rgb(30 22 16 / 0)}.text-\[\#554739\]{--tw-text-opacity:1;color:rgb(85 71 57 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]{--tw-text-opacity:1;color:rgb(200 188 164 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]\/20{color:rgb(200 188 164 / 0.2)}.text-\[\#c8bca4\]\/70{color:rgb(200 188 164 / 0.7)}.text-\[\#c8bca4\]\/75{color:rgb(200 188 164 / 0.75)}.text-\[\#c8bca4\]\/80{color:rgb(200 188 164 / 0.8)}.text-\[\#c8bca4\]\/85{color:rgb(200 188 164 / 0.85)}.text-\[\#dfd3b8\]{--tw-text-opacity:1;color:rgb(223 211 184 / var(--tw-text-opacity, 1))}.text-\[\#dfd3b8\]\/80{color:rgb(223 211 184 / 0.8)}.text-\[\#e04852\]{--tw-text-opacity:1;color:rgb(224 72 82 / var(--tw-text-opacity, 1))}.text-\[\#e6dac0\]{--tw-text-opacity:1;color:rgb(230 218 192 / var(--tw-text-opacity, 1))}.text-\[\#ece2ce\]\/90{color:rgb(236 226 206 / 0.9)}.text-\[\#f3ead6\]{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.text-\[\#f8f2e4\]{--tw-text-opacity:1;color:rgb(248 242 228 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#9e1c24\]\/70{-webkit-text-decoration-color:rgb(158 28 36 / 0.7);text-decoration-color:rgb(158 28 36 / 0.7)}.underline-offset-4{text-underline-offset:4px}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-\[\#b8222c\]:hover{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.hover\:border-\[\#dfd3b8\]\/60:hover{border-color:rgb(223 211 184 / 0.6)}.hover\:bg-\[\#9e1c24\]\/50:hover{background-color:rgb(158 28 36 / 0.5)}.hover\:bg-\[\#b8222c\]:hover{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#c8bca4\]\/55:hover{color:rgb(200 188 164 / 0.55)}.hover\:text-\[\#f3ead6\]:hover{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-\[\#b8222c\]:focus{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:opacity-35:disabled{opacity:0.35}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:bottom-24{bottom:6rem}.sm\:gap-2{gap:0.5rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[16px\]{font-size:16px}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex{display:flex}}</style></head>
 <body class="">
 
   <!-- Film Grain Overlay -->
@@ -1322,7 +566,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <!-- TOP NAVIGATION BAR                                                    -->
   <!-- ===================================================================== -->
   <header id="top-utility-bar" class="fixed top-0 left-0 right-0 z-50 bg-[#0d0b0a]/82 backdrop-blur-md border-b border-[#dfd3b8]/12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-11 flex items-center justify-between gap-4">
       <div class="font-antique-sc text-[14px] sm:text-[16px] tracking-[0.06em] text-[#e6dac0] truncate min-w-0" title="Another Asterion">
         Another Asterion
       </div>
@@ -1338,9 +582,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </header>
 
-  <!-- Hidden BGM Audio Element & Local Audio File Picker -->
+  <!-- Hidden BGM Audio Element & Local Pickers -->
   <audio id="bgm-audio" loop="" preload="none" data-default-asset="bgm.mp3" src="assets/bgm.mp3"></audio>
   <input id="input-bgm-file" type="file" accept="audio/*" class="hidden">
+  <input id="input-batch-assets" type="file" multiple="" accept="image/*,audio/*" class="hidden">
+  <input id="input-single-asset-pick" type="file" accept="image/*,audio/*" class="hidden">
 
   <!-- ===================================================================== -->
   <!-- PART I: SCROLL-DRIVEN INTRO (FOREST -> MANOR -> STAIRS -> STUDY)      -->
@@ -1393,7 +639,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </g>
         </svg>
 
-        <!-- Understated Atmospheric Line (No Red Stage Subtitle) -->
+        <!-- Understated Atmospheric Line -->
         <div id="forest-epigraph" class="absolute inset-x-0 bottom-20 sm:bottom-24 text-center px-6 transition-opacity duration-300">
           <p class="font-antique italic text-xl sm:text-3xl text-[#ece2ce]/90 tracking-wide">
             “Central Europe, Winter 2014.”
@@ -1534,7 +780,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <rect x="722" y="270" width="296" height="390" rx="3" fill="#d5c6a7"></rect>
             <rect x="712" y="270" width="16" height="390" fill="#241c15" opacity="0.24"></rect>
             <polygon points="715,270 725,270 725,360 720,346 715,360" fill="#9e1c24"></polygon>
-            <!-- Brass clasp on preview -->
             <rect x="1035" y="445" width="14" height="40" rx="4" fill="#7c6442"></rect>
             <g stroke="#241c15" stroke-opacity="0.38" stroke-width="2">
               <line x1="458" y1="325" x2="640" y2="325" stroke="#9e1c24" stroke-opacity="0.7"></line>
@@ -1586,17 +831,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </section>
 
   <!-- ===================================================================== -->
-  <!-- PART II: ANTIQUE NOTEBOOK SPREADS                                     -->
+  <!-- PART II: ANTIQUE NOTEBOOK SPREADS (I – XI)                            -->
   <!-- ===================================================================== -->
   <main id="journal-section">
-    <div class="w-full max-w-[1200px] mx-auto">
-      <!-- Top Center Spread Switcher Tabs: ONLY I, II, III, IV, V -->
-      <div class="flex items-center justify-center gap-2.5 mb-3" role="tablist" aria-label="Notebook Spreads">
-        <button type="button" data-spread="0" class="spread-tab-btn active font-antique-sc text-sm w-10 h-8 rounded">I</button>
-        <button type="button" data-spread="1" class="spread-tab-btn font-antique-sc text-sm w-10 h-8 rounded">II</button>
-        <button type="button" data-spread="2" class="spread-tab-btn font-antique-sc text-sm w-10 h-8 rounded">III</button>
-        <button type="button" data-spread="3" class="spread-tab-btn font-antique-sc text-sm w-10 h-8 rounded">IV</button>
-        <button type="button" data-spread="4" class="spread-tab-btn font-antique-sc text-sm w-10 h-8 rounded">V</button>
+    <div class="w-full max-w-[1260px] mx-auto">
+      <!-- Top Center Spread Switcher Tabs: ONLY Roman Numerals I – XI -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-2.5" role="tablist" aria-label="Notebook Spreads">
+        <button type="button" data-spread="0" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded active">I</button>
+        <button type="button" data-spread="1" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded">II</button>
+        <button type="button" data-spread="2" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded">III</button>
+        <button type="button" data-spread="3" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded">IV</button>
+        <button type="button" data-spread="4" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded">V</button>
+        <button type="button" data-spread="5" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded">VI</button>
+        <button type="button" data-spread="6" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded">VII</button>
+        <button type="button" data-spread="7" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded">VIII</button>
+        <button type="button" data-spread="8" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded">IX</button>
+        <button type="button" data-spread="9" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded">X</button>
+        <button type="button" data-spread="10" class="spread-tab-btn font-antique-sc text-xs sm:text-sm min-w-[2.1rem] px-2 h-7 rounded">XI</button>
       </div>
 
       <!-- Physical Weathered Hardcover Book -->
@@ -1610,15 +861,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <!-- Aged Crimson Silk Bookmark Ribbon -->
           <div class="bookmark-ribbon" aria-hidden="true"></div>
 
-          <!-- ==================== SPREAD I ==================== -->
+          <!-- ==================== SPREAD I: THE HOUSE OF ASTERION ==================== -->
           <article class="notebook-spread active" data-spread-index="0">
-            <!-- Left Page: Essay Prose -->
             <div class="page-left">
               <div>
-                <h1 class="font-antique notebook-title text-[#241c15]">
+                <h1 class="font-antique notebook-title text-[#1e1610]">
                   Another Asterion
                 </h1>
-                <p class="font-antique italic notebook-subtitle text-[#594b3d]">
+                <p class="font-antique italic notebook-subtitle text-[#554739]">
                   Labyrinthine Space and the Architecture of Memory in <em>Lorelei and the Laser Eyes</em>
                 </p>
 
@@ -1629,66 +879,83 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <p>
                     Insisting he is no prisoner in a house without locked doors, Asterion passes his afternoons pretending that another Asterion has come to visit. He will walk politely beside this phantom guest through endless stone corridors and dusty courtyards. Through this lonely monologue, Borges reminds us that a labyrinth is contrary to a castle that standing to fend off outside enemies, but to dispel solitude. It is a mental map waiting to be read, whose author hopes someone will eventually trace its passages to the centre, and call out its name.
                   </p>
-                  <p>
-                    Few contemporary digital works understand this yearning embedded within labyrinthine space as profoundly as Simogo’s <em>Lorelei and the Laser Eyes</em> (2024). Set in Central Europe during the winter of 2014, the game casts the player as an unnamed woman summoned to <em>Hotel Letztes Jahr</em>, an isolated Baroque manor in a snow-covered forest.
-                  </p>
-                  <p>
-                    At first glance, the hotel appears as a hostile trap-box woven from padlocked doors, concealed mechanisms, and dim corridors. Yet as we examine its aesthetic conception and spatial gameplay, that menace gradually fades.
-                  </p>
-                  <p>
-                    Much like Ilya Kabakov’s 1990 total installation <em>Labyrinth (My Mother's Album)</em>, in which visitors traverse dimly lit, winding corridors lined with photographs and handwritten texts chronicling his ageing mother’s life. Every hallway and threshold of <em>Hotel Letztes Jahr</em> reveals itself as a physical strategy against forgetting, erected to preserve the fragments of a dying person’s memory.
-                  </p>
                 </div>
               </div>
 
-              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
                 <span>I</span>
-                <span>01 / 05</span>
+                <span>01 / 11</span>
               </div>
             </div>
 
-            <!-- Right Page: Full-Bleed Cropped Photo Grid (3 Slots: Borges 1947, Hotel Exterior, Kabakov 1990) -->
             <div class="page-right">
-              <div class="photo-grid photo-grid-three">
+              <div class="photo-grid photo-grid-one">
                 <!-- Fig 01: Borges — The House of Asterion (1947) -->
-                <figure class="photo-slot" style="grid-column: 1 / -1;" data-fig-id="fig-01" data-fig-label="Fig. 01" data-fig-title="The House of Asterion — Jorge Luis Borges (1947)">
+                <figure class="photo-slot" data-fig-id="fig-01" data-fig-label="Fig. 01" data-fig-title="The House of Asterion — Jorge Luis Borges (1947)">
                   <div class="photo-media"><img src="assets/fig01.jpg" alt="The House of Asterion — Jorge Luis Borges (1947)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
-                    <div class="font-prose text-xs leading-snug">
+                    <div class="font-prose text-sm leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 01</span> — <em>The House of Asterion</em>, Jorge Luis Borges (1947).
                     </div>
-                    <span class="slot-hover-hint font-antique-sc text-[10px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
-                  </figcaption>
-                </figure>
-
-                <!-- Fig 02: Hotel Letztes Jahr Exterior -->
-                <figure class="photo-slot" data-fig-id="fig-02" data-fig-label="Fig. 02" data-fig-title="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)">
-                  <div class="photo-media"><img src="assets/fig02.jpg" alt="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
-                  <figcaption class="slot-caption">
-                    <div class="font-prose text-[11.5px] leading-snug">
-                      <span class="font-antique-sc text-[#e04852]">Fig. 02</span> — Hotel Letztes Jahr, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
-                    </div>
-                  </figcaption>
-                </figure>
-
-                <!-- Fig 03: Ilya Kabakov (1990) -->
-                <figure class="photo-slot" data-fig-id="fig-03" data-fig-label="Fig. 03" data-fig-title="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)">
-                  <div class="photo-media"><img src="assets/fig03.jpg" alt="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)" decoding="async"></div>
-                  <figcaption class="slot-caption">
-                    <div class="font-prose text-[11.5px] leading-snug">
-                      <span class="font-antique-sc text-[#e04852]">Fig. 03</span> — <em>Labyrinth (My Mother's Album)</em>, Ilya Kabakov (1990).
-                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
                   </figcaption>
                 </figure>
               </div>
             </div>
           </article>
 
-          <!-- ==================== SPREAD II ==================== -->
+          <!-- ==================== SPREAD II: HOTEL LETZTES JAHR & KABAKOV ==================== -->
           <article class="notebook-spread" data-spread-index="1">
-            <!-- Left Page: Essay Prose -->
             <div class="page-left">
-              <div class="notebook-prose pt-0.5">
+              <div class="notebook-prose notebook-prose-centered">
+                <p class="drop-cap">
+                  Few contemporary digital works understand this yearning embedded within labyrinthine space as profoundly as Simogo’s <em>Lorelei and the Laser Eyes</em> (2024). Set in Central Europe during the winter of 2014, the game casts the player as an unnamed woman summoned to <em>Hotel Letztes Jahr</em>, an isolated Baroque manor in a snow-covered forest.
+                </p>
+                <p>
+                  At first glance, the hotel appears as a hostile trap-box woven from padlocked doors, concealed mechanisms, and dim corridors. Yet as we examine its aesthetic conception and spatial gameplay, that menace gradually fades.
+                </p>
+                <p>
+                  Much like Ilya Kabakov’s 1990 total installation <em>Labyrinth (My Mother's Album)</em>, in which visitors traverse dimly lit, winding corridors lined with photographs and handwritten texts chronicling his ageing mother’s life. Every hallway and threshold of <em>Hotel Letztes Jahr</em> reveals itself as a physical strategy against forgetting, erected to preserve the fragments of a dying person’s memory.
+                </p>
+              </div>
+
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>II</span>
+                <span>02 / 11</span>
+              </div>
+            </div>
+
+            <div class="page-right">
+              <div class="photo-grid photo-grid-two">
+                <!-- Fig 02: Hotel Letztes Jahr Exterior -->
+                <figure class="photo-slot" data-fig-id="fig-02" data-fig-label="Fig. 02" data-fig-title="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)">
+                  <div class="photo-media"><img src="assets/fig02.jpg" alt="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-sm leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 02</span> — Hotel Letztes Jahr, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 03: Ilya Kabakov (1990) -->
+                <figure class="photo-slot" data-fig-id="fig-03" data-fig-label="Fig. 03" data-fig-title="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)">
+                  <div class="photo-media"><img src="assets/fig03.jpg" alt="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-sm leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 03</span> — <em>Labyrinth (My Mother's Album)</em>, Ilya Kabakov (1990).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== SPREAD III: MARIENBAD & CRIMSON YARN ==================== -->
+          <article class="notebook-spread" data-spread-index="2">
+            <div class="page-left">
+              <div class="notebook-prose notebook-prose-centered">
                 <p class="drop-cap">
                   The aesthetic vision of <em>Lorelei and the Laser Eyes</em> is born at the intersection of European art film, Baroque architecture, and theatrical staging. Its name, <em>Hotel Letztes Jahr</em>, is an explicit homage to Alain Resnais and Alain Robbe-Grillet’s 1961 film <em>Last Year at Marienbad</em> (<em>L'Année dernière à Marienbad</em>), where nameless guests drift through symmetric Baroque halls caught in recursive loops of contested memory.
                 </p>
@@ -1698,7 +965,46 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <p>
                   This visual contrast recalls Chiharu Shiota’s 2015 Venice Biennale installation <em>The Key in the Hand</em>, where dense webs of crimson yarn suspend thousands of keys across an architectural void, turning red thread into a tactile network of memory and locked doors.
                 </p>
-                <p>
+              </div>
+
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>III</span>
+                <span>03 / 11</span>
+              </div>
+            </div>
+
+            <div class="page-right">
+              <div class="photo-grid photo-grid-two">
+                <!-- Fig 04: Resnais (1961) -->
+                <figure class="photo-slot" data-fig-id="fig-04" data-fig-label="Fig. 04" data-fig-title="Last Year at Marienbad — Alain Resnais (1961)">
+                  <div class="photo-media"><img src="assets/fig04.jpg" alt="Last Year at Marienbad — Alain Resnais (1961)" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-sm leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 04</span> — <em>Last Year at Marienbad</em>, Alain Resnais (1961).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 05: Chiharu Shiota (2015) -->
+                <figure class="photo-slot" data-fig-id="fig-05" data-fig-label="Fig. 05" data-fig-title="The Key in the Hand — Chiharu Shiota (2015)">
+                  <div class="photo-media"><img src="assets/fig05.jpg" alt="The Key in the Hand — Chiharu Shiota (2015)" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-sm leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 05</span> — <em>The Key in the Hand</em>, Chiharu Shiota (2015).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== SPREAD IV: BAROQUE SCHLOSS & FIXED CAMERA ==================== -->
+          <article class="notebook-spread" data-spread-index="3">
+            <div class="page-left">
+              <div class="notebook-prose notebook-prose-centered">
+                <p class="drop-cap">
                   In <em>Lorelei</em>, this laser eye becomes the player’s yarn. Reaching in from beyond the screen, isn’t this red gaze searching for a key to unlock the riddle of the hotel; and with it, the memories, emotions, and self of the artist who forged it?
                 </p>
                 <p>
@@ -1706,114 +1012,176 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 </p>
               </div>
 
-              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
-                <span>II</span>
-                <span>02 / 05</span>
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>IV</span>
+                <span>04 / 11</span>
               </div>
             </div>
 
-            <!-- Right Page: Full-Bleed Cropped Photo Grid (Top Span + 2 Bottom) -->
             <div class="page-right">
-              <div class="photo-grid photo-grid-three">
-                <!-- Fig 04: Resnais (1961) -->
-                <figure class="photo-slot" style="grid-column: 1 / -1;" data-fig-id="fig-04" data-fig-label="Fig. 04" data-fig-title="Last Year at Marienbad — Alain Resnais (1961)">
-                  <div class="photo-media"><img src="assets/fig04.jpg" alt="Last Year at Marienbad — Alain Resnais (1961)" decoding="async"></div>
-                  <figcaption class="slot-caption flex items-end justify-between gap-3">
-                    <div class="font-prose text-xs leading-snug">
-                      <span class="font-antique-sc text-[#e04852]">Fig. 04</span> — <em>Last Year at Marienbad</em>, Alain Resnais (1961).
-                    </div>
-                    <span class="slot-hover-hint font-antique-sc text-[10px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
-                  </figcaption>
-                </figure>
-
-                <!-- Fig 05: Chiharu Shiota (2015) -->
-                <figure class="photo-slot" data-fig-id="fig-05" data-fig-label="Fig. 05" data-fig-title="The Key in the Hand — Chiharu Shiota (2015)">
-                  <div class="photo-media"><img src="assets/fig05.jpg" alt="The Key in the Hand — Chiharu Shiota (2015)" decoding="async"></div>
-                  <figcaption class="slot-caption">
-                    <div class="font-prose text-[11.5px] leading-snug">
-                      <span class="font-antique-sc text-[#e04852]">Fig. 05</span> — <em>The Key in the Hand</em>, Chiharu Shiota (2015).
-                    </div>
-                  </figcaption>
-                </figure>
-
+              <div class="photo-grid photo-grid-one">
                 <!-- Fig 06: Simogo Fixed Camera & Crimson Gaze -->
                 <figure class="photo-slot" data-fig-id="fig-06" data-fig-label="Fig. 06" data-fig-title="Fixed Camera &amp; Crimson Gaze, Lorelei and the Laser Eyes, Simogo (2024)">
                   <div class="photo-media"><img src="assets/fig06.jpg" alt="Fixed Camera &amp; Crimson Gaze, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
-                  <figcaption class="slot-caption">
-                    <div class="font-prose text-[11.5px] leading-snug">
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-sm leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 06</span> — Fixed Camera &amp; Crimson Gaze, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
                     </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
                   </figcaption>
                 </figure>
               </div>
             </div>
           </article>
 
-          <!-- ==================== SPREAD III ==================== -->
-          <article class="notebook-spread" data-spread-index="2">
-            <!-- Left Page: Essay Prose -->
+          <!-- ==================== SPREAD V: BLUEPRINTS & NESTED SCALES ==================== -->
+          <article class="notebook-spread" data-spread-index="4">
             <div class="page-left">
-              <div class="notebook-prose-relaxed pt-0.5">
+              <div class="notebook-prose notebook-prose-centered">
                 <p class="drop-cap">
                   This architectural restraint binds spatial topology directly to gameplay built on observation and deduction. Early on, the player discovers printed architectural blueprints of each floor, yet the game deliberately refuses a modern "you are here" cursor or auto-updating mini-map. To orient oneself in <em>Hotel Letztes Jahr</em>, One must be as familiar with this building as one is with one’s own home: identifying Roman numerals above lintels, noting the orientation of marble busts, counting window panes, and matching the parquet flooring beneath one’s feet against the ink lines on paper.
                 </p>
                 <p>
                   Furthermore, the game arranges its space through a structuralist <em>mise en abyme</em>, the nested labyrinths across scales. Outdoors lies a physical red hedge maze; inside sits a miniature architectural scale model of the hotel that the player manipulates to alter the real building; and hidden inside vintage televisions are 1990s low-poly video games that replicate the hotel’s corridors in miniature.
                 </p>
-                <p>
-                  In physical architecture, this recursive layering finds its closest counterpart in London’s Sir John Soane’s Museum. The 19th-century architect transformed his townhouse into a labyrinthine memory palace packed with marble busts, architectural scale models, mirrors, and hinged picture walls that swing open to reveal concealed spatial depths. Like Soane’s dwelling, space in <em>Lorelei</em> breaks free from the definition of a passive container, becoming a self-referential language where macrocosm and microcosm continually interpret one another.
-                </p>
               </div>
 
-              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
-                <span>III</span>
-                <span>03 / 05</span>
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>V</span>
+                <span>05 / 11</span>
               </div>
             </div>
 
-            <!-- Right Page: Full-Bleed Cropped Photo Grid (2 Equal Rows) -->
             <div class="page-right">
-              <div class="photo-grid photo-grid-two">
+              <div class="photo-grid photo-grid-one">
                 <!-- Fig 07: Simogo Blueprint & Scale Model -->
                 <figure class="photo-slot" data-fig-id="fig-07" data-fig-label="Fig. 07" data-fig-title="Blueprint &amp; Scale Model, Lorelei and the Laser Eyes, Simogo (2024)">
                   <div class="photo-media"><img src="assets/fig07.jpg" alt="Blueprint &amp; Scale Model, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
-                    <div class="font-prose text-xs leading-snug">
+                    <div class="font-prose text-sm leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 07</span> — Blueprint &amp; Scale Model, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
                     </div>
-                    <span class="slot-hover-hint font-antique-sc text-[10px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
-                  </figcaption>
-                </figure>
-
-                <!-- Fig 08: Sir John Soane's Museum -->
-                <figure class="photo-slot" data-fig-id="fig-08" data-fig-label="Fig. 08" data-fig-title="Sir John Soane’s Museum — Sir John Soane (1813–1837), London">
-                  <div class="photo-media"><img src="assets/fig08.jpg" alt="Sir John Soane’s Museum — Sir John Soane (1813–1837), London" decoding="async"></div>
-                  <figcaption class="slot-caption flex items-end justify-between gap-3">
-                    <div class="font-prose text-xs leading-snug">
-                      <span class="font-antique-sc text-[#e04852]">Fig. 08</span> — <em>Sir John Soane’s Museum</em>, London (1813–1837).
-                    </div>
-                    <span class="slot-hover-hint font-antique-sc text-[10px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
                   </figcaption>
                 </figure>
               </div>
             </div>
           </article>
 
-          <!-- ==================== SPREAD IV ==================== -->
-          <article class="notebook-spread" data-spread-index="3">
-            <!-- Left Page: Essay Prose -->
+          <!-- ==================== SPREAD VI: SIR JOHN SOANE'S MUSEUM ==================== -->
+          <article class="notebook-spread" data-spread-index="5">
             <div class="page-left">
-              <div class="notebook-prose pt-0.5">
+              <div class="notebook-prose notebook-prose-centered">
+                <p class="drop-cap">
+                  In physical architecture, this recursive layering finds its closest counterpart in London’s Sir John Soane’s Museum. The 19th-century architect transformed his townhouse into a labyrinthine memory palace packed with marble busts, architectural scale models, mirrors, and hinged picture walls that swing open to reveal concealed spatial depths. Like Soane’s dwelling, space in <em>Lorelei</em> breaks free from the definition of a passive container, becoming a self-referential language where macrocosm and microcosm continually interpret one another.
+                </p>
+                <div class="page-ornament" aria-hidden="true">❦</div>
+              </div>
+
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>VI</span>
+                <span>06 / 11</span>
+              </div>
+            </div>
+
+            <div class="page-right">
+              <div class="photo-grid photo-grid-one">
+                <!-- Fig 08: Sir John Soane's Museum -->
+                <figure class="photo-slot" data-fig-id="fig-08" data-fig-label="Fig. 08" data-fig-title="Sir John Soane’s Museum — Sir John Soane (1813–1837), London">
+                  <div class="photo-media"><img src="assets/fig08.jpg" alt="Sir John Soane’s Museum — Sir John Soane (1813–1837), London" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-sm leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 08</span> — <em>Sir John Soane’s Museum</em>, London (1813–1837).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== SPREAD VII: RESIDENT EVIL & THE WITNESS ==================== -->
+          <article class="notebook-spread" data-spread-index="6">
+            <div class="page-left">
+              <div class="notebook-prose notebook-prose-centered">
                 <p class="drop-cap">
                   Within the broader history of video game spatial design, <em>Lorelei and the Laser Eyes</em> enters into direct dialogue with Shinji Mikami’s <em>Resident Evil</em> (1996) and its Spencer Mansion. Both share an identical structural grammar: fixed camera angles obscuring blind corners, a claustrophobic manor estate, and lock-and-key progression requiring continuous backtracking. Yet while <em>Resident Evil</em> weaponises the labyrinth to generate visceral terror amid dwindling ammunition, <em>Lorelei</em> strips away physical combat, transforming survival anxiety into pure curiosity. In this respect, it aligns with Jonathan Blow’s <em>The Witness</em> (2016). These architectural set pieces cease to be decorative backdrops, but further become the primary text that demands patience and reverence beyond mere reflex.
                 </p>
-                <p>
+              </div>
+
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>VII</span>
+                <span>07 / 11</span>
+              </div>
+            </div>
+
+            <div class="page-right">
+              <div class="photo-grid photo-grid-two">
+                <!-- Fig 09: Resident Evil (1996) -->
+                <figure class="photo-slot" data-fig-id="fig-09" data-fig-label="Fig. 09" data-fig-title="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)">
+                  <div class="photo-media"><img src="assets/fig09.jpg" alt="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-sm leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 09</span> — <em>Resident Evil</em>, Capcom (1996).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 10: The Witness (2016) -->
+                <figure class="photo-slot" data-fig-id="fig-10" data-fig-label="Fig. 10" data-fig-title="The Witness — Jonathan Blow / Thekla, Inc. (2016)">
+                  <div class="photo-media"><img src="assets/fig10.jpg" alt="The Witness — Jonathan Blow / Thekla, Inc. (2016)" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-sm leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 10</span> — <em>The Witness</em>, Thekla, Inc. (2016).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== SPREAD VIII: EL HACEDOR (THE MAKER) ==================== -->
+          <article class="notebook-spread" data-spread-index="7">
+            <div class="page-left">
+              <div class="notebook-prose notebook-prose-centered">
+                <p class="drop-cap">
                   In the 1960 epilogue to <em>El Hacedor</em> (<em>The Maker</em>), Borges sketches a image of an elderly artisan spending a lifetime filling a space with provinces, kingdoms, rooms, instruments, and stars, only to discover at the moment of death that
                 </p>
-                <blockquote class="single-line-quote my-1.5 py-1 px-2 border-l-2 border-[#9e1c24] bg-[#241c15]/[0.04] italic font-antique text-[#241c15] text-center">
+                <blockquote class="single-line-quote my-5 py-2.5 px-3 border-l-2 border-[#9e1c24] bg-[#241c15]/[0.05] italic font-antique text-[#1e1610] text-center">
                   “that patient labyrinth of lines traces the image of his own face”.
                 </blockquote>
-                <p>
+                <div class="page-ornament" aria-hidden="true">❦</div>
+              </div>
+
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>VIII</span>
+                <span>08 / 11</span>
+              </div>
+            </div>
+
+            <div class="page-right">
+              <div class="photo-grid photo-grid-one">
+                <!-- Fig 11: Borges — El Hacedor / The Maker (1960) -->
+                <figure class="photo-slot" data-fig-id="fig-11" data-fig-label="Fig. 11" data-fig-title="El Hacedor (The Maker) — Jorge Luis Borges (1960)">
+                  <div class="photo-media"><img src="assets/fig11.jpg" alt="El Hacedor (The Maker) — Jorge Luis Borges (1960)" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-sm leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 11</span> — <em>El Hacedor</em> (<em>The Maker</em>), Borges (1960).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== SPREAD IX: THE CENTRE OF THE RED LABYRINTH ==================== -->
+          <article class="notebook-spread" data-spread-index="8">
+            <div class="page-left">
+              <div class="notebook-prose notebook-prose-centered">
+                <p class="drop-cap">
                   When the player reaches the centre of the red labyrinth, these literary threads converge. This trap-laden hotel turns out to be Lorelei Weiß’s own work. An elderly woman, fleeing oblivion amidst ruins, searching for traces of her youthful self before memory sinks into darkness. Those numbers, red laser beams, and locked doors, are nothing more but breadcrumbs left behind, so that someone might still find a way in. Stepping into the heart of the maze, the young woman controlled by the player and the old woman reflecting on a lifetime stand face-to-face; both are Lorelei Weiß herself.
                 </p>
                 <p>
@@ -1821,86 +1189,87 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 </p>
               </div>
 
-              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
-                <span>IV</span>
-                <span>04 / 05</span>
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>IX</span>
+                <span>09 / 11</span>
               </div>
             </div>
 
-            <!-- Right Page: Full-Bleed Cropped 2x2 Photo Grid (4 Slots: Resident Evil, The Witness, El Hacedor, Red Labyrinth Finale) -->
             <div class="page-right">
-              <div class="photo-grid photo-grid-four">
-                <!-- Fig 09: Resident Evil (1996) -->
-                <figure class="photo-slot" data-fig-id="fig-09" data-fig-label="Fig. 09" data-fig-title="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)">
-                  <div class="photo-media"><img src="assets/fig09.jpg" alt="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)" decoding="async"></div>
-                  <figcaption class="slot-caption">
-                    <div class="font-prose text-[11.5px] leading-snug">
-                      <span class="font-antique-sc text-[#e04852]">Fig. 09</span> — <em>Resident Evil</em>, Capcom (1996).
-                    </div>
-                  </figcaption>
-                </figure>
-
-                <!-- Fig 10: The Witness (2016) -->
-                <figure class="photo-slot" data-fig-id="fig-10" data-fig-label="Fig. 10" data-fig-title="The Witness — Jonathan Blow / Thekla, Inc. (2016)">
-                  <div class="photo-media"><img src="assets/fig10.jpg" alt="The Witness — Jonathan Blow / Thekla, Inc. (2016)" decoding="async"></div>
-                  <figcaption class="slot-caption">
-                    <div class="font-prose text-[11.5px] leading-snug">
-                      <span class="font-antique-sc text-[#e04852]">Fig. 10</span> — <em>The Witness</em>, Thekla, Inc. (2016).
-                    </div>
-                  </figcaption>
-                </figure>
-
-                <!-- Fig 11: Borges — El Hacedor / The Maker (1960) -->
-                <figure class="photo-slot" data-fig-id="fig-11" data-fig-label="Fig. 11" data-fig-title="El Hacedor (The Maker) — Jorge Luis Borges (1960)">
-                  <div class="photo-media"><img src="assets/fig11.jpg" alt="El Hacedor (The Maker) — Jorge Luis Borges (1960)" decoding="async"></div>
-                  <figcaption class="slot-caption">
-                    <div class="font-prose text-[11.5px] leading-snug">
-                      <span class="font-antique-sc text-[#e04852]">Fig. 11</span> — <em>El Hacedor</em> (<em>The Maker</em>), Borges (1960).
-                    </div>
-                  </figcaption>
-                </figure>
-
+              <div class="photo-grid photo-grid-one">
                 <!-- Fig 12: Red Maze Snow-Lit Courtyard Finale -->
                 <figure class="photo-slot" data-fig-id="fig-12" data-fig-label="Fig. 12" data-fig-title="The Centre of the Red Labyrinth, Lorelei and the Laser Eyes, Simogo (2024)">
                   <div class="photo-media"><img src="assets/fig12.jpg" alt="The Centre of the Red Labyrinth, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
-                  <figcaption class="slot-caption">
-                    <div class="font-prose text-[11.5px] leading-snug">
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-sm leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 12</span> — The Centre of the Red Labyrinth, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
                     </div>
+                    <span class="slot-hover-hint font-antique-sc text-[11px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
                   </figcaption>
                 </figure>
               </div>
             </div>
           </article>
 
-          <!-- ==================== SPREAD V: HARVARD REFERENCES & IMAGE SOURCES ==================== -->
-          <article class="notebook-spread" data-spread-index="4">
-            <!-- Left Page: Works Cited (Harvard Style) -->
+          <!-- ==================== SPREAD X: REFERENCE (WORKS CITED) ==================== -->
+          <article class="notebook-spread" data-spread-index="9">
             <div class="page-left">
               <div>
-                <h2 class="font-antique notebook-ref-heading text-[#241c15] border-b border-[#241c15]/15">
+                <h2 class="font-antique notebook-ref-heading text-[#1e1610] border-b border-[#241c15]/15">
                   Reference
                 </h2>
-                <ul id="spread-refs-list" class="notebook-refs text-[#241c15]"></ul>
+                <ul id="spread-refs-list-left" class="notebook-refs text-[#1e1610]"></ul>
               </div>
 
-              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
-                <span>V</span>
-                <span>05 / 05</span>
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>X</span>
+                <span>10 / 11</span>
               </div>
             </div>
 
-            <!-- Right Page: Figure & Archival Source Notes -->
             <div class="page-right-text">
               <div>
-                <h2 class="font-antique notebook-ref-heading text-[#241c15] border-b border-[#241c15]/15">
-                  Figure &amp; Archival Source Notes
+                <h2 class="font-antique notebook-ref-heading text-[#1e1610]/0 border-b border-[#241c15]/15 select-none" aria-hidden="true">
+                  Reference
                 </h2>
-                <ul id="spread-image-refs-list" class="notebook-img-refs text-[#241c15]"></ul>
+                <ul id="spread-refs-list-right" class="notebook-refs text-[#1e1610]"></ul>
+                <div class="page-ornament" aria-hidden="true">❦</div>
               </div>
 
-              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
-                <span>Figures 01 – 12</span>
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>Reference</span>
+                <span>10 / 11</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== SPREAD XI: FIGURE & ARCHIVAL SOURCE NOTES ==================== -->
+          <article class="notebook-spread" data-spread-index="10">
+            <div class="page-left">
+              <div>
+                <h2 class="font-antique notebook-ref-heading text-[#1e1610] border-b border-[#241c15]/15">
+                  Figure &amp; Archival Source Notes
+                </h2>
+                <ul id="spread-image-refs-list-left" class="notebook-img-refs text-[#1e1610]"></ul>
+              </div>
+
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>XI</span>
+                <span>Figures 01 – 06</span>
+              </div>
+            </div>
+
+            <div class="page-right-text">
+              <div>
+                <h2 class="font-antique notebook-ref-heading text-[#1e1610]/0 border-b border-[#241c15]/15 select-none" aria-hidden="true">
+                  Figure &amp; Archival Source Notes
+                </h2>
+                <ul id="spread-image-refs-list-right" class="notebook-img-refs text-[#1e1610]"></ul>
+              </div>
+
+              <div class="mt-2 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#554739] shrink-0">
+                <span>Figures 07 – 12</span>
+                <span>11 / 11</span>
               </div>
             </div>
           </article>
@@ -1908,16 +1277,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
 
       <!-- Bottom Notebook Navigation Controls -->
-      <div class="mt-3 flex flex-wrap items-center justify-between gap-3 px-2">
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-3 px-2">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
           <!-- Discreet colophon mark to toggle hidden Author Mode (or press Shift+E) -->
           <button id="btn-secret-edit" type="button" aria-label="Toggle author controls" class="font-antique text-sm text-[#c8bca4]/20 hover:text-[#c8bca4]/55 transition-colors select-none px-1">
             §
           </button>
-          <div class="author-only flex-wrap items-center gap-x-4 gap-y-2">
+          <div class="author-only flex-wrap items-center gap-x-3.5 gap-y-2">
             <span class="font-antique-sc text-[10px] tracking-widest uppercase px-2 py-0.5 rounded bg-[#9e1c24]/25 border border-[#b8222c]/50 text-[#e04852]">
               Edit Mode
             </span>
+            <button id="btn-open-assets-mgr" type="button" class="font-antique-sc text-xs tracking-wider px-3 py-1 rounded border border-[#dfd3b8]/30 text-[#f3ead6] hover:border-[#b8222c] hover:text-white transition-colors">
+              Assets Setup (12 + BGM)
+            </button>
             <button id="btn-customize-tip" type="button" class="font-prose italic text-sm text-[#c8bca4]/80 hover:text-[#f3ead6] transition-colors underline underline-offset-4 decoration-[#9e1c24]/70">
               Replace Figures
             </button>
@@ -1933,15 +1305,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
         </div>
         <div class="flex items-center gap-3">
-          <button id="btn-prev-bottom" type="button" class="font-antique-sc text-xs tracking-wider px-4 py-1.5 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white disabled:opacity-35 transition-colors" disabled="">
+          <button id="btn-prev-bottom" type="button" class="font-antique-sc text-xs tracking-wider px-4 py-1.5 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white disabled:opacity-35 transition-colors">
             ← Previous
           </button>
-          <button id="btn-next-bottom" type="button" class="font-antique-sc text-xs tracking-wider px-4 py-1.5 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white disabled:opacity-35 transition-colors">
+          <button id="btn-next-bottom" type="button" class="font-antique-sc text-xs tracking-wider px-4 py-1.5 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white disabled:opacity-35 transition-colors" disabled="">
             Next →
           </button>
         </div>
       </div>
-
     </div>
   </main>
 
@@ -1989,6 +1360,34 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- HIDDEN AUTHOR TOOL: BATCH ASSETS SETUP MODAL (12 FIGURES + BGM)       -->
+  <!-- ===================================================================== -->
+  <div id="assets-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-[#181310] border border-[#dfd3b8]/25 rounded-md max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#dfd3b8]/15 shrink-0">
+        <div>
+          <h3 class="font-antique text-xl text-[#f3ead6]">GitHub Pages Assets Setup</h3>
+          <p class="font-prose italic text-xs text-[#c8bca4]/75">Match your local <code class="text-[#e04852]">assets/</code> filenames once so every PNG/JPG/WebP and BGM loads reliably.</p>
+        </div>
+        <button id="btn-close-assets-modal" type="button" class="font-antique-sc text-xs tracking-wider text-[#c8bca4] hover:text-white px-2 py-1">Close ✕</button>
+      </div>
+
+      <div class="px-5 py-3 bg-[#120e0b] border-b border-[#dfd3b8]/15 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <button id="btn-batch-select" type="button" class="font-antique-sc text-xs tracking-wider px-3.5 py-2 rounded bg-[#9e1c24] text-[#f8f2e4] hover:bg-[#b8222c] transition-colors">
+          Batch Match Local Files (Select All)
+        </button>
+        <button id="btn-export-index-assets" type="button" class="font-antique-sc text-xs tracking-wider px-3.5 py-2 rounded border border-[#b8222c] bg-[#9e1c24]/25 text-[#f8f2e4] hover:bg-[#9e1c24]/50 transition-colors">
+          Download index.html (assets/)
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1">
+        <div id="assets-checklist-body" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Subtle Status Notification Toast -->
   <div id="status-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded bg-[#181310]/95 border border-[#dfd3b8]/25 text-[#f3ead6] font-prose italic text-sm shadow-2xl pointer-events-none hidden">Author Edit Mode enabled (Shift+E or § to hide).</div>
 
@@ -2000,7 +1399,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       'use strict';
 
       /* -------------------------------------------------------------------
-         1. HARVARD REFERENCING BIBLIOGRAPHY & IMAGE REFERENCES (SPREAD V)
+         1. HARVARD REFERENCING BIBLIOGRAPHY & IMAGE SOURCES (SPREADS X & XI)
       ------------------------------------------------------------------- */
       const bibliography = [
         'Blow, J. / Thekla, Inc. (2016) <em>The Witness</em> [Video game]. San Francisco: Thekla, Inc.',
@@ -2029,31 +1428,40 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         '<strong>Fig. 12:</strong> Simogo (2024) <em>The Centre of the Red Labyrinth</em>, <em>Lorelei and the Laser Eyes</em> [Video game screenshot]. Los Angeles: Annapurna Interactive.'
       ];
 
-      const spreadRefsList = document.getElementById('spread-refs-list');
-      const spreadImageRefsList = document.getElementById('spread-image-refs-list');
-
-      if (spreadRefsList) {
-        spreadRefsList.innerHTML = '';
-        bibliography.forEach(item => {
+      function populateList(container, items, indentClass) {
+        if (!container) return;
+        container.innerHTML = '';
+        items.forEach(item => {
           const li = document.createElement('li');
           li.innerHTML = item;
-          li.className = 'pl-5 -indent-5';
-          spreadRefsList.appendChild(li);
+          li.className = indentClass;
+          container.appendChild(li);
         });
       }
 
-      if (spreadImageRefsList) {
-        spreadImageRefsList.innerHTML = '';
-        imageReferences.forEach(item => {
-          const li = document.createElement('li');
-          li.innerHTML = item;
-          li.className = 'pl-4 -indent-4';
-          spreadImageRefsList.appendChild(li);
-        });
+      populateList(document.getElementById('spread-refs-list-left'), bibliography.slice(0, 5), 'pl-5 -indent-5');
+      populateList(document.getElementById('spread-refs-list-right'), bibliography.slice(5), 'pl-5 -indent-5');
+      populateList(document.getElementById('spread-image-refs-list-left'), imageReferences.slice(0, 6), 'pl-4 -indent-4');
+      populateList(document.getElementById('spread-image-refs-list-right'), imageReferences.slice(6), 'pl-4 -indent-4');
+
+      /* -------------------------------------------------------------------
+         2. STATUS TOAST HELPER
+      ------------------------------------------------------------------- */
+      const statusToast = document.getElementById('status-toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!statusToast) return;
+        statusToast.textContent = msg;
+        statusToast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          statusToast.classList.add('hidden');
+        }, 3200);
       }
 
       /* -------------------------------------------------------------------
-         2. SNOW CANVAS ANIMATION
+         3. SNOW CANVAS ANIMATION
       ------------------------------------------------------------------- */
       const snowCanvas = document.getElementById('snow-canvas');
       const ctx = snowCanvas.getContext('2d');
@@ -2073,7 +1481,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
 
       /* -------------------------------------------------------------------
-         3. SCROLL-DRIVEN CINEMATIC INTRO
+         4. SCROLL-DRIVEN CINEMATIC INTRO
       ------------------------------------------------------------------- */
       const scrollContainer = document.getElementById('intro-scroll-container');
       const sceneForest = document.getElementById('scene-forest');
@@ -2120,7 +1528,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           ariadneNav.style.pointerEvents = rect.bottom < window.innerHeight * 0.6 ? 'none' : 'auto';
         }
 
-        // Resume animation loop only when intro stage is in view or catching up
         if (rect.bottom > 0 || Math.abs(targetProgress - currentProgress) > 0.0005) {
           startIntroLoop();
         }
@@ -2192,7 +1599,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         sceneStudy.style.opacity = String(s4In);
         studyDiary.style.transform = `scale(${0.92 + s4Zoom * 0.32})`;
 
-        // Keep running while intro is visible or scroll interpolation is settling; pause when reading journal
         const introRect = scrollContainer.getBoundingClientRect();
         if ((introRect.bottom > 0 && snowOpacity > 0.01) || currentProgress !== targetProgress) {
           startIntroLoop();
@@ -2219,12 +1625,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       });
 
       /* -------------------------------------------------------------------
-         4. NOTEBOOK SPREAD NAVIGATION
+         5. NOTEBOOK SPREAD NAVIGATION & HIDDEN EDIT MODE
       ------------------------------------------------------------------- */
       const spreads = document.querySelectorAll('.notebook-spread');
       const spreadTabs = document.querySelectorAll('.spread-tab-btn');
       const btnPrevBottom = document.getElementById('btn-prev-bottom');
       const btnNextBottom = document.getElementById('btn-next-bottom');
+      const photoModal = document.getElementById('photo-modal');
+      const assetsModal = document.getElementById('assets-modal');
       let currentSpread = 0;
 
       function goToSpread(idx) {
@@ -2239,7 +1647,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       btnPrevBottom.addEventListener('click', () => goToSpread(currentSpread - 1));
       btnNextBottom.addEventListener('click', () => goToSpread(currentSpread + 1));
 
-      /* Discreet Author Edit Mode Toggle (Shift+E or faint § colophon mark) */
       const btnSecretEdit = document.getElementById('btn-secret-edit');
       function toggleEditMode(forceState) {
         const isEdit = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('edit-mode');
@@ -2250,12 +1657,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         btnSecretEdit.addEventListener('click', () => toggleEditMode());
       }
 
+      function closeAllModals() {
+        photoModal.classList.add('hidden');
+        photoModal.classList.remove('flex');
+        assetsModal.classList.add('hidden');
+        assetsModal.classList.remove('flex');
+      }
+
       document.addEventListener('keydown', e => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
-          if (e.key === 'Escape' && !photoModal.classList.contains('hidden')) {
-            photoModal.classList.add('hidden');
-            photoModal.classList.remove('flex');
-          }
+          if (e.key === 'Escape') closeAllModals();
           return;
         }
         if (e.shiftKey && e.key && e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -2263,11 +1674,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           toggleEditMode();
           return;
         }
-        if (!photoModal.classList.contains('hidden')) {
-          if (e.key === 'Escape') {
-            photoModal.classList.add('hidden');
-            photoModal.classList.remove('flex');
-          }
+        if (!photoModal.classList.contains('hidden') || !assetsModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeAllModals();
           return;
         }
         if (e.key === 'ArrowRight') goToSpread(currentSpread + 1);
@@ -2275,15 +1683,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       });
 
       /* -------------------------------------------------------------------
-         5. PHOTO LIGHTBOX & LOCAL IMAGE REPLACEMENT
+         6. PHOTO LIGHTBOX, 3-LAYER GITHUB ASSETS RESOLVER & BATCH SETUP
       ------------------------------------------------------------------- */
-      const photoModal = document.getElementById('photo-modal');
       const modalMediaContainer = document.getElementById('modal-media-container');
       const modalFigLabel = document.getElementById('modal-fig-label');
       const modalFigTitle = document.getElementById('modal-fig-title');
       const inputReplacePhoto = document.getElementById('input-replace-photo');
       const inputAssetFilename = document.getElementById('input-asset-filename');
       const btnResetPhoto = document.getElementById('btn-reset-photo');
+      const allPhotoSlots = Array.from(document.querySelectorAll('.photo-slot'));
       const originalPlaceholders = new Map();
       let activeFigureEl = null;
 
@@ -2292,10 +1700,58 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return figId.replace('-', '') + '.jpg';
       }
 
-      /**
-       * Automatically resolves .png / .jpg / .webp / .jpeg (and case/hyphen variants)
-       * inside ./assets/ if the initial extension returns 404.
-       */
+      function getFigNumber(figId) {
+        const m = String(figId || '').match(/(\d+)/);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
+      // Layer 2: Automatic GitHub Pages `assets/` directory discovery via GitHub REST API (cached once)
+      let githubAssetsPromise = null;
+      function fetchGithubAssetsListing() {
+        if (githubAssetsPromise) return githubAssetsPromise;
+        githubAssetsPromise = (async () => {
+          try {
+            const host = window.location.hostname || '';
+            if (!host.endsWith('.github.io')) return [];
+            const owner = host.split('.')[0];
+            const pathParts = window.location.pathname.split('/').filter(Boolean);
+            const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/assets`;
+            const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github.v3+json' } });
+            if (!res.ok) return [];
+            const data = await res.json();
+            if (!Array.isArray(data)) return [];
+            return data.filter(item => item && item.type === 'file').map(item => item.name);
+          } catch (err) {
+            return [];
+          }
+        })();
+        return githubAssetsPromise;
+      }
+
+      function matchFilenameForFig(fileList, figId) {
+        const num = getFigNumber(figId);
+        if (!num || !fileList || !fileList.length) return null;
+        const pad2 = String(num).padStart(2, '0');
+        const imgFiles = fileList.filter(n => /\.(png|jpe?g|webp|avif|gif|svg)$/i.test(n));
+
+        // Priority 1: explicit fig01 / fig-01 / fig_01 / fig 01 / fig1
+        const strictRe = new RegExp(`fig[\\s_-]*0?${num}(?!\\d)`, 'i');
+        const strictHit = imgFiles.find(n => strictRe.test(n));
+        if (strictHit) return strictHit;
+
+        // Priority 2: leading or isolated number like "01.png", "1.png", "02_hotel.png"
+        const numRe = new RegExp(`(^|[^\\d])(?:0?${num}|${pad2})(?!\\d)`, 'i');
+        return imgFiles.find(n => numRe.test(n)) || null;
+      }
+
+      function matchFilenameForAudio(fileList) {
+        if (!fileList || !fileList.length) return null;
+        const audioFiles = fileList.filter(n => /\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(n));
+        if (!audioFiles.length) return null;
+        return audioFiles.find(n => /bgm|music|audio|theme|sound/i.test(n)) || audioFiles[0];
+      }
+
       function buildImageFallbackList(currentSrc, figId) {
         if (!currentSrc || currentSrc.startsWith('data:') || currentSrc.startsWith('blob:')) return [];
         const cleanSrc = currentSrc.split('?')[0];
@@ -2305,14 +1761,21 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const dotIdx = file.lastIndexOf('.');
         const base = dotIdx > 0 ? file.slice(0, dotIdx) : file;
 
+        const num = getFigNumber(figId);
+        const pad2 = String(num).padStart(2, '0');
         const baseVariants = [base];
-        if (figId) {
-          const compact = figId.replace('-', '');
-          const capCompact = compact.charAt(0).toUpperCase() + compact.slice(1);
-          [compact, figId, capCompact].forEach(v => {
-            if (!baseVariants.includes(v)) baseVariants.push(v);
-          });
-        }
+        [
+          `fig${pad2}`,
+          `fig-${pad2}`,
+          `fig_${pad2}`,
+          `Fig${pad2}`,
+          `fig${num}`,
+          `Fig ${pad2}`,
+          `${pad2}`,
+          `${num}`
+        ].forEach(v => {
+          if (v && !baseVariants.includes(v)) baseVariants.push(v);
+        });
 
         const exts = ['.png', '.jpg', '.webp', '.jpeg', '.PNG', '.JPG', '.JPEG', '.WEBP'];
         const candidates = [];
@@ -2327,40 +1790,61 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         return candidates;
       }
 
-      function attachImageAutoFallback(img, figId) {
+      function attachImageAutoFallback(img, slot) {
         if (!img || img.dataset.fallbackBound === '1') return;
         const initialSrc = img.getAttribute('src') || '';
         if (!initialSrc || initialSrc.startsWith('data:') || initialSrc.startsWith('blob:')) return;
 
         img.dataset.fallbackBound = '1';
+        const figId = slot.dataset.figId;
         const candidates = buildImageFallbackList(initialSrc, figId);
         let attempt = 0;
+        let triedGithubApi = false;
 
-        function tryNext() {
-          if (attempt >= candidates.length) return;
-          const nextUrl = candidates[attempt++];
-          img.setAttribute('src', nextUrl);
+        async function handleLoadError() {
+          // Try GitHub Pages repo API first for exact real filename match
+          if (!triedGithubApi && window.location.hostname.endsWith('.github.io')) {
+            triedGithubApi = true;
+            const repoFiles = await fetchGithubAssetsListing();
+            const exactMatch = matchFilenameForFig(repoFiles, figId);
+            if (exactMatch) {
+              const matchedUrl = 'assets/' + encodeURIComponent(exactMatch);
+              if (img.getAttribute('src') !== matchedUrl) {
+                slot.dataset.assetFile = exactMatch;
+                img.setAttribute('src', matchedUrl);
+                return;
+              }
+            }
+          }
+
+          // Fallback through extension & naming variants
+          if (attempt < candidates.length) {
+            img.setAttribute('src', candidates[attempt++]);
+            return;
+          }
+
+          // Final graceful fallback: restore clean SVG illustration instead of broken icon
+          const fallbackSvg = originalPlaceholders.get(figId);
+          const mediaBox = slot.querySelector('.photo-media');
+          if (fallbackSvg && mediaBox && !fallbackSvg.includes('<img')) {
+            mediaBox.innerHTML = fallbackSvg;
+          }
         }
 
-        img.addEventListener('error', tryNext);
+        img.addEventListener('error', handleLoadError);
 
-        // If the image already failed before the script ran, trigger fallback right away
         if (img.complete && img.naturalWidth === 0) {
-          tryNext();
+          handleLoadError();
         }
       }
 
       function initExportedAssetFallbacks() {
-        document.querySelectorAll('.photo-slot').forEach(slot => {
+        allPhotoSlots.forEach(slot => {
           const img = slot.querySelector('.photo-media > img');
-          if (img) attachImageAutoFallback(img, slot.dataset.figId);
+          if (img) attachImageAutoFallback(img, slot);
         });
       }
 
-      /**
-       * Safely clones an <img> or <svg> node into the lightbox container.
-       * Uses setAttribute('class', ...) instead of .className because SVGElement.className is read-only.
-       */
       function renderMediaInModal(sourceEl) {
         if (!sourceEl) return;
         try {
@@ -2381,7 +1865,36 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
       }
 
-      document.querySelectorAll('.photo-slot').forEach(fig => {
+      function applyLocalImageFileToSlot(slot, file) {
+        if (!slot || !file) return;
+        slot.dataset.assetFile = file.name;
+        if (slot === activeFigureEl && inputAssetFilename) {
+          inputAssetFilename.value = file.name;
+        }
+
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const dataUrl = ev.target && ev.target.result;
+          if (!dataUrl) return;
+          const mediaBox = slot.querySelector('.photo-media');
+          const img = document.createElement('img');
+          img.src = dataUrl;
+          img.alt = slot.dataset.figTitle || '';
+          img.decoding = 'async';
+          mediaBox.innerHTML = '';
+          mediaBox.appendChild(img);
+
+          if (slot === activeFigureEl && !photoModal.classList.contains('hidden')) {
+            renderMediaInModal(mediaBox.firstElementChild);
+          }
+          if (!assetsModal.classList.contains('hidden')) {
+            renderAssetsChecklist();
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      allPhotoSlots.forEach(fig => {
         const figId = fig.dataset.figId;
         const mediaBox = fig.querySelector('.photo-media');
         if (figId && mediaBox) {
@@ -2417,30 +1930,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       inputReplacePhoto.addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file || !activeFigureEl) return;
-
-        // Remember exact filename so GitHub Pages index.html links to assets/<filename>
-        activeFigureEl.dataset.assetFile = file.name;
-        if (inputAssetFilename) inputAssetFilename.value = file.name;
-
-        // Read as Data URL for instant preview & optional offline single-file backup
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const dataUrl = ev.target && ev.target.result;
-          if (!dataUrl || !activeFigureEl) return;
-
-          const mediaBox = activeFigureEl.querySelector('.photo-media');
-          const img = document.createElement('img');
-          img.src = dataUrl;
-          img.alt = activeFigureEl.dataset.figTitle || '';
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          mediaBox.innerHTML = '';
-          mediaBox.appendChild(img);
-
-          // Show full uncropped image inside lightbox
-          renderMediaInModal(mediaBox.firstElementChild);
-        };
-        reader.readAsDataURL(file);
+        applyLocalImageFileToSlot(activeFigureEl, file);
         inputReplacePhoto.value = '';
       });
 
@@ -2455,36 +1945,239 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         const mediaBox = activeFigureEl.querySelector('.photo-media');
         mediaBox.innerHTML = originalHtml;
-
         renderMediaInModal(mediaBox.firstElementChild);
       });
 
-      /**
-       * Exports either:
-       *  - useAssetsFolder = true  -> Lightweight GitHub Pages `index.html` referencing `./assets/<filename>`
-       *  - useAssetsFolder = false -> Offline single-file HTML with embedded Base64 media
-       */
+      const btnClosePhotoModal = document.getElementById('btn-close-photo-modal');
+      if (btnClosePhotoModal) btnClosePhotoModal.addEventListener('click', closeAllModals);
+      photoModal.addEventListener('click', e => {
+        if (e.target === photoModal) closeAllModals();
+      });
+
+      const btnCustomizeTip = document.getElementById('btn-customize-tip');
+      if (btnCustomizeTip) {
+        btnCustomizeTip.addEventListener('click', () => {
+          const activeSpread = spreads[currentSpread];
+          const firstFig = activeSpread ? activeSpread.querySelector('.photo-slot') : null;
+          if (firstFig) {
+            firstFig.click();
+          } else {
+            showToast('Navigate to Spreads I–IX and click any figure to replace it.');
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         7. BATCH ASSETS SETUP MANAGER (12 FIGURES + BGM)
+      ------------------------------------------------------------------- */
+      const bgmAudio = document.getElementById('bgm-audio');
+      const btnOpenAssetsMgr = document.getElementById('btn-open-assets-mgr');
+      const btnCloseAssetsModal = document.getElementById('btn-close-assets-modal');
+      const btnBatchSelect = document.getElementById('btn-batch-select');
+      const inputBatchAssets = document.getElementById('input-batch-assets');
+      const inputSingleAssetPick = document.getElementById('input-single-asset-pick');
+      const assetsChecklistBody = document.getElementById('assets-checklist-body');
+      let singlePickTarget = null;
+
+      function applyLocalAudioFile(file) {
+        if (!file || !bgmAudio) return;
+        bgmAudio.dataset.assetFile = file.name;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const dataUrl = ev.target && ev.target.result;
+          if (!dataUrl) return;
+          bgmAudio.setAttribute('src', dataUrl);
+          bgmAudio.load();
+          bgmAudio.volume = 0.45;
+          if (!assetsModal.classList.contains('hidden')) {
+            renderAssetsChecklist();
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function renderAssetsChecklist() {
+        if (!assetsChecklistBody) return;
+        assetsChecklistBody.innerHTML = '';
+
+        // 12 Figure Rows
+        allPhotoSlots.forEach(slot => {
+          const figId = slot.dataset.figId;
+          const label = slot.dataset.figLabel || figId;
+          const filename = slot.dataset.assetFile || getDefaultAssetFilename(slot);
+          const hasCustom = Boolean(slot.dataset.assetFile) || Boolean(slot.querySelector('.photo-media > img'));
+
+          const row = document.createElement('div');
+          row.className = 'flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 px-3 py-2 rounded bg-[#120e0b] border border-[#dfd3b8]/15';
+
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <span class="font-antique-sc text-xs text-[#e04852] w-14 shrink-0">${label}</span>
+              <span class="font-prose text-xs text-[#dfd3b8]/85 truncate" title="${slot.dataset.figTitle || ''}">${slot.dataset.figTitle || ''}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[10px] font-antique-sc uppercase px-1.5 py-0.5 rounded ${hasCustom ? 'bg-emerald-900/50 text-emerald-300 border border-emerald-700/40' : 'bg-[#2a221b] text-[#c8bca4]/70 border border-[#dfd3b8]/15'}">${hasCustom ? 'Ready' : 'Default'}</span>
+              <input type="text" value="${filename}" data-row-fig="${figId}" class="asset-name-input bg-[#0b0907] border border-[#dfd3b8]/25 rounded px-2 py-1 text-[#f3ead6] font-mono text-[11px] w-36 focus:outline-none focus:border-[#b8222c]" />
+              <button type="button" data-pick-fig="${figId}" class="btn-pick-single font-antique-sc text-[11px] px-2.5 py-1 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white transition-colors">Pick</button>
+            </div>
+          `;
+          assetsChecklistBody.appendChild(row);
+        });
+
+        // BGM Row
+        const bgmFile = bgmAudio.dataset.assetFile || bgmAudio.dataset.defaultAsset || 'bgm.mp3';
+        const bgmReady = Boolean(bgmAudio.dataset.assetFile);
+        const bgmRow = document.createElement('div');
+        bgmRow.className = 'flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 px-3 py-2 rounded bg-[#1a1310] border border-[#9e1c24]/40 mt-3';
+        bgmRow.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="font-antique-sc text-xs text-[#e04852] w-14 shrink-0">BGM</span>
+            <span class="font-prose text-xs text-[#dfd3b8]/85 truncate">Background Music Audio Track</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[10px] font-antique-sc uppercase px-1.5 py-0.5 rounded ${bgmReady ? 'bg-emerald-900/50 text-emerald-300 border border-emerald-700/40' : 'bg-[#2a221b] text-[#c8bca4]/70 border border-[#dfd3b8]/15'}">${bgmReady ? 'Ready' : 'Default'}</span>
+            <input type="text" value="${bgmFile}" data-row-bgm="1" class="asset-bgm-input bg-[#0b0907] border border-[#dfd3b8]/25 rounded px-2 py-1 text-[#f3ead6] font-mono text-[11px] w-36 focus:outline-none focus:border-[#b8222c]" />
+            <button type="button" data-pick-bgm="1" class="btn-pick-single font-antique-sc text-[11px] px-2.5 py-1 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white transition-colors">Pick</button>
+          </div>
+        `;
+        assetsChecklistBody.appendChild(bgmRow);
+
+        // Bind manual filename edits & individual Pick buttons
+        assetsChecklistBody.querySelectorAll('.asset-name-input').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const slot = allPhotoSlots.find(s => s.dataset.figId === inp.dataset.rowFig);
+            if (!slot) return;
+            const val = inp.value.trim();
+            if (val) slot.dataset.assetFile = val;
+            else delete slot.dataset.assetFile;
+          });
+        });
+
+        const bgmInp = assetsChecklistBody.querySelector('.asset-bgm-input');
+        if (bgmInp) {
+          bgmInp.addEventListener('input', () => {
+            const val = bgmInp.value.trim();
+            if (val) bgmAudio.dataset.assetFile = val;
+            else delete bgmAudio.dataset.assetFile;
+          });
+        }
+
+        assetsChecklistBody.querySelectorAll('.btn-pick-single').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.pickBgm) {
+              singlePickTarget = { type: 'bgm' };
+              inputSingleAssetPick.accept = 'audio/*';
+            } else {
+              singlePickTarget = { type: 'fig', figId: btn.dataset.pickFig };
+              inputSingleAssetPick.accept = 'image/*';
+            }
+            inputSingleAssetPick.click();
+          });
+        });
+      }
+
+      if (btnOpenAssetsMgr) {
+        btnOpenAssetsMgr.addEventListener('click', () => {
+          renderAssetsChecklist();
+          assetsModal.classList.remove('hidden');
+          assetsModal.classList.add('flex');
+        });
+      }
+      if (btnCloseAssetsModal) btnCloseAssetsModal.addEventListener('click', closeAllModals);
+      assetsModal.addEventListener('click', e => {
+        if (e.target === assetsModal) closeAllModals();
+      });
+
+      if (btnBatchSelect && inputBatchAssets) {
+        btnBatchSelect.addEventListener('click', () => inputBatchAssets.click());
+        inputBatchAssets.addEventListener('change', e => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+
+          const names = files.map(f => f.name);
+          let matchedFigs = 0;
+          let matchedBgm = false;
+
+          allPhotoSlots.forEach(slot => {
+            const bestName = matchFilenameForFig(names, slot.dataset.figId);
+            if (bestName) {
+              const fileObj = files.find(f => f.name === bestName);
+              if (fileObj) {
+                applyLocalImageFileToSlot(slot, fileObj);
+                matchedFigs++;
+              }
+            }
+          });
+
+          const bestAudio = matchFilenameForAudio(names);
+          if (bestAudio) {
+            const audioObj = files.find(f => f.name === bestAudio);
+            if (audioObj) {
+              applyLocalAudioFile(audioObj);
+              matchedBgm = true;
+            }
+          }
+
+          renderAssetsChecklist();
+          showToast(`Matched ${matchedFigs}/12 figures${matchedBgm ? ' + BGM' : ''}.`);
+          inputBatchAssets.value = '';
+        });
+      }
+
+      if (inputSingleAssetPick) {
+        inputSingleAssetPick.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file || !singlePickTarget) return;
+          if (singlePickTarget.type === 'bgm') {
+            applyLocalAudioFile(file);
+            showToast(`BGM set to assets/${file.name}`);
+          } else {
+            const slot = allPhotoSlots.find(s => s.dataset.figId === singlePickTarget.figId);
+            if (slot) {
+              applyLocalImageFileToSlot(slot, file);
+              showToast(`${slot.dataset.figLabel} set to assets/${file.name}`);
+            }
+          }
+          renderAssetsChecklist();
+          inputSingleAssetPick.value = '';
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         8. CLEAN EXPORT FOR GITHUB PAGES (`index.html` + `assets/`)
+      ------------------------------------------------------------------- */
       function exportFinalHtml(filename = 'index.html', useAssetsFolder = true) {
         try {
           const docClone = document.documentElement.cloneNode(true);
 
-          // Always export in spotless Presentation Mode (hide author controls & photo modal)
+          // Strip any preview-environment injected scripts so exported HTML is spotless
+          docClone.querySelectorAll('[data-bard-client-injected]').forEach(el => el.remove());
+
+          // Always export in spotless Presentation Mode
           const bodyClone = docClone.querySelector('body');
           if (bodyClone) bodyClone.classList.remove('edit-mode');
 
-          const modal = docClone.querySelector('#photo-modal');
-          if (modal) {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-          }
+          ['photo-modal', 'assets-modal'].forEach(id => {
+            const m = docClone.querySelector('#' + id);
+            if (m) {
+              m.classList.add('hidden');
+              m.classList.remove('flex');
+            }
+          });
 
-          // Clear dynamically populated reference lists so they won't duplicate on load
-          ['spread-refs-list', 'spread-image-refs-list'].forEach(id => {
+          // Clear dynamically populated lists so they won't duplicate on load
+          [
+            'spread-refs-list-left',
+            'spread-refs-list-right',
+            'spread-image-refs-list-left',
+            'spread-image-refs-list-right',
+            'assets-checklist-body'
+          ].forEach(id => {
             const list = docClone.querySelector('#' + id);
             if (list) list.innerHTML = '';
           });
 
-          // If exporting for GitHub Pages (`assets/` folder), replace heavy Base64 data with lightweight external paths
+          // Link to external ./assets/ files when exporting lightweight GitHub Pages index.html
           if (useAssetsFolder) {
             docClone.querySelectorAll('.photo-slot').forEach(slot => {
               const rawName = (slot.dataset.assetFile || getDefaultAssetFilename(slot)).replace(/^\.?\/?assets\//i, '');
@@ -2507,7 +2200,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             }
           }
 
-          // Reset scroll-driven intro inline states so the exported file opens cleanly at Stage I
+          // Reset scroll-driven intro inline states so exported file opens cleanly at Stage I
           ['scene-forest', 'scene-facade', 'scene-staircase', 'scene-study', 'forest-epigraph', 'scroll-prompt', 'ariadne-nav'].forEach(id => {
             const el = docClone.querySelector('#' + id);
             if (el) el.removeAttribute('style');
@@ -2525,7 +2218,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           docClone.querySelectorAll('.notebook-spread').forEach((sp, idx) => sp.classList.toggle('active', idx === 0));
           docClone.querySelectorAll('.spread-tab-btn').forEach((tab, idx) => tab.classList.toggle('active', idx === 0));
 
-          // Reset BGM button & toast state in exported file while preserving audio src
+          // Reset BGM button & toast state
           const bgmLabelClone = docClone.querySelector('#bgm-label');
           if (bgmLabelClone) bgmLabelClone.textContent = 'BGM: Off';
           const bgmDotClone = docClone.querySelector('#bgm-dot');
@@ -2549,69 +2242,28 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(downloadUrl), 1500);
           showToast(useAssetsFolder
-            ? `Exported lightweight ${filename} linked to ./assets/ folder.`
+            ? `Exported clean ${filename} linked to ./assets/ folder.`
             : `Exported standalone ${filename} with embedded media.`);
         } catch (err) {
           console.error('Export failed:', err);
+          showToast('Export failed. Check console for details.');
         }
       }
 
       const btnExportIndex = document.getElementById('btn-export-index');
       const btnExportIndexBar = document.getElementById('btn-export-index-bar');
+      const btnExportIndexAssets = document.getElementById('btn-export-index-assets');
       const btnExportHtml = document.getElementById('btn-export-html');
       const btnExportHtmlBar = document.getElementById('btn-export-html-bar');
       if (btnExportIndex) btnExportIndex.addEventListener('click', () => exportFinalHtml('index.html', true));
       if (btnExportIndexBar) btnExportIndexBar.addEventListener('click', () => exportFinalHtml('index.html', true));
+      if (btnExportIndexAssets) btnExportIndexAssets.addEventListener('click', () => exportFinalHtml('index.html', true));
       if (btnExportHtml) btnExportHtml.addEventListener('click', () => exportFinalHtml('another_asterion_final.html', false));
       if (btnExportHtmlBar) btnExportHtmlBar.addEventListener('click', () => exportFinalHtml('another_asterion_final.html', false));
 
-      /* Photo Modal Close & Replace Figures Shortcut */
-      function closePhotoModal() {
-        photoModal.classList.add('hidden');
-        photoModal.classList.remove('flex');
-      }
-
-      const btnClosePhotoModal = document.getElementById('btn-close-photo-modal');
-      if (btnClosePhotoModal) {
-        btnClosePhotoModal.addEventListener('click', closePhotoModal);
-      }
-      photoModal.addEventListener('click', e => {
-        if (e.target === photoModal) closePhotoModal();
-      });
-
-      const btnCustomizeTip = document.getElementById('btn-customize-tip');
-      if (btnCustomizeTip) {
-        btnCustomizeTip.addEventListener('click', () => {
-          const activeSpread = spreads[currentSpread];
-          const firstFig = activeSpread ? activeSpread.querySelector('.photo-slot') : null;
-          if (firstFig) {
-            firstFig.click();
-          } else {
-            showToast('Navigate to Spreads I–IV and click any figure to replace it.');
-          }
-        });
-      }
-
       /* -------------------------------------------------------------------
-         6. STATUS TOAST NOTIFICATION
+         9. BACKGROUND MUSIC (BGM) PLAYER WITH AUTO-RESOLVE
       ------------------------------------------------------------------- */
-      const statusToast = document.getElementById('status-toast');
-      let toastTimer = null;
-
-      function showToast(msg) {
-        if (!statusToast) return;
-        statusToast.textContent = msg;
-        statusToast.classList.remove('hidden');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          statusToast.classList.add('hidden');
-        }, 3200);
-      }
-
-      /* -------------------------------------------------------------------
-         7. BACKGROUND MUSIC (BGM) PLAYER
-      ------------------------------------------------------------------- */
-      const bgmAudio = document.getElementById('bgm-audio');
       const btnBgmToggle = document.getElementById('btn-bgm-toggle');
       const bgmLabel = document.getElementById('bgm-label');
       const bgmDot = document.getElementById('bgm-dot');
@@ -2650,9 +2302,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             bgmAudio.volume = 0.45;
             const playPromise = bgmAudio.play();
             if (playPromise && typeof playPromise.catch === 'function') {
-              playPromise.catch(err => {
-                console.error('BGM playback failed:', err);
-                showToast('Unable to play audio. Try loading the file again.');
+              playPromise.catch(() => {
                 updateBgmUI(false);
               });
             }
@@ -2670,24 +2320,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         inputBgmFile.addEventListener('change', e => {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
-
-          // Remember exact BGM filename for GitHub Pages assets/ folder export
-          bgmAudio.dataset.assetFile = file.name;
-
-          const reader = new FileReader();
-          reader.onload = ev => {
-            const dataUrl = ev.target && ev.target.result;
-            if (!dataUrl) return;
-            bgmAudio.setAttribute('src', dataUrl);
-            bgmAudio.load();
-            bgmAudio.volume = 0.45;
-            const playPromise = bgmAudio.play();
-            if (playPromise && typeof playPromise.catch === 'function') {
-              playPromise.catch(() => updateBgmUI(false));
-            }
-            showToast(`BGM loaded — GitHub path set to assets/${file.name}`);
-          };
-          reader.readAsDataURL(file);
+          applyLocalAudioFile(file);
+          setTimeout(() => {
+            const p = bgmAudio.play();
+            if (p && typeof p.catch === 'function') p.catch(() => updateBgmUI(false));
+          }, 120);
+          showToast(`BGM loaded — GitHub path set to assets/${file.name}`);
           inputBgmFile.value = '';
         });
 
@@ -2696,9 +2334,33 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         const bgmExtCandidates = ['.mp3', '.wav', '.ogg', '.m4a', '.MP3', '.WAV'];
         let bgmFallbackIdx = 0;
-        bgmAudio.addEventListener('error', () => {
+        let bgmTriedGithub = false;
+
+        bgmAudio.addEventListener('error', async () => {
           const curSrc = bgmAudio.getAttribute('src') || '';
-          if (curSrc && !curSrc.startsWith('data:') && !curSrc.startsWith('blob:') && bgmFallbackIdx < bgmExtCandidates.length) {
+          if (!curSrc || curSrc.startsWith('data:') || curSrc.startsWith('blob:')) {
+            updateBgmUI(false);
+            return;
+          }
+
+          if (!bgmTriedGithub && window.location.hostname.endsWith('.github.io')) {
+            bgmTriedGithub = true;
+            const repoFiles = await fetchGithubAssetsListing();
+            const audioMatch = matchFilenameForAudio(repoFiles);
+            if (audioMatch) {
+              const matchedUrl = 'assets/' + encodeURIComponent(audioMatch);
+              if (matchedUrl !== curSrc) {
+                bgmAudio.dataset.assetFile = audioMatch;
+                bgmAudio.setAttribute('src', matchedUrl);
+                bgmAudio.load();
+                const retryPlay = bgmAudio.play();
+                if (retryPlay && typeof retryPlay.catch === 'function') retryPlay.catch(() => {});
+                return;
+              }
+            }
+          }
+
+          if (bgmFallbackIdx < bgmExtCandidates.length) {
             const dot = curSrc.lastIndexOf('.');
             const base = dot > 0 ? curSrc.slice(0, dot) : curSrc;
             while (bgmFallbackIdx < bgmExtCandidates.length) {
@@ -2712,13 +2374,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               }
             }
           }
+
           updateBgmUI(false);
-          showToast('Audio file could not be decoded.');
+          showToast('Audio file not found in ./assets/.');
         });
       }
 
       /* -------------------------------------------------------------------
-         8. INITIALIZE ON LOAD
+         10. INITIALIZE ON LOAD
       ------------------------------------------------------------------- */
       initExportedAssetFallbacks();
 
