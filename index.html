@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="en"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Another Asterion: Labyrinthine Space and the Architecture of Memory in Lorelei and the Laser Eyes</title>
+
+  <!-- Google Fonts: Antique Old-Style Serif Typography (No Handwriting Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IM+Fell+English+SC&amp;family=IM+Fell+English:ital@0;1&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --obsidian: #0b0a09;
+      --cover-dark: #191410;
+      --cover-mid: #251e18;
+      --paper-light: #dfd3b8;
+      --paper-edge: #d2c2a1;
+      --ink: #241c15;
+      --ink-muted: #594b3d;
+      --oxblood: #9e1c24;
+      --oxblood-bright: #b8222c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--obsidian);
+      color: var(--paper-light);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'EB Garamond', 'Libre Baskerville', Georgia, serif;
+      background-color: var(--obsidian);
+      color: var(--paper-light);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-antique { font-family: 'IM Fell English', Georgia, serif; }
+    .font-antique-sc { font-family: 'IM Fell English SC', Georgia, serif; }
+    .font-prose { font-family: 'EB Garamond', 'Libre Baskerville', Georgia, serif; }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Sticky Scroll Stage */
+    #intro-scroll-container {
+      position: relative;
+      height: 450vh;
+      width: 100%;
+      background: var(--obsidian);
+    }
+
+    #intro-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 48%, #1c1816 0%, #0b0a09 74%);
+    }
+
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    @keyframes laserPulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.26); }
+    }
+    .laser-pulse {
+      animation: laserPulse 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+    .scroll-bob {
+      animation: gentleBob 2.2s ease-in-out infinite;
+    }
+
+    /* Minimal Roman Numeral Progress Rail */
+    .ariadne-dot {
+      transition: all 0.25s ease;
+    }
+    .ariadne-dot.active {
+      background-color: var(--oxblood-bright);
+      box-shadow: 0 0 10px rgba(184, 34, 44, 0.85);
+      transform: scale(1.35);
+    }
+
+    /* Study Desk Backdrop for Antique Notebook */
+    #journal-section {
+      position: relative;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 24%, rgba(44, 35, 28, 0.72) 0%, rgba(11, 10, 9, 0.99) 74%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 32px);
+      padding: 4.75rem 1.25rem 5rem;
+    }
+
+    /* ===================================================================== */
+    /* ANTIQUE 19TH-CENTURY HARDCOVER NOTEBOOK                               */
+    /* ===================================================================== */
+    .notebook-outer-cover {
+      position: relative;
+      width: min(1240px, 95vw);
+      margin: 0 auto;
+      padding: 13px 15px 15px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 235, 200, 0.04) 0%, transparent 50%),
+        linear-gradient(145deg, #2b231c 0%, #1c1612 48%, #15100d 100%);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.9),
+        0 8px 24px rgba(0, 0, 0, 0.7),
+        inset 0 1px 1px rgba(255, 240, 215, 0.12),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Oxidized Antique Brass Clasp protruding on Right Cover Edge */
+    .brass-clasp {
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 54px;
+      border-radius: 0 7px 7px 0;
+      background: linear-gradient(180deg, #5e4b32 0%, #8c734c 28%, #473723 65%, #705a3b 100%);
+      box-shadow:
+        4px 4px 12px rgba(0, 0, 0, 0.7),
+        inset 1px 1px 2px rgba(255, 236, 195, 0.35),
+        inset -1px -1px 3px rgba(0, 0, 0, 0.6);
+      border: 1px solid #302417;
+      border-left: none;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .brass-clasp::after {
+      content: '';
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 16px;
+      border-radius: 3px;
+      background: #2b2116;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+    }
+
+    /* Stacked Aged Page Block */
+    .notebook-page-block {
+      position: relative;
+      border-radius: 7px;
+      background-color: var(--paper-light);
+      box-shadow:
+        -5px 0 0 -1px #c7b695,
+        -6px 0 0 -1px rgba(36, 28, 21, 0.45),
+        -10px 0 0 -3px #b5a380,
+        -11px 0 0 -3px rgba(36, 28, 21, 0.4),
+        5px 0 0 -1px #c7b695,
+        6px 0 0 -1px rgba(36, 28, 21, 0.45),
+        10px 0 0 -3px #b5a380,
+        11px 0 0 -3px rgba(36, 28, 21, 0.4),
+        0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Aged Parchment / Rag Paper Surface (No Modern Graph Grid) */
+    .parchment-surface {
+      background-color: var(--paper-light);
+      background-image:
+        radial-gradient(ellipse at 50% 50%, rgba(236, 226, 204, 0.55) 0%, rgba(206, 190, 157, 0.42) 78%, rgba(176, 156, 122, 0.55) 100%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.075'/%3E%3C/svg%3E");
+      color: var(--ink);
+    }
+
+    /* Aged Oxblood Silk Bookmark Ribbon */
+    .bookmark-ribbon {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 17px;
+      height: 70px;
+      background: linear-gradient(180deg, #6e1218 0%, #9e1c24 62%, #7c151c 100%);
+      z-index: 24;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    /* Deep Realistic Curved Central Spine Gutter Shadow (Desktop) */
+    .spine-crease {
+      display: none;
+    }
+
+    /* CRITICAL LAYOUT FIX: Strict Fixed Book Spread Height on Desktop */
+    .notebook-spread {
+      display: none;
+      width: 100%;
+      border-radius: 7px;
+      overflow: hidden;
+      animation: pageFadeIn 0.38s ease forwards;
+    }
+    .notebook-spread.active {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-left {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem 1.75rem 1.5rem;
+      min-height: 0;
+      box-shadow: inset 0 0 36px rgba(92, 69, 43, 0.14);
+    }
+
+    .page-right {
+      position: relative;
+      padding: 0;
+      min-height: 0;
+      overflow: hidden;
+      background-color: #1e1813;
+    }
+
+    .photo-grid {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: grid;
+      gap: 3px;
+      background: #1e1813;
+    }
+    .photo-grid-two {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .photo-grid-three {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+    .photo-grid-four {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .photo-slot {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: #14110e;
+    }
+
+    /* Mobile fallback aspect ratio for stacked photo slots */
+    @media (max-width: 959px) {
+      .photo-slot {
+        aspect-ratio: 4 / 3;
+        min-height: 220px;
+      }
+      .brass-clasp {
+        display: none;
+      }
+    }
+
+    /* Desktop Strict Fixed Height & Two-Column Spread */
+    @media (min-width: 960px) {
+      .spine-crease {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 68px;
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 20;
+        background: linear-gradient(
+          to right,
+          rgba(30, 22, 14, 0) 0%,
+          rgba(30, 22, 14, 0.08) 28%,
+          rgba(30, 22, 14, 0.28) 47%,
+          rgba(18, 13, 8, 0.42) 50%,
+          rgba(30, 22, 14, 0.24) 53%,
+          rgba(30, 22, 14, 0.06) 72%,
+          rgba(30, 22, 14, 0) 100%
+        );
+      }
+
+      .notebook-spread.active {
+        min-height: 690px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: stretch;
+      }
+
+      .page-left {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        padding: 1.85rem 2.6rem 1.35rem 2.25rem;
+      }
+
+      .page-right {
+        position: relative;
+        height: auto;
+        min-height: 0;
+        overflow: hidden;
+        padding: 0;
+      }
+
+      /* Lock right photo grid strictly to the left page's rendered height */
+      .page-right .photo-grid {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .page-right-text {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        padding: 1.85rem 2.25rem 1.35rem 2.6rem;
+      }
+    }
+
+    /* Parchment Right Page Variant for Spread V (Image References) */
+    .page-right-text {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem 1.75rem 1.5rem;
+      min-height: 0;
+      box-shadow: inset 0 0 36px rgba(92, 69, 43, 0.14);
+      border-top: 1px solid rgba(36, 28, 21, 0.12);
+    }
+    @media (min-width: 960px) {
+      .page-right-text {
+        border-top: none;
+      }
+    }
+
+    /* Reference URL Styling so Long Links Wrap Cleanly */
+    .ref-link {
+      color: var(--oxblood);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: rgba(158, 28, 36, 0.35);
+      word-break: break-all;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+    .ref-link:hover {
+      color: #6e1218;
+      text-decoration-color: rgba(110, 18, 24, 0.8);
+    }
+
+    /* Absolute-Positioned Full-Bleed Media (Mathematically Prevents Expansion) */
+    .photo-slot .photo-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .photo-slot .photo-media > img,
+    .photo-slot .photo-media > svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .photo-slot:hover .photo-media > img,
+    .photo-slot:hover .photo-media > svg {
+      transform: scale(1.04);
+    }
+
+    .slot-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2.25rem 1.05rem 0.75rem;
+      background: linear-gradient(to top, rgba(16, 12, 9, 0.92) 0%, rgba(16, 12, 9, 0.62) 55%, rgba(16, 12, 9, 0) 100%);
+      color: #efe5cf;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .photo-grid-four .slot-caption {
+      padding: 1.85rem 0.85rem 0.65rem;
+    }
+    .slot-hover-hint {
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .photo-slot:hover .slot-hover-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Antique Drop Cap */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'IM Fell English', Georgia, serif;
+      font-size: 2.85rem;
+      line-height: 0.84;
+      padding-right: 0.45rem;
+      padding-top: 0.14rem;
+      color: var(--oxblood);
+      font-weight: 400;
+    }
+
+    /* Keep Borges Epilogue Quote on a Single Line on Desktop Spreads */
+    .single-line-quote {
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    @media (min-width: 960px) {
+      .single-line-quote {
+        font-size: clamp(11.5px, 1.08vw, 14.2px);
+        white-space: nowrap;
+        letter-spacing: -0.01em;
+      }
+    }
+
+    /* Top Center Roman Numeral Switcher Tabs */
+    .spread-tab-btn {
+      transition: all 0.2s ease;
+      border: 1px solid rgba(223, 211, 184, 0.22);
+      color: #c8bca4;
+      background: rgba(25, 20, 16, 0.65);
+    }
+    .spread-tab-btn:hover {
+      border-color: rgba(223, 211, 184, 0.55);
+      color: #f3ead6;
+    }
+    .spread-tab-btn.active {
+      background-color: var(--oxblood);
+      border-color: var(--oxblood-bright);
+      color: #f8f2e4;
+      box-shadow: 0 2px 10px rgba(158, 28, 36, 0.45);
+    }
+
+    /* Hidden Author / Edit Mode Controls (Off by default for clean presentation) */
+    .author-only,
+    .author-only-inline {
+      display: none !important;
+    }
+    body.edit-mode .author-only {
+      display: flex !important;
+    }
+    body.edit-mode .author-only-inline {
+      display: inline !important;
+    }
+    body.edit-mode #btn-secret-edit {
+      color: #e04852;
+      opacity: 1;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-1{bottom:0.25rem}.bottom-20{bottom:5rem}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-1\/2{left:50%}.left-6{left:1.5rem}.left-\[5px\]{left:5px}.right-0{right:0px}.top-0{top:0px}.top-1{top:0.25rem}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[120\]{z-index:120}.mx-auto{margin-left:auto;margin-right:auto}.my-1\.5{margin-top:0.375rem;margin-bottom:0.375rem}.-ml-\[18\.5px\]{margin-left:-18.5px}.mb-1{margin-bottom:0.25rem}.mb-3\.5{margin-bottom:0.875rem}.mb-6{margin-bottom:1.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-1\.5{height:0.375rem}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[55vh\]{max-height:55vh}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-2\.5{width:0.625rem}.w-44{width:11rem}.w-\[1\.5px\]{width:1.5px}.w-\[1px\]{width:1px}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[1240px\]{max-width:1240px}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-7{gap:1.75rem}.gap-x-4{column-gap:1rem}.gap-y-2{row-gap:0.5rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-\[\#241c15\]\/15{border-color:rgb(36 28 21 / 0.15)}.border-\[\#9e1c24\]{--tw-border-opacity:1;border-color:rgb(158 28 36 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]\/50{border-color:rgb(184 34 44 / 0.5)}.border-\[\#dfd3b8\]\/15{border-color:rgb(223 211 184 / 0.15)}.border-\[\#dfd3b8\]\/20{border-color:rgb(223 211 184 / 0.2)}.border-\[\#dfd3b8\]\/25{border-color:rgb(223 211 184 / 0.25)}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.bg-\[\#0d0a08\]{--tw-bg-opacity:1;background-color:rgb(13 10 8 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]{--tw-bg-opacity:1;background-color:rgb(24 19 16 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]\/95{background-color:rgb(24 19 16 / 0.95)}.bg-\[\#241c15\]\/\[0\.04\]{background-color:rgb(36 28 21 / 0.04)}.bg-\[\#9e1c24\]{--tw-bg-opacity:1;background-color:rgb(158 28 36 / var(--tw-bg-opacity, 1))}.bg-\[\#9e1c24\]\/25{background-color:rgb(158 28 36 / 0.25)}.bg-\[\#b8222c\]{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]{--tw-bg-opacity:1;background-color:rgb(200 188 164 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]\/50{background-color:rgb(200 188 164 / 0.5)}.bg-\[\#dfd3b8\]\/20{background-color:rgb(223 211 184 / 0.2)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-2{padding-bottom:0.5rem}.pl-5{padding-left:1.25rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pl-4{padding-left:1rem}.text-left{text-align:left}.text-center{text-align:center}.-indent-4{text-indent:-1rem}.-indent-5{text-indent:-1.25rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[1\.75rem\]{font-size:1.75rem}.text-\[1\.85rem\]{font-size:1.85rem}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13\.5px\]{font-size:13.5px}.text-\[14px\]{font-size:14px}.text-\[15\.2px\]{font-size:15.2px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[1rem\]{font-size:1rem}.text-\[2\.1rem\]{font-size:2.1rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.38\]{line-height:1.38}.leading-\[1\.45\]{line-height:1.45}.leading-\[1\.48\]{line-height:1.48}.leading-\[1\.49\]{line-height:1.49}.leading-\[1\.58\]{line-height:1.58}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.06em\]{letter-spacing:0.06em}.tracking-\[0\.16em\]{letter-spacing:0.16em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#241c15\]{--tw-text-opacity:1;color:rgb(36 28 21 / var(--tw-text-opacity, 1))}.text-\[\#594b3d\]{--tw-text-opacity:1;color:rgb(89 75 61 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]{--tw-text-opacity:1;color:rgb(200 188 164 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]\/20{color:rgb(200 188 164 / 0.2)}.text-\[\#c8bca4\]\/70{color:rgb(200 188 164 / 0.7)}.text-\[\#c8bca4\]\/80{color:rgb(200 188 164 / 0.8)}.text-\[\#c8bca4\]\/85{color:rgb(200 188 164 / 0.85)}.text-\[\#dfd3b8\]{--tw-text-opacity:1;color:rgb(223 211 184 / var(--tw-text-opacity, 1))}.text-\[\#dfd3b8\]\/80{color:rgb(223 211 184 / 0.8)}.text-\[\#e04852\]{--tw-text-opacity:1;color:rgb(224 72 82 / var(--tw-text-opacity, 1))}.text-\[\#e6dac0\]{--tw-text-opacity:1;color:rgb(230 218 192 / var(--tw-text-opacity, 1))}.text-\[\#ece2ce\]\/90{color:rgb(236 226 206 / 0.9)}.text-\[\#f3ead6\]{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.text-\[\#f8f2e4\]{--tw-text-opacity:1;color:rgb(248 242 228 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#9e1c24\]\/70{-webkit-text-decoration-color:rgb(158 28 36 / 0.7);text-decoration-color:rgb(158 28 36 / 0.7)}.underline-offset-4{text-underline-offset:4px}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-\[\#b8222c\]:hover{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.hover\:border-\[\#dfd3b8\]\/60:hover{border-color:rgb(223 211 184 / 0.6)}.hover\:bg-\[\#9e1c24\]\/50:hover{background-color:rgb(158 28 36 / 0.5)}.hover\:bg-\[\#b8222c\]:hover{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#c8bca4\]\/55:hover{color:rgb(200 188 164 / 0.55)}.hover\:text-\[\#f3ead6\]:hover{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-\[\#b8222c\]:focus{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:opacity-35:disabled{opacity:0.35}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:bottom-24{bottom:6rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[1\.9rem\]{font-size:1.9rem}.sm\:text-\[12\.5px\]{font-size:12.5px}.sm\:text-\[14px\]{font-size:14px}.sm\:text-\[15\.4px\]{font-size:15.4px}.sm\:text-\[15\.6px\]{font-size:15.6px}.sm\:text-\[16\.5px\]{font-size:16.5px}.sm\:text-\[16px\]{font-size:16px}.sm\:text-\[2\.35rem\]{font-size:2.35rem}.sm\:text-\[2rem\]{font-size:2rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex{display:flex}}</style></head>
+<body class="">
+
+  <!-- Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header id="top-utility-bar" class="fixed top-0 left-0 right-0 z-50 bg-[#0d0b0a]/82 backdrop-blur-md border-b border-[#dfd3b8]/12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-4">
+      <div class="font-antique-sc text-[14px] sm:text-[16px] tracking-[0.06em] text-[#e6dac0] truncate min-w-0" title="Another Asterion">
+        Another Asterion
+      </div>
+      <nav class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button id="btn-bgm-toggle" type="button" title="Toggle Background Music" class="font-antique-sc text-[11px] sm:text-xs tracking-wider px-2.5 py-1 rounded border border-[#dfd3b8]/20 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white transition-colors inline-flex items-center gap-1.5">
+          <span id="bgm-dot" class="w-1.5 h-1.5 rounded-full bg-[#c8bca4]/50 transition-colors"></span>
+          <span id="bgm-label">BGM: Off</span>
+        </button>
+        <button id="btn-skip-journal" type="button" class="font-antique-sc text-[11px] sm:text-xs tracking-wider px-2.5 py-1 rounded border border-[#dfd3b8]/20 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white transition-colors">
+          Skip to Journal ↓
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hidden BGM Audio Element & Local Audio File Picker -->
+  <audio id="bgm-audio" loop="" preload="none" data-default-asset="bgm.mp3" src="assets/bgm.mp3"></audio>
+  <input id="input-bgm-file" type="file" accept="audio/*" class="hidden">
+
+  <!-- ===================================================================== -->
+  <!-- PART I: SCROLL-DRIVEN INTRO (FOREST -> MANOR -> STAIRS -> STUDY)      -->
+  <!-- ===================================================================== -->
+  <section id="intro-scroll-container" aria-label="Scroll to enter Hotel Letztes Jahr">
+    <div id="intro-stage">
+      <canvas id="snow-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20" width="1639" height="714"></canvas>
+
+      <!-- STAGE I: SNOWBOUND FOREST -->
+      <div id="scene-forest" class="scene-layer z-10 flex items-center justify-center">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <defs>
+            <radialGradient id="forestGlow" cx="50%" cy="50%" r="45%">
+              <stop offset="0%" stop-color="#2a1216" stop-opacity="0.7"></stop>
+              <stop offset="55%" stop-color="#111012" stop-opacity="0.92"></stop>
+              <stop offset="100%" stop-color="#070708" stop-opacity="1"></stop>
+            </radialGradient>
+          </defs>
+          <rect width="1440" height="900" fill="url(#forestGlow)"></rect>
+          <path d="M0 640 Q720 600 1440 640 L1440 900 L0 900 Z" fill="#141315"></path>
+          <path d="M580 622 L720 500 L860 622 L1060 900 L380 900 Z" fill="#1f1d20" opacity="0.55"></path>
+
+          <!-- Distant Crimson Laser Eye -->
+          <g class="laser-pulse" style="transform-origin: 720px 475px;">
+            <circle cx="720" cy="475" r="24" fill="#9e1c24" opacity="0.22"></circle>
+            <circle cx="720" cy="475" r="8" fill="#b8222c" opacity="0.65"></circle>
+            <circle cx="720" cy="475" r="3" fill="#ff4d63"></circle>
+          </g>
+
+          <!-- Left Forest Silhouette Group -->
+          <g id="forest-left">
+            <path d="M-40 900 L-40 120 L140 900 Z" fill="#09090b"></path>
+            <path d="M80 900 L170 210 L270 900 Z" fill="#0d0d10"></path>
+            <path d="M210 900 L295 310 L380 900 Z" fill="#121215"></path>
+            <path d="M330 900 L410 390 L485 900 Z" fill="#16161a"></path>
+            <rect x="118" y="80" width="14" height="820" fill="#1c1b1f"></rect>
+            <rect x="260" y="180" width="9" height="720" fill="#232227" opacity="0.7"></rect>
+            <rect x="430" y="290" width="6" height="610" fill="#27262c" opacity="0.55"></rect>
+          </g>
+
+          <!-- Right Forest Silhouette Group -->
+          <g id="forest-right">
+            <path d="M1480 900 L1480 120 L1300 900 Z" fill="#09090b"></path>
+            <path d="M1360 900 L1270 210 L1170 900 Z" fill="#0d0d10"></path>
+            <path d="M1230 900 L1145 310 L1060 900 Z" fill="#121215"></path>
+            <path d="M1110 900 L1030 390 L955 900 Z" fill="#16161a"></path>
+            <rect x="1308" y="80" width="14" height="820" fill="#1c1b1f"></rect>
+            <rect x="1171" y="180" width="9" height="720" fill="#232227" opacity="0.7"></rect>
+            <rect x="1004" y="290" width="6" height="610" fill="#27262c" opacity="0.55"></rect>
+          </g>
+        </svg>
+
+        <!-- Understated Atmospheric Line (No Red Stage Subtitle) -->
+        <div id="forest-epigraph" class="absolute inset-x-0 bottom-20 sm:bottom-24 text-center px-6 transition-opacity duration-300">
+          <p class="font-antique italic text-xl sm:text-3xl text-[#ece2ce]/90 tracking-wide">
+            “Central Europe, Winter 2014.”
+          </p>
+        </div>
+      </div>
+
+      <!-- STAGE II: BAROQUE MANOR FACADE & PARTING DOORS -->
+      <div id="scene-facade" class="scene-layer z-10 flex items-center justify-center opacity-0">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <rect width="1440" height="900" fill="#0d0c0c"></rect>
+          <g id="foyer-reveal">
+            <rect x="615" y="455" width="210" height="315" fill="#151414"></rect>
+            <line x1="615" y1="770" x2="720" y2="565" stroke="#dfd3b8" stroke-width="1" opacity="0.4"></line>
+            <line x1="825" y1="770" x2="720" y2="565" stroke="#dfd3b8" stroke-width="1" opacity="0.4"></line>
+            <line x1="665" y1="770" x2="720" y2="565" stroke="#dfd3b8" stroke-width="1" opacity="0.3"></line>
+            <line x1="775" y1="770" x2="720" y2="565" stroke="#dfd3b8" stroke-width="1" opacity="0.3"></line>
+            <line x1="635" y1="720" x2="805" y2="720" stroke="#dfd3b8" stroke-width="1" opacity="0.35"></line>
+            <line x1="655" y1="675" x2="785" y2="675" stroke="#dfd3b8" stroke-width="1" opacity="0.3"></line>
+            <line x1="675" y1="635" x2="765" y2="635" stroke="#dfd3b8" stroke-width="1" opacity="0.25"></line>
+            <circle cx="720" cy="560" r="4" fill="#b8222c"></circle>
+          </g>
+
+          <g stroke="#dfd3b8" stroke-width="1.4" fill="none">
+            <rect x="190" y="320" width="1060" height="450" fill="#121111"></rect>
+            <polygon points="160,320 240,210 1200,210 1280,320" fill="#0b0a0a"></polygon>
+            <polygon points="560,320 720,175 880,320" fill="#141313" stroke="#dfd3b8" stroke-width="1.8"></polygon>
+            <circle cx="720" cy="265" r="24" stroke="#b8222c" stroke-width="1.5" fill="#1d0b0e"></circle>
+            <circle cx="720" cy="265" r="6" fill="#b8222c"></circle>
+
+            <rect x="260" y="380" width="60" height="110" fill="#1a1818"></rect>
+            <rect x="370" y="380" width="60" height="110" fill="#1a1818"></rect>
+            <rect x="480" y="380" width="60" height="110" fill="#1a1818"></rect>
+            <rect x="260" y="555" width="60" height="130" fill="#1a1818"></rect>
+            <rect x="370" y="555" width="60" height="130" fill="#1a1818"></rect>
+            <rect x="480" y="555" width="60" height="130" fill="#1a1818"></rect>
+
+            <rect x="900" y="380" width="60" height="110" fill="#1a1818"></rect>
+            <rect x="1010" y="380" width="60" height="110" fill="#1a1818"></rect>
+            <rect x="1120" y="380" width="60" height="110" fill="#1a1818"></rect>
+            <rect x="900" y="555" width="60" height="130" fill="#1a1818"></rect>
+            <rect x="1010" y="555" width="60" height="130" fill="#1a1818"></rect>
+            <rect x="1120" y="555" width="60" height="130" fill="#1a1818"></rect>
+
+            <rect x="615" y="455" width="210" height="315" fill="none" stroke="#dfd3b8" stroke-width="2.2"></rect>
+            <path d="M615 455 A105 70 0 0 1 825 455" fill="#151414" stroke="#dfd3b8" stroke-width="1.6"></path>
+          </g>
+
+          <g id="door-left">
+            <rect x="615" y="455" width="105" height="315" fill="#161414" stroke="#dfd3b8" stroke-width="1.6"></rect>
+            <rect x="633" y="485" width="68" height="110" fill="none" stroke="#9e9484" stroke-width="1"></rect>
+            <rect x="633" y="620" width="68" height="120" fill="none" stroke="#9e9484" stroke-width="1"></rect>
+            <circle cx="705" cy="612" r="4" fill="#b8222c"></circle>
+          </g>
+          <g id="door-right">
+            <rect x="720" y="455" width="105" height="315" fill="#161414" stroke="#dfd3b8" stroke-width="1.6"></rect>
+            <rect x="739" y="485" width="68" height="110" fill="none" stroke="#9e9484" stroke-width="1"></rect>
+            <rect x="739" y="620" width="68" height="120" fill="none" stroke="#9e9484" stroke-width="1"></rect>
+            <circle cx="735" cy="612" r="4" fill="#b8222c"></circle>
+          </g>
+
+          <rect x="550" y="770" width="340" height="22" fill="#1c1a19" stroke="#c8bca4" stroke-width="1"></rect>
+          <rect x="510" y="792" width="420" height="26" fill="#161414" stroke="#9e9484" stroke-width="1"></rect>
+          <rect x="460" y="818" width="520" height="32" fill="#111010" stroke="#756d61" stroke-width="1"></rect>
+        </svg>
+      </div>
+
+      <!-- STAGE III: DUAL STAIRCASE -->
+      <div id="scene-staircase" class="scene-layer z-10 flex items-center justify-center opacity-0">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <rect width="1440" height="900" fill="#100f0f"></rect>
+          <g stroke="#d2c2a1" stroke-width="1.2" fill="none" opacity="0.62">
+            <path d="M180 780 L180 240 A110 110 0 0 1 400 240 L400 780 Z" fill="#161414"></path>
+            <path d="M1040 780 L1040 240 A110 110 0 0 1 1260 240 L1260 780 Z" fill="#161414"></path>
+            <line x1="215" y1="300" x2="360" y2="195" stroke="#dfd3b8" opacity="0.25"></line>
+            <line x1="1080" y1="300" x2="1225" y2="195" stroke="#dfd3b8" opacity="0.25"></line>
+          </g>
+
+          <rect x="645" y="170" width="150" height="230" fill="#1f1914" stroke="#dfd3b8" stroke-width="1.8"></rect>
+          <rect x="665" y="190" width="110" height="210" fill="#2e241b" opacity="0.65"></rect>
+
+          <g stroke="#dfd3b8" stroke-width="1.4" fill="#171515">
+            <rect x="460" y="760" width="520" height="36"></rect>
+            <rect x="490" y="724" width="460" height="36"></rect>
+            <rect x="520" y="688" width="400" height="36"></rect>
+            <rect x="550" y="652" width="340" height="36"></rect>
+            <rect x="580" y="616" width="280" height="36"></rect>
+            <rect x="605" y="580" width="230" height="36"></rect>
+            <rect x="540" y="535" width="360" height="45" fill="#1d1a19"></rect>
+            <rect x="615" y="505" width="210" height="30"></rect>
+            <rect x="625" y="475" width="190" height="30"></rect>
+            <rect x="635" y="445" width="170" height="30"></rect>
+            <rect x="642" y="415" width="156" height="30"></rect>
+            <rect x="645" y="400" width="150" height="15"></rect>
+          </g>
+
+          <g stroke="#dfd3b8" stroke-width="2" fill="none">
+            <line x1="440" y1="840" x2="625" y2="400"></line>
+            <line x1="1000" y1="840" x2="815" y2="400"></line>
+          </g>
+
+          <path d="M720 890 C710 760, 735 640, 720 535 C712 465, 725 420, 720 350" fill="none" stroke="#b8222c" stroke-width="2.5" stroke-dasharray="6 4"></path>
+          <circle cx="720" cy="345" r="5" fill="#b8222c"></circle>
+        </svg>
+      </div>
+
+      <!-- STAGE IV: QUIET STUDY & OPEN ANTIQUE NOTEBOOK ON DESK -->
+      <div id="scene-study" class="scene-layer z-10 flex items-center justify-center opacity-0">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <defs>
+            <radialGradient id="deskLamp" cx="50%" cy="48%" r="48%">
+              <stop offset="0%" stop-color="#3a2f24" stop-opacity="0.95"></stop>
+              <stop offset="55%" stop-color="#191512" stop-opacity="0.98"></stop>
+              <stop offset="100%" stop-color="#0b0a09" stop-opacity="1"></stop>
+            </radialGradient>
+          </defs>
+          <rect width="1440" height="900" fill="url(#deskLamp)"></rect>
+
+          <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+            <line x1="0" y1="180" x2="1440" y2="180"></line>
+            <line x1="0" y1="360" x2="1440" y2="360"></line>
+            <line x1="0" y1="680" x2="1440" y2="680"></line>
+          </g>
+
+          <!-- Antique Brass Key -->
+          <g transform="translate(275, 430) rotate(-24)" stroke="#b89f72" stroke-width="2.5" fill="none" opacity="0.85">
+            <circle cx="0" cy="0" r="18"></circle>
+            <circle cx="0" cy="0" r="8"></circle>
+            <line x1="18" y1="0" x2="108" y2="0"></line>
+            <line x1="88" y1="0" x2="88" y2="16"></line>
+            <line x1="102" y1="0" x2="102" y2="12"></line>
+          </g>
+
+          <!-- Open Antique Pocket Notebook -->
+          <g id="study-diary" style="transform-origin: 720px 465px;">
+            <rect x="405" y="255" width="630" height="420" rx="10" fill="#1e1712" stroke="#3d3025" stroke-width="2"></rect>
+            <rect x="422" y="270" width="296" height="390" rx="3" fill="#dfd3b8"></rect>
+            <rect x="722" y="270" width="296" height="390" rx="3" fill="#d5c6a7"></rect>
+            <rect x="712" y="270" width="16" height="390" fill="#241c15" opacity="0.24"></rect>
+            <polygon points="715,270 725,270 725,360 720,346 715,360" fill="#9e1c24"></polygon>
+            <!-- Brass clasp on preview -->
+            <rect x="1035" y="445" width="14" height="40" rx="4" fill="#7c6442"></rect>
+            <g stroke="#241c15" stroke-opacity="0.38" stroke-width="2">
+              <line x1="458" y1="325" x2="640" y2="325" stroke="#9e1c24" stroke-opacity="0.7"></line>
+              <line x1="458" y1="360" x2="675" y2="360"></line>
+              <line x1="458" y1="382" x2="665" y2="382"></line>
+              <line x1="458" y1="404" x2="678" y2="404"></line>
+              <line x1="458" y1="426" x2="645" y2="426"></line>
+              <line x1="458" y1="468" x2="670" y2="468"></line>
+              <line x1="458" y1="490" x2="660" y2="490"></line>
+              <line x1="458" y1="512" x2="635" y2="512"></line>
+            </g>
+            <rect x="722" y="270" width="296" height="193" fill="#181412"></rect>
+            <circle cx="870" cy="366" r="8" fill="#9e1c24"></circle>
+            <rect x="722" y="467" width="296" height="193" fill="#1c1714"></rect>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Left Vertical Progress Rail: Minimal Roman Numerals ONLY (I, II, III, IV) -->
+      <aside class="hidden md:flex flex-col items-start fixed left-6 top-1/2 -translate-y-1/2 z-30 pointer-events-auto" id="ariadne-nav">
+        <div class="relative flex flex-col gap-7 pl-5">
+          <div class="absolute left-[5px] top-1 bottom-1 w-[1px] bg-[#dfd3b8]/20"></div>
+          <div id="ariadne-fill" class="absolute left-[5px] top-1 w-[1.5px] bg-[#b8222c]" style="height: 0%;"></div>
+
+          <button type="button" data-stage="0" class="stage-jump group flex items-center gap-3 text-left">
+            <span class="ariadne-dot w-2.5 h-2.5 rounded-full bg-[#c8bca4] border border-black -ml-[18.5px]"></span>
+            <span class="font-antique-sc text-xs tracking-[0.16em] text-[#c8bca4] group-hover:text-white transition-colors">I</span>
+          </button>
+          <button type="button" data-stage="0.34" class="stage-jump group flex items-center gap-3 text-left">
+            <span class="ariadne-dot w-2.5 h-2.5 rounded-full bg-[#c8bca4] border border-black -ml-[18.5px]"></span>
+            <span class="font-antique-sc text-xs tracking-[0.16em] text-[#c8bca4] group-hover:text-white transition-colors">II</span>
+          </button>
+          <button type="button" data-stage="0.64" class="stage-jump group flex items-center gap-3 text-left">
+            <span class="ariadne-dot w-2.5 h-2.5 rounded-full bg-[#c8bca4] border border-black -ml-[18.5px]"></span>
+            <span class="font-antique-sc text-xs tracking-[0.16em] text-[#c8bca4] group-hover:text-white transition-colors">III</span>
+          </button>
+          <button type="button" data-stage="0.88" class="stage-jump group flex items-center gap-3 text-left">
+            <span class="ariadne-dot w-2.5 h-2.5 rounded-full bg-[#c8bca4] border border-black -ml-[18.5px] active"></span>
+            <span class="font-antique-sc text-xs tracking-[0.16em] text-[#c8bca4] group-hover:text-white transition-colors">IV</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Gentle Scroll Prompt on First Frame -->
+      <div id="scroll-prompt" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center transition-opacity duration-300">
+        <span class="font-antique-sc text-xs tracking-[0.22em] text-[#dfd3b8]/80 scroll-bob">Scroll to enter ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PART II: ANTIQUE NOTEBOOK SPREADS                                     -->
+  <!-- ===================================================================== -->
+  <main id="journal-section">
+    <div class="w-full max-w-[1240px] mx-auto">
+      <!-- Top Center Spread Switcher Tabs: ONLY I, II, III, IV, V -->
+      <div class="flex items-center justify-center gap-2.5 mb-6" role="tablist" aria-label="Notebook Spreads">
+        <button type="button" data-spread="0" class="spread-tab-btn active font-antique-sc text-sm w-10 h-9 rounded">I</button>
+        <button type="button" data-spread="1" class="spread-tab-btn font-antique-sc text-sm w-10 h-9 rounded">II</button>
+        <button type="button" data-spread="2" class="spread-tab-btn font-antique-sc text-sm w-10 h-9 rounded">III</button>
+        <button type="button" data-spread="3" class="spread-tab-btn font-antique-sc text-sm w-10 h-9 rounded">IV</button>
+        <button type="button" data-spread="4" class="spread-tab-btn font-antique-sc text-sm w-10 h-9 rounded">V</button>
+      </div>
+
+      <!-- Physical Weathered Hardcover Book -->
+      <div class="notebook-outer-cover">
+        <!-- Oxidized Brass Clasp -->
+        <div class="brass-clasp" aria-hidden="true"></div>
+
+        <div class="notebook-page-block parchment-surface">
+          <!-- Central Spine Gutter Shadow -->
+          <div class="spine-crease" aria-hidden="true"></div>
+          <!-- Aged Crimson Silk Bookmark Ribbon -->
+          <div class="bookmark-ribbon" aria-hidden="true"></div>
+
+          <!-- ==================== SPREAD I ==================== -->
+          <article class="notebook-spread active" data-spread-index="0">
+            <!-- Left Page: Essay Prose -->
+            <div class="page-left">
+              <div>
+                <h1 class="font-antique text-[2.1rem] sm:text-[2.35rem] text-[#241c15] leading-[1.05] mb-1">
+                  Another Asterion
+                </h1>
+                <p class="font-antique italic text-[1rem] text-[#594b3d] leading-snug mb-3.5">
+                  Labyrinthine Space and the Architecture of Memory in <em>Lorelei and the Laser Eyes</em>
+                </p>
+
+                <div class="space-y-2.5 text-[15px] sm:text-[15.4px] leading-[1.48] text-[#241c15]">
+                  <p class="drop-cap">
+                    In Jorge Luis Borges’s 1947 short parable <em>The House of Asterion</em>, the writer reimagined the Cretan labyrinth. Abandoning the cliché of the conquering hero, he finds the voice of the Minotaur himself, beginning by recovering his true name: Asterion.
+                  </p>
+                  <p>
+                    Insisting he is no prisoner in a house without locked doors, Asterion passes his afternoons pretending that another Asterion has come to visit. He will walk politely beside this phantom guest through endless stone corridors and dusty courtyards. Through this lonely monologue, Borges reminds us that a labyrinth is contrary to a castle that standing to fend off outside enemies, but to dispel solitude. It is a mental map waiting to be read, whose author hopes someone will eventually trace its passages to the centre, and call out its name.
+                  </p>
+                  <p>
+                    Few contemporary digital works understand this yearning embedded within labyrinthine space as profoundly as Simogo’s <em>Lorelei and the Laser Eyes</em> (2024). Set in Central Europe during the winter of 2014, the game casts the player as an unnamed woman summoned to <em>Hotel Letztes Jahr</em>, an isolated Baroque manor in a snow-covered forest.
+                  </p>
+                  <p>
+                    At first glance, the hotel appears as a hostile trap-box woven from padlocked doors, concealed mechanisms, and dim corridors. Yet as we examine its aesthetic conception and spatial gameplay, that menace gradually fades.
+                  </p>
+                  <p>
+                    Much like Ilya Kabakov’s 1990 total installation <em>Labyrinth (My Mother's Album)</em>, in which visitors traverse dimly lit, winding corridors lined with photographs and handwritten texts chronicling his ageing mother’s life. Every hallway and threshold of <em>Hotel Letztes Jahr</em> reveals itself as a physical strategy against forgetting, erected to preserve the fragments of a dying person’s memory.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+                <span>I</span>
+                <span>01 / 05</span>
+              </div>
+            </div>
+
+            <!-- Right Page: Full-Bleed Cropped Photo Grid (3 Slots: Borges 1947, Hotel Exterior, Kabakov 1990) -->
+            <div class="page-right">
+              <div class="photo-grid photo-grid-three">
+                <!-- Fig 01: Borges — The House of Asterion (1947) -->
+                <figure class="photo-slot" style="grid-column: 1 / -1;" data-fig-id="fig-01" data-fig-label="Fig. 01" data-fig-title="The House of Asterion — Jorge Luis Borges (1947)">
+                  <div class="photo-media"><img src="assets/fig01.jpg" alt="The House of Asterion — Jorge Luis Borges (1947)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-xs leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 01</span> — <em>The House of Asterion</em>, Jorge Luis Borges (1947).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[10px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 02: Hotel Letztes Jahr Exterior -->
+                <figure class="photo-slot" data-fig-id="fig-02" data-fig-label="Fig. 02" data-fig-title="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)">
+                  <div class="photo-media"><img src="assets/fig02.jpg" alt="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption">
+                    <div class="font-prose text-[11.5px] leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 02</span> — Hotel Letztes Jahr, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 03: Ilya Kabakov (1990) -->
+                <figure class="photo-slot" data-fig-id="fig-03" data-fig-label="Fig. 03" data-fig-title="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)">
+                  <div class="photo-media"><img src="assets/fig03.jpg" alt="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption">
+                    <div class="font-prose text-[11.5px] leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 03</span> — <em>Labyrinth (My Mother's Album)</em>, Ilya Kabakov (1990).
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== SPREAD II ==================== -->
+          <article class="notebook-spread" data-spread-index="1">
+            <!-- Left Page: Essay Prose -->
+            <div class="page-left">
+              <div class="space-y-2.5 text-[15px] sm:text-[15.4px] leading-[1.48] text-[#241c15] pt-0.5">
+                <p class="drop-cap">
+                  The aesthetic vision of <em>Lorelei and the Laser Eyes</em> is born at the intersection of European art film, Baroque architecture, and theatrical staging. Its name, <em>Hotel Letztes Jahr</em>, is an explicit homage to Alain Resnais and Alain Robbe-Grillet’s 1961 film <em>Last Year at Marienbad</em> (<em>L'Année dernière à Marienbad</em>), where nameless guests drift through symmetric Baroque halls caught in recursive loops of contested memory.
+                </p>
+                <p>
+                  Simogo translates this cinematic grammar into interactive form through a black-and-white palette reminiscent of faded newsprint, gravure photographs, and archival film. Within this monochrome world, the sole flash of colour is the crimson laser eye, that the exact instrument for players to pierce appearances and solves puzzles.
+                </p>
+                <p>
+                  This visual contrast recalls Chiharu Shiota’s 2015 Venice Biennale installation <em>The Key in the Hand</em>, where dense webs of crimson yarn suspend thousands of keys across an architectural void, turning red thread into a tactile network of memory and locked doors.
+                </p>
+                <p>
+                  In <em>Lorelei</em>, this laser eye becomes the player’s yarn. Reaching in from beyond the screen, isn’t this red gaze searching for a key to unlock the riddle of the hotel; and with it, the memories, emotions, and self of the artist who forged it?
+                </p>
+                <p>
+                  Architecturally, the building fuses the monumental axis of an 18th-century Baroque <em>Schloss</em>, completing with sweeping dual staircases, a hall of mirrors, and an outdoor geometric hedge maze (<em>Irrgarten</em>). The game largely relies on fixed and semi-fixed isometric viewpoints and low-angle upward shots, and this <em>mise-en-scène</em>, borrowed from proscenium theatre and early cinema, turns every corridor into a tableau. The camera seems less to follow the protagonist than to wait for her; therefore we can gain a third-person perspective from which to carefully observe the women that player acts.
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+                <span>II</span>
+                <span>02 / 05</span>
+              </div>
+            </div>
+
+            <!-- Right Page: Full-Bleed Cropped Photo Grid (Top Span + 2 Bottom) -->
+            <div class="page-right">
+              <div class="photo-grid photo-grid-three">
+                <!-- Fig 04: Resnais (1961) -->
+                <figure class="photo-slot" style="grid-column: 1 / -1;" data-fig-id="fig-04" data-fig-label="Fig. 04" data-fig-title="Last Year at Marienbad — Alain Resnais (1961)">
+                  <div class="photo-media"><img src="assets/fig04.jpg" alt="Last Year at Marienbad — Alain Resnais (1961)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-xs leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 04</span> — <em>Last Year at Marienbad</em>, Alain Resnais (1961).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[10px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 05: Chiharu Shiota (2015) -->
+                <figure class="photo-slot" data-fig-id="fig-05" data-fig-label="Fig. 05" data-fig-title="The Key in the Hand — Chiharu Shiota (2015)">
+                  <div class="photo-media"><img src="assets/fig05.jpg" alt="The Key in the Hand — Chiharu Shiota (2015)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption">
+                    <div class="font-prose text-[11.5px] leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 05</span> — <em>The Key in the Hand</em>, Chiharu Shiota (2015).
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 06: Simogo Fixed Camera & Crimson Gaze -->
+                <figure class="photo-slot" data-fig-id="fig-06" data-fig-label="Fig. 06" data-fig-title="Fixed Camera &amp; Crimson Gaze, Lorelei and the Laser Eyes, Simogo (2024)">
+                  <div class="photo-media"><img src="assets/fig06.jpg" alt="Fixed Camera &amp; Crimson Gaze, Lorelei and the Laser Eyes, Simogo (2024)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption">
+                    <div class="font-prose text-[11.5px] leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 06</span> — Fixed Camera &amp; Crimson Gaze, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== SPREAD III ==================== -->
+          <article class="notebook-spread" data-spread-index="2">
+            <!-- Left Page: Essay Prose -->
+            <div class="page-left">
+              <div class="space-y-3.5 text-[16px] sm:text-[16.5px] leading-[1.58] text-[#241c15] pt-1">
+                <p class="drop-cap">
+                  This architectural restraint binds spatial topology directly to gameplay built on observation and deduction. Early on, the player discovers printed architectural blueprints of each floor, yet the game deliberately refuses a modern "you are here" cursor or auto-updating mini-map. To orient oneself in <em>Hotel Letztes Jahr</em>, One must be as familiar with this building as one is with one’s own home: identifying Roman numerals above lintels, noting the orientation of marble busts, counting window panes, and matching the parquet flooring beneath one’s feet against the ink lines on paper.
+                </p>
+                <p>
+                  Furthermore, the game arranges its space through a structuralist <em>mise en abyme</em>, the nested labyrinths across scales. Outdoors lies a physical red hedge maze; inside sits a miniature architectural scale model of the hotel that the player manipulates to alter the real building; and hidden inside vintage televisions are 1990s low-poly video games that replicate the hotel’s corridors in miniature.
+                </p>
+                <p>
+                  In physical architecture, this recursive layering finds its closest counterpart in London’s Sir John Soane’s Museum. The 19th-century architect transformed his townhouse into a labyrinthine memory palace packed with marble busts, architectural scale models, mirrors, and hinged picture walls that swing open to reveal concealed spatial depths. Like Soane’s dwelling, space in <em>Lorelei</em> breaks free from the definition of a passive container, becoming a self-referential language where macrocosm and microcosm continually interpret one another.
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+                <span>III</span>
+                <span>03 / 05</span>
+              </div>
+            </div>
+
+            <!-- Right Page: Full-Bleed Cropped Photo Grid (2 Equal Rows) -->
+            <div class="page-right">
+              <div class="photo-grid photo-grid-two">
+                <!-- Fig 07: Simogo Blueprint & Scale Model -->
+                <figure class="photo-slot" data-fig-id="fig-07" data-fig-label="Fig. 07" data-fig-title="Blueprint &amp; Scale Model, Lorelei and the Laser Eyes, Simogo (2024)">
+                  <div class="photo-media"><img src="assets/fig07.jpg" alt="Blueprint &amp; Scale Model, Lorelei and the Laser Eyes, Simogo (2024)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-xs leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 07</span> — Blueprint &amp; Scale Model, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[10px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 08: Sir John Soane's Museum -->
+                <figure class="photo-slot" data-fig-id="fig-08" data-fig-label="Fig. 08" data-fig-title="Sir John Soane’s Museum — Sir John Soane (1813–1837), London">
+                  <div class="photo-media"><img src="assets/fig08.jpg" alt="Sir John Soane’s Museum — Sir John Soane (1813–1837), London" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption flex items-end justify-between gap-3">
+                    <div class="font-prose text-xs leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 08</span> — <em>Sir John Soane’s Museum</em>, London (1813–1837).
+                    </div>
+                    <span class="slot-hover-hint font-antique-sc text-[10px] tracking-wider text-[#dfd3b8] shrink-0">Inspect<span class="author-only-inline"> / Replace</span></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== SPREAD IV ==================== -->
+          <article class="notebook-spread" data-spread-index="3">
+            <!-- Left Page: Essay Prose -->
+            <div class="page-left">
+              <div class="space-y-2.5 text-[15.2px] sm:text-[15.6px] leading-[1.49] text-[#241c15] pt-0.5">
+                <p class="drop-cap">
+                  Within the broader history of video game spatial design, <em>Lorelei and the Laser Eyes</em> enters into direct dialogue with Shinji Mikami’s <em>Resident Evil</em> (1996) and its Spencer Mansion. Both share an identical structural grammar: fixed camera angles obscuring blind corners, a claustrophobic manor estate, and lock-and-key progression requiring continuous backtracking. Yet while <em>Resident Evil</em> weaponises the labyrinth to generate visceral terror amid dwindling ammunition, <em>Lorelei</em> strips away physical combat, transforming survival anxiety into pure curiosity. In this respect, it aligns with Jonathan Blow’s <em>The Witness</em> (2016). These architectural set pieces cease to be decorative backdrops, but further become the primary text that demands patience and reverence beyond mere reflex.
+                </p>
+                <p>
+                  In the 1960 epilogue to <em>El Hacedor</em> (<em>The Maker</em>), Borges sketches a image of an elderly artisan spending a lifetime filling a space with provinces, kingdoms, rooms, instruments, and stars, only to discover at the moment of death that
+                </p>
+                <blockquote class="single-line-quote my-1.5 py-1.5 px-2.5 border-l-2 border-[#9e1c24] bg-[#241c15]/[0.04] italic font-antique text-[#241c15] text-center">
+                  “that patient labyrinth of lines traces the image of his own face”.
+                </blockquote>
+                <p>
+                  When the player reaches the centre of the red labyrinth, these literary threads converge. This trap-laden hotel turns out to be Lorelei Weiß’s own work. An elderly woman, fleeing oblivion amidst ruins, searching for traces of her youthful self before memory sinks into darkness. Those numbers, red laser beams, and locked doors, are nothing more but breadcrumbs left behind, so that someone might still find a way in. Stepping into the heart of the maze, the young woman controlled by the player and the old woman reflecting on a lifetime stand face-to-face; both are Lorelei Weiß herself.
+                </p>
+                <p>
+                  Walking through the palace of memory, another Asterion has finally arrived. This time, when the hero’s bronze sword strikes down, the monster offers no resistance, and the sweet death at last allows her to find a way out of this lonely labyrinth.
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+                <span>IV</span>
+                <span>04 / 05</span>
+              </div>
+            </div>
+
+            <!-- Right Page: Full-Bleed Cropped 2x2 Photo Grid (4 Slots: Resident Evil, The Witness, El Hacedor, Red Labyrinth Finale) -->
+            <div class="page-right">
+              <div class="photo-grid photo-grid-four">
+                <!-- Fig 09: Resident Evil (1996) -->
+                <figure class="photo-slot" data-fig-id="fig-09" data-fig-label="Fig. 09" data-fig-title="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)">
+                  <div class="photo-media"><img src="assets/fig09.jpg" alt="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption">
+                    <div class="font-prose text-[11.5px] leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 09</span> — <em>Resident Evil</em>, Capcom (1996).
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 10: The Witness (2016) -->
+                <figure class="photo-slot" data-fig-id="fig-10" data-fig-label="Fig. 10" data-fig-title="The Witness — Jonathan Blow / Thekla, Inc. (2016)">
+                  <div class="photo-media"><img src="assets/fig10.jpg" alt="The Witness — Jonathan Blow / Thekla, Inc. (2016)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption">
+                    <div class="font-prose text-[11.5px] leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 10</span> — <em>The Witness</em>, Thekla, Inc. (2016).
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 11: Borges — El Hacedor / The Maker (1960) -->
+                <figure class="photo-slot" data-fig-id="fig-11" data-fig-label="Fig. 11" data-fig-title="El Hacedor (The Maker) — Jorge Luis Borges (1960)">
+                  <div class="photo-media"><img src="assets/fig11.jpg" alt="El Hacedor (The Maker) — Jorge Luis Borges (1960)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption">
+                    <div class="font-prose text-[11.5px] leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 11</span> — <em>El Hacedor</em> (<em>The Maker</em>), Borges (1960).
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <!-- Fig 12: Red Maze Snow-Lit Courtyard Finale -->
+                <figure class="photo-slot" data-fig-id="fig-12" data-fig-label="Fig. 12" data-fig-title="The Centre of the Red Labyrinth, Lorelei and the Laser Eyes, Simogo (2024)">
+                  <div class="photo-media"><img src="assets/fig12.jpg" alt="The Centre of the Red Labyrinth, Lorelei and the Laser Eyes, Simogo (2024)" loading="lazy" decoding="async"></div>
+                  <figcaption class="slot-caption">
+                    <div class="font-prose text-[11.5px] leading-snug">
+                      <span class="font-antique-sc text-[#e04852]">Fig. 12</span> — The Centre of the Red Labyrinth, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== SPREAD V: HARVARD REFERENCES & IMAGE SOURCES ==================== -->
+          <article class="notebook-spread" data-spread-index="4">
+            <!-- Left Page: Works Cited (Harvard Style) -->
+            <div class="page-left">
+              <div>
+                <h2 class="font-antique text-[1.85rem] sm:text-[2rem] text-[#241c15] leading-tight mb-3.5 pb-2 border-b border-[#241c15]/15">
+                  Reference
+                </h2>
+                <ul id="spread-refs-list" class="space-y-2.5 text-[13.5px] sm:text-[14px] leading-[1.45] text-[#241c15]"></ul>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+                <span>V</span>
+                <span>05 / 05</span>
+              </div>
+            </div>
+
+            <!-- Right Page: List of Figures / Image References (Harvard Style) -->
+            <!-- Right Page: Figure & Archival Source Notes -->
+            <div class="page-right-text">
+              <div>
+                <h2 class="font-antique text-[1.75rem] sm:text-[1.9rem] text-[#241c15] leading-tight mb-3.5 pb-2 border-b border-[#241c15]/15">
+                  Figure &amp; Archival Source Notes
+                </h2>
+                <ul id="spread-image-refs-list" class="space-y-1.5 text-[12px] sm:text-[12.5px] leading-[1.38] text-[#241c15]"></ul>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+                <span>Figures 01 – 12</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Bottom Notebook Navigation Controls -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 px-2">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <!-- Discreet colophon mark to toggle hidden Author Mode (or press Shift+E) -->
+          <button id="btn-secret-edit" type="button" aria-label="Toggle author controls" class="font-antique text-sm text-[#c8bca4]/20 hover:text-[#c8bca4]/55 transition-colors select-none px-1">
+            §
+          </button>
+          <div class="author-only flex-wrap items-center gap-x-4 gap-y-2">
+            <span class="font-antique-sc text-[10px] tracking-widest uppercase px-2 py-0.5 rounded bg-[#9e1c24]/25 border border-[#b8222c]/50 text-[#e04852]">
+              Edit Mode
+            </span>
+            <button id="btn-customize-tip" type="button" class="font-prose italic text-sm text-[#c8bca4]/80 hover:text-[#f3ead6] transition-colors underline underline-offset-4 decoration-[#9e1c24]/70">
+              Replace Figures
+            </button>
+            <button id="btn-load-bgm" type="button" class="font-prose italic text-sm text-[#c8bca4]/80 hover:text-[#f3ead6] transition-colors underline underline-offset-4 decoration-[#9e1c24]/70">
+              Load / Replace BGM
+            </button>
+            <button id="btn-export-index-bar" type="button" title="Export lightweight index.html referencing ./assets/ folder for GitHub Pages" class="font-antique-sc text-xs tracking-wider px-3 py-1 rounded bg-[#9e1c24] text-[#f8f2e4] hover:bg-[#b8222c] transition-colors">
+              Download index.html (assets/)
+            </button>
+            <button id="btn-export-html-bar" type="button" title="Export offline single-file backup with embedded media" class="font-prose italic text-sm text-[#c8bca4]/80 hover:text-[#f3ead6] transition-colors underline underline-offset-4 decoration-[#9e1c24]/70">
+              Single-File Backup
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="btn-prev-bottom" type="button" class="font-antique-sc text-xs tracking-wider px-4 py-1.5 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white disabled:opacity-35 transition-colors" disabled="">
+            ← Previous
+          </button>
+          <button id="btn-next-bottom" type="button" class="font-antique-sc text-xs tracking-wider px-4 py-1.5 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white disabled:opacity-35 transition-colors">
+            Next →
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PHOTO LIGHTBOX & LOCAL IMAGE REPLACEMENT MODAL                        -->
+  <!-- ===================================================================== -->
+  <div id="photo-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-8" role="dialog" aria-modal="true">
+    <div class="bg-[#181310] border border-[#dfd3b8]/20 rounded-md max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#dfd3b8]/15">
+        <span id="modal-fig-label" class="font-antique-sc text-sm tracking-widest text-[#e04852]">Fig. 01</span>
+        <button id="btn-close-photo-modal" type="button" class="font-antique-sc text-xs tracking-wider text-[#c8bca4] hover:text-white px-2 py-1">Close ✕</button>
+      </div>
+      <div class="p-5 sm:p-6">
+        <div id="modal-media-container" class="w-full max-h-[55vh] flex items-center justify-center bg-[#0d0a08] rounded overflow-hidden border border-[#dfd3b8]/15"></div>
+        <div class="mt-5">
+          <h3 id="modal-fig-title" class="font-antique text-2xl text-[#f3ead6]"></h3>
+        </div>
+        <div class="author-only mt-5 pt-4 border-t border-[#dfd3b8]/15 flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 w-full">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <label class="cursor-pointer inline-flex items-center gap-2 font-antique-sc text-xs tracking-wider px-3.5 py-2 rounded bg-[#9e1c24] text-[#f8f2e4] hover:bg-[#b8222c] transition-colors">
+                <span>Upload / Preview Local Image</span>
+                <input id="input-replace-photo" type="file" accept="image/*" class="hidden">
+              </label>
+              <button id="btn-reset-photo" type="button" class="font-antique-sc text-xs tracking-wider px-3 py-2 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#dfd3b8]/60 hover:text-white transition-colors">
+                Reset Placeholder
+              </button>
+              <button id="btn-export-index" type="button" class="font-antique-sc text-xs tracking-wider px-3 py-2 rounded border border-[#b8222c] bg-[#9e1c24]/25 text-[#f8f2e4] hover:bg-[#9e1c24]/50 transition-colors">
+                Download index.html (assets/)
+              </button>
+              <button id="btn-export-html" type="button" class="font-antique-sc text-xs tracking-wider px-3 py-2 rounded border border-[#dfd3b8]/25 text-[#f3ead6] hover:border-[#b8222c] transition-colors">
+                Single-File Backup
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 w-full text-xs text-[#c8bca4]/85">
+            <label class="inline-flex items-center gap-2 font-prose">
+              <span>GitHub path: <code class="text-[#e04852]">assets/</code></span>
+              <input id="input-asset-filename" type="text" class="bg-[#0d0a08] border border-[#dfd3b8]/25 rounded px-2 py-0.5 text-[#f3ead6] font-mono text-[11px] w-44 focus:outline-none focus:border-[#b8222c]" placeholder="fig01.jpg">
+            </label>
+            <span class="font-prose italic text-[#c8bca4]/70">Auto-filled on upload, or type filename directly.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Status Notification Toast -->
+  <div id="status-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded bg-[#181310]/95 border border-[#dfd3b8]/25 text-[#f3ead6] font-prose italic text-sm shadow-2xl pointer-events-none hidden">Author Edit Mode enabled (Shift+E or § to hide).</div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. HARVARD REFERENCING BIBLIOGRAPHY & IMAGE REFERENCES (SPREAD V)
+      ------------------------------------------------------------------- */
+      const bibliography = [
+        'Blow, J. / Thekla, Inc. (2016) <em>The Witness</em> [Video game]. San Francisco: Thekla, Inc.',
+        'Borges, J.L. (1947) ‘The House of Asterion’ [‘La casa de Asterión’], in Yates, D.A. and Irby, J.E. (eds.) <em>Labyrinths: Selected Stories &amp; Other Writings</em> (1964). New York: New Directions, pp. 138–140.',
+        'Borges, J.L. (1960) ‘Epilogue’, in <em>El Hacedor</em> [<em>The Maker</em>]. Translated by M. Boyer and H. Morland (1964). Austin: University of Texas Press, p. 93.',
+        'Kabakov, I. (1990) <em>Labyrinth (My Mother’s Album)</em> [Installation]. New York: Ronald Feldman Fine Arts.',
+        '<em>L\'Année dernière à Marienbad</em> [<em>Last Year at Marienbad</em>] (1961) Directed by A. Resnais. Written by A. Robbe-Grillet [Film]. Paris: Cocinor.',
+        'Mikami, S. / Capcom (1996) <em>Resident Evil</em> [Video game]. Osaka: Capcom.',
+        'Shiota, C. (2015) <em>The Key in the Hand</em> [Installation]. Japan Pavilion, 56th Venice Biennale, Venice.',
+        'Simogo (2024) <em>Lorelei and the Laser Eyes</em> [Video game]. Los Angeles: Annapurna Interactive.',
+        'Soane, J. (1813–1837) <em>Sir John Soane’s Museum</em> [Architecture]. 13 Lincoln\'s Inn Fields, London.'
+      ];
+
+      const imageReferences = [
+        '<strong>Fig. 01:</strong> Borges, J.L. (1947) <em>The House of Asterion</em> [Illustration]. Available at: <a class="ref-link" href="https://share.google/edcgNIdZi6wP59Krh" target="_blank" rel="noopener noreferrer">https://share.google/edcgNIdZi6wP59Krh</a> (Accessed: 26 December 2026).',
+        '<strong>Fig. 02:</strong> Simogo (2024) <em>Hotel Letztes Jahr</em>, <em>Lorelei and the Laser Eyes</em> [Video game screenshot]. Los Angeles: Annapurna Interactive.',
+        '<strong>Fig. 03:</strong> Kabakov, I. (1990) <em>Labyrinth (My Mother’s Album)</em> [Installation photograph]. Available at: <a class="ref-link" href="https://share.google/eIb5LrWgyIqfzcCGl" target="_blank" rel="noopener noreferrer">https://share.google/eIb5LrWgyIqfzcCGl</a> (Accessed: 26 December 2026).',
+        '<strong>Fig. 04:</strong> <em>L\'Année dernière à Marienbad</em> [<em>Last Year at Marienbad</em>] (1961) Directed by A. Resnais [Film still]. Available at: <a class="ref-link" href="https://www.blu-ray.com/movies/Last-Year-in-Marienbad-Blu-ray/206576/" target="_blank" rel="noopener noreferrer">https://www.blu-ray.com/movies/Last-Year-in-Marienbad-Blu-ray/206576/</a> (Accessed: 26 December 2026).',
+        '<strong>Fig. 05:</strong> Shiota, C. (2015) <em>The Key in the Hand</em> [Installation photograph]. Available at: <a class="ref-link" href="https://spoon-tamago.com/chiharu-shiota-the-key-in-the-hand/" target="_blank" rel="noopener noreferrer">https://spoon-tamago.com/chiharu-shiota-the-key-in-the-hand/</a> (Accessed: 26 December 2026).',
+        '<strong>Fig. 06:</strong> Simogo (2024) <em>Fixed Camera &amp; Crimson Gaze</em>, <em>Lorelei and the Laser Eyes</em> [Video game screenshot]. Los Angeles: Annapurna Interactive.',
+        '<strong>Fig. 07:</strong> Simogo (2024) <em>Blueprint &amp; Scale Model</em>, <em>Lorelei and the Laser Eyes</em> [Video game screenshot]. Los Angeles: Annapurna Interactive.',
+        '<strong>Fig. 08:</strong> Soane, J. (1813–1837) <em>Sir John Soane’s Museum</em> [Architectural photograph]. Available at: <a class="ref-link" href="https://architecturetoday.co.uk/still-standing-soane-museum-london/" target="_blank" rel="noopener noreferrer">https://architecturetoday.co.uk/still-standing-soane-museum-london/</a> (Accessed: 26 December 2026).',
+        '<strong>Fig. 09:</strong> Mikami, S. / Capcom (1996) <em>Spencer Mansion</em>, <em>Resident Evil</em> [Video game screenshot]. Osaka: Capcom.',
+        '<strong>Fig. 10:</strong> Blow, J. / Thekla, Inc. (2016) <em>The Witness</em> [Video game screenshot]. San Francisco: Thekla, Inc.',
+        '<strong>Fig. 11:</strong> Borges, J.L. (1960) <em>El Hacedor</em> [<em>The Maker</em>] [Illustration]. Available at: <a class="ref-link" href="https://share.google/THae8fX7DI9o1OlYQ" target="_blank" rel="noopener noreferrer">https://share.google/THae8fX7DI9o1OlYQ</a> (Accessed: 26 December 2026).',
+        '<strong>Fig. 12:</strong> Simogo (2024) <em>The Centre of the Red Labyrinth</em>, <em>Lorelei and the Laser Eyes</em> [Video game screenshot]. Los Angeles: Annapurna Interactive.'
+      ];
+
+      const spreadRefsList = document.getElementById('spread-refs-list');
+      const spreadImageRefsList = document.getElementById('spread-image-refs-list');
+
+      if (spreadRefsList) {
+        spreadRefsList.innerHTML = '';
+        bibliography.forEach(item => {
+          const li = document.createElement('li');
+          li.innerHTML = item;
+          li.className = 'pl-5 -indent-5';
+          spreadRefsList.appendChild(li);
+        });
+      }
+
+      if (spreadImageRefsList) {
+        spreadImageRefsList.innerHTML = '';
+        imageReferences.forEach(item => {
+          const li = document.createElement('li');
+          li.innerHTML = item;
+          li.className = 'pl-4 -indent-4';
+          spreadImageRefsList.appendChild(li);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         2. SNOW CANVAS ANIMATION
+      ------------------------------------------------------------------- */
+      const snowCanvas = document.getElementById('snow-canvas');
+      const ctx = snowCanvas.getContext('2d');
+      let flakes = [];
+
+      function resizeSnow() {
+        snowCanvas.width = snowCanvas.offsetWidth || window.innerWidth;
+        snowCanvas.height = snowCanvas.offsetHeight || window.innerHeight;
+        flakes = Array.from({ length: 75 }, () => ({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: Math.random() * 2 + 0.6,
+          vy: Math.random() * 0.7 + 0.25,
+          vx: (Math.random() - 0.5) * 0.4,
+          a: Math.random() * 0.55 + 0.2
+        }));
+      }
+
+      /* -------------------------------------------------------------------
+         3. SCROLL-DRIVEN CINEMATIC INTRO
+      ------------------------------------------------------------------- */
+      const scrollContainer = document.getElementById('intro-scroll-container');
+      const sceneForest = document.getElementById('scene-forest');
+      const forestLeft = document.getElementById('forest-left');
+      const forestRight = document.getElementById('forest-right');
+      const forestEpigraph = document.getElementById('forest-epigraph');
+      const sceneFacade = document.getElementById('scene-facade');
+      const doorLeft = document.getElementById('door-left');
+      const doorRight = document.getElementById('door-right');
+      const sceneStaircase = document.getElementById('scene-staircase');
+      const sceneStudy = document.getElementById('scene-study');
+      const studyDiary = document.getElementById('study-diary');
+      const scrollPrompt = document.getElementById('scroll-prompt');
+      const ariadneFill = document.getElementById('ariadne-fill');
+      const ariadneDots = document.querySelectorAll('.ariadne-dot');
+      const ariadneNav = document.getElementById('ariadne-nav');
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let introRafId = null;
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function rangeProgress(p, start, end) {
+        return clamp((p - start) / (end - start), 0, 1);
+      }
+
+      function startIntroLoop() {
+        if (!introRafId) {
+          introRafId = requestAnimationFrame(renderLoop);
+        }
+      }
+
+      function updateScrollTarget() {
+        const rect = scrollContainer.getBoundingClientRect();
+        const scrollable = scrollContainer.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        targetProgress = clamp(-rect.top / scrollable, 0, 1);
+
+        if (ariadneNav) {
+          ariadneNav.style.opacity = rect.bottom < window.innerHeight * 0.6 ? '0' : '1';
+          ariadneNav.style.pointerEvents = rect.bottom < window.innerHeight * 0.6 ? 'none' : 'auto';
+        }
+
+        // Resume animation loop only when intro stage is in view or catching up
+        if (rect.bottom > 0 || Math.abs(targetProgress - currentProgress) > 0.0005) {
+          startIntroLoop();
+        }
+      }
+
+      function renderLoop() {
+        introRafId = null;
+
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) < 0.0005) {
+          currentProgress = targetProgress;
+        } else {
+          currentProgress += diff * 0.12;
+        }
+        const p = currentProgress;
+
+        ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        const snowOpacity = 1 - rangeProgress(p, 0.38, 0.56);
+        if (snowOpacity > 0.01) {
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.y += f.vy;
+            f.x += f.vx;
+            if (f.y > snowCanvas.height) { f.y = -4; f.x = Math.random() * snowCanvas.width; }
+            if (f.x > snowCanvas.width) f.x = 0;
+            if (f.x < 0) f.x = snowCanvas.width;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(223, 211, 184, ${f.a * snowOpacity})`;
+            ctx.fill();
+          }
+        }
+
+        scrollPrompt.style.opacity = String(1 - rangeProgress(p, 0, 0.08));
+
+        ariadneFill.style.height = `${p * 100}%`;
+        const activeIdx = p < 0.28 ? 0 : p < 0.56 ? 1 : p < 0.80 ? 2 : 3;
+        ariadneDots.forEach((dot, idx) => dot.classList.toggle('active', idx === activeIdx));
+
+        // Stage I: Forest
+        const s1 = rangeProgress(p, 0, 0.30);
+        const s1FadeOut = 1 - rangeProgress(p, 0.24, 0.33);
+        sceneForest.style.opacity = String(s1FadeOut);
+        sceneForest.style.transform = `scale(${1 + s1 * 0.22})`;
+        forestLeft.setAttribute('transform', `translate(${-s1 * 210}, 0)`);
+        forestRight.setAttribute('transform', `translate(${s1 * 210}, 0)`);
+        forestEpigraph.style.opacity = String(1 - rangeProgress(p, 0.14, 0.25));
+
+        // Stage II: Facade
+        const s2In = rangeProgress(p, 0.24, 0.34);
+        const s2Out = 1 - rangeProgress(p, 0.52, 0.60);
+        const s2Move = rangeProgress(p, 0.28, 0.58);
+        const doorOpen = rangeProgress(p, 0.38, 0.54);
+        sceneFacade.style.opacity = String(Math.min(s2In, s2Out));
+        sceneFacade.style.transform = `scale(${0.92 + s2Move * 0.42})`;
+        doorLeft.setAttribute('transform', `translate(${-doorOpen * 95}, 0)`);
+        doorRight.setAttribute('transform', `translate(${doorOpen * 95}, 0)`);
+
+        // Stage III: Staircase
+        const s3In = rangeProgress(p, 0.52, 0.62);
+        const s3Out = 1 - rangeProgress(p, 0.76, 0.84);
+        const s3Move = rangeProgress(p, 0.56, 0.82);
+        sceneStaircase.style.opacity = String(Math.min(s3In, s3Out));
+        sceneStaircase.style.transform = `scale(${1 + s3Move * 0.36}) translateY(${s3Move * 65}px)`;
+
+        // Stage IV: Study
+        const s4In = rangeProgress(p, 0.76, 0.85);
+        const s4Zoom = rangeProgress(p, 0.82, 1.0);
+        sceneStudy.style.opacity = String(s4In);
+        studyDiary.style.transform = `scale(${0.92 + s4Zoom * 0.32})`;
+
+        // Keep running while intro is visible or scroll interpolation is settling; pause when reading journal
+        const introRect = scrollContainer.getBoundingClientRect();
+        if ((introRect.bottom > 0 && snowOpacity > 0.01) || currentProgress !== targetProgress) {
+          startIntroLoop();
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollTarget, { passive: true });
+      window.addEventListener('resize', () => {
+        resizeSnow();
+        updateScrollTarget();
+      });
+
+      document.querySelectorAll('.stage-jump').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ratio = Number(btn.dataset.stage || 0);
+          const scrollable = scrollContainer.offsetHeight - window.innerHeight;
+          const top = scrollContainer.offsetTop + ratio * scrollable;
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('btn-skip-journal').addEventListener('click', () => {
+        document.getElementById('journal-section').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* -------------------------------------------------------------------
+         4. NOTEBOOK SPREAD NAVIGATION
+      ------------------------------------------------------------------- */
+      const spreads = document.querySelectorAll('.notebook-spread');
+      const spreadTabs = document.querySelectorAll('.spread-tab-btn');
+      const btnPrevBottom = document.getElementById('btn-prev-bottom');
+      const btnNextBottom = document.getElementById('btn-next-bottom');
+      let currentSpread = 0;
+
+      function goToSpread(idx) {
+        currentSpread = clamp(idx, 0, spreads.length - 1);
+        spreads.forEach((el, i) => el.classList.toggle('active', i === currentSpread));
+        spreadTabs.forEach((tab, i) => tab.classList.toggle('active', i === currentSpread));
+        btnPrevBottom.disabled = currentSpread === 0;
+        btnNextBottom.disabled = currentSpread === spreads.length - 1;
+      }
+
+      spreadTabs.forEach(t => t.addEventListener('click', () => goToSpread(Number(t.dataset.spread))));
+      btnPrevBottom.addEventListener('click', () => goToSpread(currentSpread - 1));
+      btnNextBottom.addEventListener('click', () => goToSpread(currentSpread + 1));
+
+      /* Discreet Author Edit Mode Toggle (Shift+E or faint § colophon mark) */
+      const btnSecretEdit = document.getElementById('btn-secret-edit');
+      function toggleEditMode(forceState) {
+        const isEdit = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('edit-mode');
+        document.body.classList.toggle('edit-mode', isEdit);
+        showToast(isEdit ? 'Author Edit Mode enabled (Shift+E or § to hide).' : 'Presentation Mode — editing controls hidden.');
+      }
+      if (btnSecretEdit) {
+        btnSecretEdit.addEventListener('click', () => toggleEditMode());
+      }
+
+      document.addEventListener('keydown', e => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+          if (e.key === 'Escape' && !photoModal.classList.contains('hidden')) {
+            photoModal.classList.add('hidden');
+            photoModal.classList.remove('flex');
+          }
+          return;
+        }
+        if (e.shiftKey && e.key && e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          toggleEditMode();
+          return;
+        }
+        if (!photoModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') {
+            photoModal.classList.add('hidden');
+            photoModal.classList.remove('flex');
+          }
+          return;
+        }
+        if (e.key === 'ArrowRight') goToSpread(currentSpread + 1);
+        if (e.key === 'ArrowLeft') goToSpread(currentSpread - 1);
+      });
+
+      /* -------------------------------------------------------------------
+         5. PHOTO LIGHTBOX & LOCAL IMAGE REPLACEMENT
+      ------------------------------------------------------------------- */
+      const photoModal = document.getElementById('photo-modal');
+      const modalMediaContainer = document.getElementById('modal-media-container');
+      const modalFigLabel = document.getElementById('modal-fig-label');
+      const modalFigTitle = document.getElementById('modal-fig-title');
+      const inputReplacePhoto = document.getElementById('input-replace-photo');
+      const inputAssetFilename = document.getElementById('input-asset-filename');
+      const btnResetPhoto = document.getElementById('btn-reset-photo');
+      const originalPlaceholders = new Map();
+      let activeFigureEl = null;
+
+      function getDefaultAssetFilename(figEl) {
+        const figId = (figEl && figEl.dataset.figId) || 'fig-01';
+        return figId.replace('-', '') + '.jpg';
+      }
+
+      /**
+       * Safely clones an <img> or <svg> node into the lightbox container.
+       * Uses setAttribute('class', ...) instead of .className because SVGElement.className is read-only.
+       */
+      function renderMediaInModal(sourceEl) {
+        if (!sourceEl) return;
+        try {
+          modalMediaContainer.innerHTML = '';
+          const mediaClone = sourceEl.cloneNode(true);
+          mediaClone.removeAttribute('style');
+
+          if (mediaClone.tagName.toLowerCase() === 'svg') {
+            mediaClone.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+            mediaClone.setAttribute('class', 'w-full max-h-[52vh] h-auto mx-auto block');
+          } else {
+            mediaClone.setAttribute('class', 'max-h-[52vh] w-auto max-w-full mx-auto object-contain block');
+          }
+
+          modalMediaContainer.appendChild(mediaClone);
+        } catch (err) {
+          console.error('Failed to render figure in lightbox:', err);
+        }
+      }
+
+      document.querySelectorAll('.photo-slot').forEach(fig => {
+        const figId = fig.dataset.figId;
+        const mediaBox = fig.querySelector('.photo-media');
+        if (figId && mediaBox) {
+          originalPlaceholders.set(figId, mediaBox.innerHTML);
+        }
+
+        fig.addEventListener('click', () => {
+          activeFigureEl = fig;
+          modalFigLabel.textContent = fig.dataset.figLabel || 'Figure';
+          modalFigTitle.textContent = fig.dataset.figTitle || '';
+          if (inputAssetFilename) {
+            inputAssetFilename.value = fig.dataset.assetFile || getDefaultAssetFilename(fig);
+          }
+          const sourceEl = fig.querySelector('.photo-media')?.firstElementChild;
+          renderMediaInModal(sourceEl);
+          photoModal.classList.remove('hidden');
+          photoModal.classList.add('flex');
+        });
+      });
+
+      if (inputAssetFilename) {
+        inputAssetFilename.addEventListener('input', () => {
+          if (!activeFigureEl) return;
+          const cleaned = inputAssetFilename.value.trim();
+          if (cleaned) {
+            activeFigureEl.dataset.assetFile = cleaned;
+          } else {
+            delete activeFigureEl.dataset.assetFile;
+          }
+        });
+      }
+
+      inputReplacePhoto.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !activeFigureEl) return;
+
+        // Remember exact filename so GitHub Pages index.html links to assets/<filename>
+        activeFigureEl.dataset.assetFile = file.name;
+        if (inputAssetFilename) inputAssetFilename.value = file.name;
+
+        // Read as Data URL for instant preview & optional offline single-file backup
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const dataUrl = ev.target && ev.target.result;
+          if (!dataUrl || !activeFigureEl) return;
+
+          const mediaBox = activeFigureEl.querySelector('.photo-media');
+          const img = document.createElement('img');
+          img.src = dataUrl;
+          img.alt = activeFigureEl.dataset.figTitle || '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          mediaBox.innerHTML = '';
+          mediaBox.appendChild(img);
+
+          // Show full uncropped image inside lightbox
+          renderMediaInModal(mediaBox.firstElementChild);
+        };
+        reader.readAsDataURL(file);
+        inputReplacePhoto.value = '';
+      });
+
+      btnResetPhoto.addEventListener('click', () => {
+        if (!activeFigureEl) return;
+        const figId = activeFigureEl.dataset.figId;
+        const originalHtml = originalPlaceholders.get(figId);
+        if (!originalHtml) return;
+
+        delete activeFigureEl.dataset.assetFile;
+        if (inputAssetFilename) inputAssetFilename.value = getDefaultAssetFilename(activeFigureEl);
+
+        const mediaBox = activeFigureEl.querySelector('.photo-media');
+        mediaBox.innerHTML = originalHtml;
+
+        renderMediaInModal(mediaBox.firstElementChild);
+      });
+
+      /**
+       * Exports either:
+       *  - useAssetsFolder = true  -> Lightweight GitHub Pages `index.html` referencing `./assets/<filename>`
+       *  - useAssetsFolder = false -> Offline single-file HTML with embedded Base64 media
+       */
+      function exportFinalHtml(filename = 'index.html', useAssetsFolder = true) {
+        try {
+          const docClone = document.documentElement.cloneNode(true);
+
+          // Always export in spotless Presentation Mode (hide author controls & photo modal)
+          const bodyClone = docClone.querySelector('body');
+          if (bodyClone) bodyClone.classList.remove('edit-mode');
+
+          const modal = docClone.querySelector('#photo-modal');
+          if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+
+          // Clear dynamically populated reference lists so they won't duplicate on load
+          ['spread-refs-list', 'spread-image-refs-list'].forEach(id => {
+            const list = docClone.querySelector('#' + id);
+            if (list) list.innerHTML = '';
+          });
+
+          // If exporting for GitHub Pages (`assets/` folder), replace heavy Base64 data with lightweight external paths
+          if (useAssetsFolder) {
+            docClone.querySelectorAll('.photo-slot').forEach(slot => {
+              const assetName = slot.dataset.assetFile || getDefaultAssetFilename(slot);
+              const mediaBox = slot.querySelector('.photo-media');
+              if (mediaBox) {
+                mediaBox.innerHTML = '';
+                const img = document.createElement('img');
+                img.setAttribute('src', 'assets/' + encodeURIComponent(assetName));
+                img.setAttribute('alt', slot.dataset.figTitle || '');
+                img.setAttribute('loading', 'lazy');
+                img.setAttribute('decoding', 'async');
+                mediaBox.appendChild(img);
+              }
+            });
+
+            const bgmClone = docClone.querySelector('#bgm-audio');
+            if (bgmClone) {
+              const bgmFileName = bgmAudio.dataset.assetFile || bgmAudio.dataset.defaultAsset || 'bgm.mp3';
+              bgmClone.setAttribute('src', 'assets/' + encodeURIComponent(bgmFileName));
+              bgmClone.setAttribute('preload', 'none');
+            }
+          }
+
+          // Reset scroll-driven intro inline states so the exported file opens cleanly at Stage I
+          ['scene-forest', 'scene-facade', 'scene-staircase', 'scene-study', 'forest-epigraph', 'scroll-prompt', 'ariadne-nav'].forEach(id => {
+            const el = docClone.querySelector('#' + id);
+            if (el) el.removeAttribute('style');
+          });
+          ['forest-left', 'forest-right', 'door-left', 'door-right'].forEach(id => {
+            const el = docClone.querySelector('#' + id);
+            if (el) el.removeAttribute('transform');
+          });
+          const studyDiaryClone = docClone.querySelector('#study-diary');
+          if (studyDiaryClone) studyDiaryClone.setAttribute('style', 'transform-origin: 720px 465px;');
+          const ariadneFillClone = docClone.querySelector('#ariadne-fill');
+          if (ariadneFillClone) ariadneFillClone.setAttribute('style', 'height: 0%;');
+
+          // Reset notebook to Spread I
+          docClone.querySelectorAll('.notebook-spread').forEach((sp, idx) => sp.classList.toggle('active', idx === 0));
+          docClone.querySelectorAll('.spread-tab-btn').forEach((tab, idx) => tab.classList.toggle('active', idx === 0));
+
+          // Reset BGM button & toast state in exported file while preserving audio src
+          const bgmLabelClone = docClone.querySelector('#bgm-label');
+          if (bgmLabelClone) bgmLabelClone.textContent = 'BGM: Off';
+          const bgmDotClone = docClone.querySelector('#bgm-dot');
+          if (bgmDotClone) bgmDotClone.className = 'w-1.5 h-1.5 rounded-full bg-[#c8bca4]/50 transition-colors';
+          const bgmToggleClone = docClone.querySelector('#btn-bgm-toggle');
+          if (bgmToggleClone) {
+            bgmToggleClone.classList.remove('border-[#b8222c]', 'text-white');
+            bgmToggleClone.classList.add('border-[#dfd3b8]/20', 'text-[#dfd3b8]');
+          }
+          const toastClone = docClone.querySelector('#status-toast');
+          if (toastClone) toastClone.classList.add('hidden');
+
+          const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+          const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+          const downloadUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = downloadUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(downloadUrl), 1500);
+          showToast(useAssetsFolder
+            ? `Exported lightweight ${filename} linked to ./assets/ folder.`
+            : `Exported standalone ${filename} with embedded media.`);
+        } catch (err) {
+          console.error('Export failed:', err);
+        }
+      }
+
+      const btnExportIndex = document.getElementById('btn-export-index');
+      const btnExportIndexBar = document.getElementById('btn-export-index-bar');
+      const btnExportHtml = document.getElementById('btn-export-html');
+      const btnExportHtmlBar = document.getElementById('btn-export-html-bar');
+      if (btnExportIndex) btnExportIndex.addEventListener('click', () => exportFinalHtml('index.html', true));
+      if (btnExportIndexBar) btnExportIndexBar.addEventListener('click', () => exportFinalHtml('index.html', true));
+      if (btnExportHtml) btnExportHtml.addEventListener('click', () => exportFinalHtml('another_asterion_final.html', false));
+      if (btnExportHtmlBar) btnExportHtmlBar.addEventListener('click', () => exportFinalHtml('another_asterion_final.html', false));
+
+      /* Photo Modal Close & Replace Figures Shortcut */
+      function closePhotoModal() {
+        photoModal.classList.add('hidden');
+        photoModal.classList.remove('flex');
+      }
+
+      const btnClosePhotoModal = document.getElementById('btn-close-photo-modal');
+      if (btnClosePhotoModal) {
+        btnClosePhotoModal.addEventListener('click', closePhotoModal);
+      }
+      photoModal.addEventListener('click', e => {
+        if (e.target === photoModal) closePhotoModal();
+      });
+
+      const btnCustomizeTip = document.getElementById('btn-customize-tip');
+      if (btnCustomizeTip) {
+        btnCustomizeTip.addEventListener('click', () => {
+          const activeSpread = spreads[currentSpread];
+          const firstFig = activeSpread ? activeSpread.querySelector('.photo-slot') : null;
+          if (firstFig) {
+            firstFig.click();
+          } else {
+            showToast('Navigate to Spreads I–IV and click any figure to replace it.');
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         6. STATUS TOAST NOTIFICATION
+      ------------------------------------------------------------------- */
+      const statusToast = document.getElementById('status-toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!statusToast) return;
+        statusToast.textContent = msg;
+        statusToast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          statusToast.classList.add('hidden');
+        }, 3200);
+      }
+
+      /* -------------------------------------------------------------------
+         7. BACKGROUND MUSIC (BGM) PLAYER
+      ------------------------------------------------------------------- */
+      const bgmAudio = document.getElementById('bgm-audio');
+      const btnBgmToggle = document.getElementById('btn-bgm-toggle');
+      const bgmLabel = document.getElementById('bgm-label');
+      const bgmDot = document.getElementById('bgm-dot');
+      const btnLoadBgm = document.getElementById('btn-load-bgm');
+      const inputBgmFile = document.getElementById('input-bgm-file');
+
+      function updateBgmUI(isPlaying) {
+        if (bgmLabel) bgmLabel.textContent = isPlaying ? 'BGM: On' : 'BGM: Off';
+        if (bgmDot) {
+          bgmDot.className = isPlaying
+            ? 'w-1.5 h-1.5 rounded-full bg-[#e04852] shadow-[0_0_8px_#e04852] transition-colors'
+            : 'w-1.5 h-1.5 rounded-full bg-[#c8bca4]/50 transition-colors';
+        }
+        if (btnBgmToggle) {
+          btnBgmToggle.classList.toggle('border-[#b8222c]', isPlaying);
+          btnBgmToggle.classList.toggle('text-white', isPlaying);
+          btnBgmToggle.classList.toggle('border-[#dfd3b8]/20', !isPlaying);
+          btnBgmToggle.classList.toggle('text-[#dfd3b8]', !isPlaying);
+        }
+      }
+
+      if (btnBgmToggle && bgmAudio && inputBgmFile) {
+        btnBgmToggle.addEventListener('click', () => {
+          const currentSrc = bgmAudio.getAttribute('src');
+          if (!currentSrc) {
+            if (document.body.classList.contains('edit-mode')) {
+              showToast('Select your downloaded audio file to attach BGM.');
+              inputBgmFile.click();
+            } else {
+              showToast('No BGM audio attached yet.');
+            }
+            return;
+          }
+
+          if (bgmAudio.paused) {
+            bgmAudio.volume = 0.45;
+            const playPromise = bgmAudio.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(err => {
+                console.error('BGM playback failed:', err);
+                showToast('Unable to play audio. Try loading the file again.');
+                updateBgmUI(false);
+              });
+            }
+          } else {
+            bgmAudio.pause();
+          }
+        });
+      }
+
+      if (btnLoadBgm && inputBgmFile) {
+        btnLoadBgm.addEventListener('click', () => inputBgmFile.click());
+      }
+
+      if (inputBgmFile && bgmAudio) {
+        inputBgmFile.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          // Remember exact BGM filename for GitHub Pages assets/ folder export
+          bgmAudio.dataset.assetFile = file.name;
+
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const dataUrl = ev.target && ev.target.result;
+            if (!dataUrl) return;
+            bgmAudio.setAttribute('src', dataUrl);
+            bgmAudio.load();
+            bgmAudio.volume = 0.45;
+            const playPromise = bgmAudio.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => updateBgmUI(false));
+            }
+            showToast(`BGM loaded — GitHub path set to assets/${file.name}`);
+          };
+          reader.readAsDataURL(file);
+          inputBgmFile.value = '';
+        });
+
+        bgmAudio.addEventListener('play', () => updateBgmUI(true));
+        bgmAudio.addEventListener('pause', () => updateBgmUI(false));
+        bgmAudio.addEventListener('error', () => {
+          updateBgmUI(false);
+          showToast('Audio file could not be decoded.');
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         8. INITIALIZE ON LOAD
+      ------------------------------------------------------------------- */
+      window.onload = function () {
+        resizeSnow();
+        updateScrollTarget();
+        goToSpread(0);
+        startIntroLoop();
+      };
+    })();
+  </script>
+
+</body></html>
