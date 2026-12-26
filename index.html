@@ -872,10 +872,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     #journal-section {
       position: relative;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       background:
         radial-gradient(ellipse at 50% 24%, rgba(44, 35, 28, 0.72) 0%, rgba(11, 10, 9, 0.99) 74%),
         repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 32px);
-      padding: 4.75rem 1.25rem 5rem;
+      padding: 3.6rem 1.25rem 1.5rem;
     }
 
     /* ===================================================================== */
@@ -883,9 +886,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* ===================================================================== */
     .notebook-outer-cover {
       position: relative;
-      width: min(1240px, 95vw);
+      width: min(1160px, calc(100vw - 4.25rem));
+      max-width: 100%;
       margin: 0 auto;
-      padding: 13px 15px 15px;
+      padding: 10px 12px 11px;
       border-radius: 12px;
       background:
         radial-gradient(circle at 20% 20%, rgba(255, 235, 200, 0.04) 0%, transparent 50%),
@@ -895,6 +899,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         0 8px 24px rgba(0, 0, 0, 0.7),
         inset 0 1px 1px rgba(255, 240, 215, 0.12),
         inset 0 -2px 6px rgba(0, 0, 0, 0.65);
+    }
+    @media (max-width: 959px) {
+      .notebook-outer-cover {
+        width: 100%;
+      }
     }
 
     /* Oxidized Antique Brass Clasp protruding on Right Cover Edge */
@@ -1073,27 +1082,29 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
 
       .notebook-spread.active {
-        min-height: 690px;
+        height: clamp(490px, calc(100vh - 148px), 680px);
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: stretch;
       }
 
       .page-left {
-        height: auto;
+        height: 100%;
         min-height: 0;
-        overflow: visible;
-        padding: 1.85rem 2.6rem 1.35rem 2.25rem;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(89, 75, 61, 0.35) transparent;
+        padding: clamp(1.1rem, 2.2vh, 1.75rem) clamp(1.75rem, 2.2vw, 2.4rem) clamp(0.85rem, 1.5vh, 1.2rem) clamp(1.5rem, 1.9vw, 2.1rem);
       }
 
       .page-right {
         position: relative;
-        height: auto;
+        height: 100%;
         min-height: 0;
         overflow: hidden;
         padding: 0;
       }
 
-      /* Lock right photo grid strictly to the left page's rendered height */
+      /* Lock right photo grid strictly to the spread height */
       .page-right .photo-grid {
         position: absolute;
         inset: 0;
@@ -1102,11 +1113,61 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
 
       .page-right-text {
-        height: auto;
+        height: 100%;
         min-height: 0;
-        overflow: visible;
-        padding: 1.85rem 2.25rem 1.35rem 2.6rem;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(89, 75, 61, 0.35) transparent;
+        padding: clamp(1.1rem, 2.2vh, 1.75rem) clamp(1.5rem, 1.9vw, 2.1rem) clamp(0.85rem, 1.5vh, 1.2rem) clamp(1.75rem, 2.2vw, 2.4rem);
       }
+    }
+
+    /* Viewport-Adaptive Typography so Each Spread Fits Completely on One Screen */
+    .notebook-title {
+      font-size: clamp(1.55rem, min(2.4vw, 3.1vh), 2.2rem);
+      line-height: 1.05;
+      margin-bottom: 0.2rem;
+    }
+    .notebook-subtitle {
+      font-size: clamp(0.85rem, min(1.05vw, 1.45vh), 0.98rem);
+      line-height: 1.3;
+      margin-bottom: clamp(0.55rem, 1.15vh, 0.9rem);
+    }
+    .notebook-prose {
+      font-size: clamp(12.6px, min(1.1vw, 1.82vh), 15.2px);
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .notebook-prose > p + p {
+      margin-top: clamp(0.42rem, 0.85vh, 0.65rem);
+    }
+    .notebook-prose-relaxed {
+      font-size: clamp(13.2px, min(1.15vw, 1.92vh), 15.8px);
+      line-height: 1.52;
+      color: var(--ink);
+    }
+    .notebook-prose-relaxed > p + p {
+      margin-top: clamp(0.55rem, 1.15vh, 0.85rem);
+    }
+    .notebook-ref-heading {
+      font-size: clamp(1.35rem, min(1.9vw, 2.5vh), 1.85rem);
+      line-height: 1.15;
+      margin-bottom: clamp(0.5rem, 1vh, 0.85rem);
+      padding-bottom: 0.35rem;
+    }
+    .notebook-refs {
+      font-size: clamp(11.6px, min(0.96vw, 1.58vh), 13.8px);
+      line-height: 1.4;
+    }
+    .notebook-refs > li + li {
+      margin-top: clamp(0.32rem, 0.7vh, 0.58rem);
+    }
+    .notebook-img-refs {
+      font-size: clamp(10.4px, min(0.86vw, 1.38vh), 12.2px);
+      line-height: 1.32;
+    }
+    .notebook-img-refs > li + li {
+      margin-top: clamp(0.18rem, 0.38vh, 0.35rem);
     }
 
     /* Parchment Right Page Variant for Spread V (Image References) */
@@ -1196,22 +1257,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     .drop-cap::first-letter {
       float: left;
       font-family: 'IM Fell English', Georgia, serif;
-      font-size: 2.85rem;
+      font-size: clamp(2.15rem, 3.8vh, 2.75rem);
       line-height: 0.84;
-      padding-right: 0.45rem;
-      padding-top: 0.14rem;
+      padding-right: 0.42rem;
+      padding-top: 0.12rem;
       color: var(--oxblood);
       font-weight: 400;
     }
 
     /* Keep Borges Epilogue Quote on a Single Line on Desktop Spreads */
     .single-line-quote {
-      font-size: 0.9rem;
-      line-height: 1.45;
+      font-size: 0.88rem;
+      line-height: 1.4;
     }
     @media (min-width: 960px) {
       .single-line-quote {
-        font-size: clamp(11.5px, 1.08vw, 14.2px);
+        font-size: clamp(11px, min(1.02vw, 1.55vh), 13.8px);
         white-space: nowrap;
         letter-spacing: -0.01em;
       }
@@ -1251,7 +1312,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       opacity: 1;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-1{bottom:0.25rem}.bottom-20{bottom:5rem}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-1\/2{left:50%}.left-6{left:1.5rem}.left-\[5px\]{left:5px}.right-0{right:0px}.top-0{top:0px}.top-1{top:0.25rem}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[120\]{z-index:120}.mx-auto{margin-left:auto;margin-right:auto}.my-1\.5{margin-top:0.375rem;margin-bottom:0.375rem}.-ml-\[18\.5px\]{margin-left:-18.5px}.mb-1{margin-bottom:0.25rem}.mb-3\.5{margin-bottom:0.875rem}.mb-6{margin-bottom:1.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-1\.5{height:0.375rem}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[55vh\]{max-height:55vh}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-2\.5{width:0.625rem}.w-44{width:11rem}.w-\[1\.5px\]{width:1.5px}.w-\[1px\]{width:1px}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[1240px\]{max-width:1240px}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-7{gap:1.75rem}.gap-x-4{column-gap:1rem}.gap-y-2{row-gap:0.5rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-\[\#241c15\]\/15{border-color:rgb(36 28 21 / 0.15)}.border-\[\#9e1c24\]{--tw-border-opacity:1;border-color:rgb(158 28 36 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]\/50{border-color:rgb(184 34 44 / 0.5)}.border-\[\#dfd3b8\]\/15{border-color:rgb(223 211 184 / 0.15)}.border-\[\#dfd3b8\]\/20{border-color:rgb(223 211 184 / 0.2)}.border-\[\#dfd3b8\]\/25{border-color:rgb(223 211 184 / 0.25)}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.bg-\[\#0d0a08\]{--tw-bg-opacity:1;background-color:rgb(13 10 8 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]{--tw-bg-opacity:1;background-color:rgb(24 19 16 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]\/95{background-color:rgb(24 19 16 / 0.95)}.bg-\[\#241c15\]\/\[0\.04\]{background-color:rgb(36 28 21 / 0.04)}.bg-\[\#9e1c24\]{--tw-bg-opacity:1;background-color:rgb(158 28 36 / var(--tw-bg-opacity, 1))}.bg-\[\#9e1c24\]\/25{background-color:rgb(158 28 36 / 0.25)}.bg-\[\#b8222c\]{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]{--tw-bg-opacity:1;background-color:rgb(200 188 164 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]\/50{background-color:rgb(200 188 164 / 0.5)}.bg-\[\#dfd3b8\]\/20{background-color:rgb(223 211 184 / 0.2)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-2{padding-bottom:0.5rem}.pl-5{padding-left:1.25rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pl-4{padding-left:1rem}.text-left{text-align:left}.text-center{text-align:center}.-indent-4{text-indent:-1rem}.-indent-5{text-indent:-1.25rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[1\.75rem\]{font-size:1.75rem}.text-\[1\.85rem\]{font-size:1.85rem}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13\.5px\]{font-size:13.5px}.text-\[14px\]{font-size:14px}.text-\[15\.2px\]{font-size:15.2px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[1rem\]{font-size:1rem}.text-\[2\.1rem\]{font-size:2.1rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.38\]{line-height:1.38}.leading-\[1\.45\]{line-height:1.45}.leading-\[1\.48\]{line-height:1.48}.leading-\[1\.49\]{line-height:1.49}.leading-\[1\.58\]{line-height:1.58}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.06em\]{letter-spacing:0.06em}.tracking-\[0\.16em\]{letter-spacing:0.16em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#241c15\]{--tw-text-opacity:1;color:rgb(36 28 21 / var(--tw-text-opacity, 1))}.text-\[\#594b3d\]{--tw-text-opacity:1;color:rgb(89 75 61 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]{--tw-text-opacity:1;color:rgb(200 188 164 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]\/20{color:rgb(200 188 164 / 0.2)}.text-\[\#c8bca4\]\/70{color:rgb(200 188 164 / 0.7)}.text-\[\#c8bca4\]\/80{color:rgb(200 188 164 / 0.8)}.text-\[\#c8bca4\]\/85{color:rgb(200 188 164 / 0.85)}.text-\[\#dfd3b8\]{--tw-text-opacity:1;color:rgb(223 211 184 / var(--tw-text-opacity, 1))}.text-\[\#dfd3b8\]\/80{color:rgb(223 211 184 / 0.8)}.text-\[\#e04852\]{--tw-text-opacity:1;color:rgb(224 72 82 / var(--tw-text-opacity, 1))}.text-\[\#e6dac0\]{--tw-text-opacity:1;color:rgb(230 218 192 / var(--tw-text-opacity, 1))}.text-\[\#ece2ce\]\/90{color:rgb(236 226 206 / 0.9)}.text-\[\#f3ead6\]{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.text-\[\#f8f2e4\]{--tw-text-opacity:1;color:rgb(248 242 228 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#9e1c24\]\/70{-webkit-text-decoration-color:rgb(158 28 36 / 0.7);text-decoration-color:rgb(158 28 36 / 0.7)}.underline-offset-4{text-underline-offset:4px}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-\[\#b8222c\]:hover{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.hover\:border-\[\#dfd3b8\]\/60:hover{border-color:rgb(223 211 184 / 0.6)}.hover\:bg-\[\#9e1c24\]\/50:hover{background-color:rgb(158 28 36 / 0.5)}.hover\:bg-\[\#b8222c\]:hover{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#c8bca4\]\/55:hover{color:rgb(200 188 164 / 0.55)}.hover\:text-\[\#f3ead6\]:hover{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-\[\#b8222c\]:focus{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:opacity-35:disabled{opacity:0.35}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:bottom-24{bottom:6rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[1\.9rem\]{font-size:1.9rem}.sm\:text-\[12\.5px\]{font-size:12.5px}.sm\:text-\[14px\]{font-size:14px}.sm\:text-\[15\.4px\]{font-size:15.4px}.sm\:text-\[15\.6px\]{font-size:15.6px}.sm\:text-\[16\.5px\]{font-size:16.5px}.sm\:text-\[16px\]{font-size:16px}.sm\:text-\[2\.35rem\]{font-size:2.35rem}.sm\:text-\[2rem\]{font-size:2rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex{display:flex}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-1{bottom:0.25rem}.bottom-20{bottom:5rem}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-1\/2{left:50%}.left-6{left:1.5rem}.left-\[5px\]{left:5px}.right-0{right:0px}.top-0{top:0px}.top-1{top:0.25rem}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[120\]{z-index:120}.mx-auto{margin-left:auto;margin-right:auto}.my-1\.5{margin-top:0.375rem;margin-bottom:0.375rem}.-ml-\[18\.5px\]{margin-left:-18.5px}.mb-3{margin-bottom:0.75rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-1\.5{height:0.375rem}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-8{height:2rem}.h-full{height:100%}.max-h-\[55vh\]{max-height:55vh}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-2\.5{width:0.625rem}.w-44{width:11rem}.w-\[1\.5px\]{width:1.5px}.w-\[1px\]{width:1px}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[1200px\]{max-width:1200px}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-7{gap:1.75rem}.gap-x-4{column-gap:1rem}.gap-y-2{row-gap:0.5rem}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-\[\#241c15\]\/15{border-color:rgb(36 28 21 / 0.15)}.border-\[\#9e1c24\]{--tw-border-opacity:1;border-color:rgb(158 28 36 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]\/50{border-color:rgb(184 34 44 / 0.5)}.border-\[\#dfd3b8\]\/15{border-color:rgb(223 211 184 / 0.15)}.border-\[\#dfd3b8\]\/20{border-color:rgb(223 211 184 / 0.2)}.border-\[\#dfd3b8\]\/25{border-color:rgb(223 211 184 / 0.25)}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.bg-\[\#0d0a08\]{--tw-bg-opacity:1;background-color:rgb(13 10 8 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]{--tw-bg-opacity:1;background-color:rgb(24 19 16 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]\/95{background-color:rgb(24 19 16 / 0.95)}.bg-\[\#241c15\]\/\[0\.04\]{background-color:rgb(36 28 21 / 0.04)}.bg-\[\#9e1c24\]{--tw-bg-opacity:1;background-color:rgb(158 28 36 / var(--tw-bg-opacity, 1))}.bg-\[\#9e1c24\]\/25{background-color:rgb(158 28 36 / 0.25)}.bg-\[\#b8222c\]{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]{--tw-bg-opacity:1;background-color:rgb(200 188 164 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]\/50{background-color:rgb(200 188 164 / 0.5)}.bg-\[\#dfd3b8\]\/20{background-color:rgb(223 211 184 / 0.2)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pl-5{padding-left:1.25rem}.pt-0\.5{padding-top:0.125rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pl-4{padding-left:1rem}.text-left{text-align:left}.text-center{text-align:center}.-indent-4{text-indent:-1rem}.-indent-5{text-indent:-1.25rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[14px\]{font-size:14px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-snug{line-height:1.375}.tracking-\[0\.06em\]{letter-spacing:0.06em}.tracking-\[0\.16em\]{letter-spacing:0.16em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#241c15\]{--tw-text-opacity:1;color:rgb(36 28 21 / var(--tw-text-opacity, 1))}.text-\[\#594b3d\]{--tw-text-opacity:1;color:rgb(89 75 61 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]{--tw-text-opacity:1;color:rgb(200 188 164 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]\/20{color:rgb(200 188 164 / 0.2)}.text-\[\#c8bca4\]\/70{color:rgb(200 188 164 / 0.7)}.text-\[\#c8bca4\]\/80{color:rgb(200 188 164 / 0.8)}.text-\[\#c8bca4\]\/85{color:rgb(200 188 164 / 0.85)}.text-\[\#dfd3b8\]{--tw-text-opacity:1;color:rgb(223 211 184 / var(--tw-text-opacity, 1))}.text-\[\#dfd3b8\]\/80{color:rgb(223 211 184 / 0.8)}.text-\[\#e04852\]{--tw-text-opacity:1;color:rgb(224 72 82 / var(--tw-text-opacity, 1))}.text-\[\#e6dac0\]{--tw-text-opacity:1;color:rgb(230 218 192 / var(--tw-text-opacity, 1))}.text-\[\#ece2ce\]\/90{color:rgb(236 226 206 / 0.9)}.text-\[\#f3ead6\]{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.text-\[\#f8f2e4\]{--tw-text-opacity:1;color:rgb(248 242 228 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#9e1c24\]\/70{-webkit-text-decoration-color:rgb(158 28 36 / 0.7);text-decoration-color:rgb(158 28 36 / 0.7)}.underline-offset-4{text-underline-offset:4px}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-\[\#b8222c\]:hover{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.hover\:border-\[\#dfd3b8\]\/60:hover{border-color:rgb(223 211 184 / 0.6)}.hover\:bg-\[\#9e1c24\]\/50:hover{background-color:rgb(158 28 36 / 0.5)}.hover\:bg-\[\#b8222c\]:hover{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#c8bca4\]\/55:hover{color:rgb(200 188 164 / 0.55)}.hover\:text-\[\#f3ead6\]:hover{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-\[\#b8222c\]:focus{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:opacity-35:disabled{opacity:0.35}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:bottom-24{bottom:6rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[16px\]{font-size:16px}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex{display:flex}}</style></head>
 <body class="">
 
   <!-- Film Grain Overlay -->
@@ -1528,14 +1589,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <!-- PART II: ANTIQUE NOTEBOOK SPREADS                                     -->
   <!-- ===================================================================== -->
   <main id="journal-section">
-    <div class="w-full max-w-[1240px] mx-auto">
+    <div class="w-full max-w-[1200px] mx-auto">
       <!-- Top Center Spread Switcher Tabs: ONLY I, II, III, IV, V -->
-      <div class="flex items-center justify-center gap-2.5 mb-6" role="tablist" aria-label="Notebook Spreads">
-        <button type="button" data-spread="0" class="spread-tab-btn active font-antique-sc text-sm w-10 h-9 rounded">I</button>
-        <button type="button" data-spread="1" class="spread-tab-btn font-antique-sc text-sm w-10 h-9 rounded">II</button>
-        <button type="button" data-spread="2" class="spread-tab-btn font-antique-sc text-sm w-10 h-9 rounded">III</button>
-        <button type="button" data-spread="3" class="spread-tab-btn font-antique-sc text-sm w-10 h-9 rounded">IV</button>
-        <button type="button" data-spread="4" class="spread-tab-btn font-antique-sc text-sm w-10 h-9 rounded">V</button>
+      <div class="flex items-center justify-center gap-2.5 mb-3" role="tablist" aria-label="Notebook Spreads">
+        <button type="button" data-spread="0" class="spread-tab-btn active font-antique-sc text-sm w-10 h-8 rounded">I</button>
+        <button type="button" data-spread="1" class="spread-tab-btn font-antique-sc text-sm w-10 h-8 rounded">II</button>
+        <button type="button" data-spread="2" class="spread-tab-btn font-antique-sc text-sm w-10 h-8 rounded">III</button>
+        <button type="button" data-spread="3" class="spread-tab-btn font-antique-sc text-sm w-10 h-8 rounded">IV</button>
+        <button type="button" data-spread="4" class="spread-tab-btn font-antique-sc text-sm w-10 h-8 rounded">V</button>
       </div>
 
       <!-- Physical Weathered Hardcover Book -->
@@ -1554,14 +1615,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <!-- Left Page: Essay Prose -->
             <div class="page-left">
               <div>
-                <h1 class="font-antique text-[2.1rem] sm:text-[2.35rem] text-[#241c15] leading-[1.05] mb-1">
+                <h1 class="font-antique notebook-title text-[#241c15]">
                   Another Asterion
                 </h1>
-                <p class="font-antique italic text-[1rem] text-[#594b3d] leading-snug mb-3.5">
+                <p class="font-antique italic notebook-subtitle text-[#594b3d]">
                   Labyrinthine Space and the Architecture of Memory in <em>Lorelei and the Laser Eyes</em>
                 </p>
 
-                <div class="space-y-2.5 text-[15px] sm:text-[15.4px] leading-[1.48] text-[#241c15]">
+                <div class="notebook-prose">
                   <p class="drop-cap">
                     In Jorge Luis Borges’s 1947 short parable <em>The House of Asterion</em>, the writer reimagined the Cretan labyrinth. Abandoning the cliché of the conquering hero, he finds the voice of the Minotaur himself, beginning by recovering his true name: Asterion.
                   </p>
@@ -1580,7 +1641,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 </div>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
                 <span>I</span>
                 <span>01 / 05</span>
               </div>
@@ -1591,7 +1652,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div class="photo-grid photo-grid-three">
                 <!-- Fig 01: Borges — The House of Asterion (1947) -->
                 <figure class="photo-slot" style="grid-column: 1 / -1;" data-fig-id="fig-01" data-fig-label="Fig. 01" data-fig-title="The House of Asterion — Jorge Luis Borges (1947)">
-                  <div class="photo-media"><img src="assets/fig01.jpg" alt="The House of Asterion — Jorge Luis Borges (1947)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig01.jpg" alt="The House of Asterion — Jorge Luis Borges (1947)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-xs leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 01</span> — <em>The House of Asterion</em>, Jorge Luis Borges (1947).
@@ -1602,7 +1663,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
                 <!-- Fig 02: Hotel Letztes Jahr Exterior -->
                 <figure class="photo-slot" data-fig-id="fig-02" data-fig-label="Fig. 02" data-fig-title="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)">
-                  <div class="photo-media"><img src="assets/fig02.jpg" alt="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig02.jpg" alt="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
                   <figcaption class="slot-caption">
                     <div class="font-prose text-[11.5px] leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 02</span> — Hotel Letztes Jahr, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
@@ -1612,7 +1673,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
                 <!-- Fig 03: Ilya Kabakov (1990) -->
                 <figure class="photo-slot" data-fig-id="fig-03" data-fig-label="Fig. 03" data-fig-title="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)">
-                  <div class="photo-media"><img src="assets/fig03.jpg" alt="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig03.jpg" alt="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)" decoding="async"></div>
                   <figcaption class="slot-caption">
                     <div class="font-prose text-[11.5px] leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 03</span> — <em>Labyrinth (My Mother's Album)</em>, Ilya Kabakov (1990).
@@ -1627,7 +1688,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <article class="notebook-spread" data-spread-index="1">
             <!-- Left Page: Essay Prose -->
             <div class="page-left">
-              <div class="space-y-2.5 text-[15px] sm:text-[15.4px] leading-[1.48] text-[#241c15] pt-0.5">
+              <div class="notebook-prose pt-0.5">
                 <p class="drop-cap">
                   The aesthetic vision of <em>Lorelei and the Laser Eyes</em> is born at the intersection of European art film, Baroque architecture, and theatrical staging. Its name, <em>Hotel Letztes Jahr</em>, is an explicit homage to Alain Resnais and Alain Robbe-Grillet’s 1961 film <em>Last Year at Marienbad</em> (<em>L'Année dernière à Marienbad</em>), where nameless guests drift through symmetric Baroque halls caught in recursive loops of contested memory.
                 </p>
@@ -1645,7 +1706,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 </p>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
                 <span>II</span>
                 <span>02 / 05</span>
               </div>
@@ -1656,7 +1717,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div class="photo-grid photo-grid-three">
                 <!-- Fig 04: Resnais (1961) -->
                 <figure class="photo-slot" style="grid-column: 1 / -1;" data-fig-id="fig-04" data-fig-label="Fig. 04" data-fig-title="Last Year at Marienbad — Alain Resnais (1961)">
-                  <div class="photo-media"><img src="assets/fig04.jpg" alt="Last Year at Marienbad — Alain Resnais (1961)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig04.jpg" alt="Last Year at Marienbad — Alain Resnais (1961)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-xs leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 04</span> — <em>Last Year at Marienbad</em>, Alain Resnais (1961).
@@ -1667,7 +1728,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
                 <!-- Fig 05: Chiharu Shiota (2015) -->
                 <figure class="photo-slot" data-fig-id="fig-05" data-fig-label="Fig. 05" data-fig-title="The Key in the Hand — Chiharu Shiota (2015)">
-                  <div class="photo-media"><img src="assets/fig05.jpg" alt="The Key in the Hand — Chiharu Shiota (2015)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig05.jpg" alt="The Key in the Hand — Chiharu Shiota (2015)" decoding="async"></div>
                   <figcaption class="slot-caption">
                     <div class="font-prose text-[11.5px] leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 05</span> — <em>The Key in the Hand</em>, Chiharu Shiota (2015).
@@ -1677,7 +1738,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
                 <!-- Fig 06: Simogo Fixed Camera & Crimson Gaze -->
                 <figure class="photo-slot" data-fig-id="fig-06" data-fig-label="Fig. 06" data-fig-title="Fixed Camera &amp; Crimson Gaze, Lorelei and the Laser Eyes, Simogo (2024)">
-                  <div class="photo-media"><img src="assets/fig06.jpg" alt="Fixed Camera &amp; Crimson Gaze, Lorelei and the Laser Eyes, Simogo (2024)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig06.jpg" alt="Fixed Camera &amp; Crimson Gaze, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
                   <figcaption class="slot-caption">
                     <div class="font-prose text-[11.5px] leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 06</span> — Fixed Camera &amp; Crimson Gaze, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
@@ -1692,7 +1753,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <article class="notebook-spread" data-spread-index="2">
             <!-- Left Page: Essay Prose -->
             <div class="page-left">
-              <div class="space-y-3.5 text-[16px] sm:text-[16.5px] leading-[1.58] text-[#241c15] pt-1">
+              <div class="notebook-prose-relaxed pt-0.5">
                 <p class="drop-cap">
                   This architectural restraint binds spatial topology directly to gameplay built on observation and deduction. Early on, the player discovers printed architectural blueprints of each floor, yet the game deliberately refuses a modern "you are here" cursor or auto-updating mini-map. To orient oneself in <em>Hotel Letztes Jahr</em>, One must be as familiar with this building as one is with one’s own home: identifying Roman numerals above lintels, noting the orientation of marble busts, counting window panes, and matching the parquet flooring beneath one’s feet against the ink lines on paper.
                 </p>
@@ -1704,7 +1765,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 </p>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
                 <span>III</span>
                 <span>03 / 05</span>
               </div>
@@ -1715,7 +1776,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div class="photo-grid photo-grid-two">
                 <!-- Fig 07: Simogo Blueprint & Scale Model -->
                 <figure class="photo-slot" data-fig-id="fig-07" data-fig-label="Fig. 07" data-fig-title="Blueprint &amp; Scale Model, Lorelei and the Laser Eyes, Simogo (2024)">
-                  <div class="photo-media"><img src="assets/fig07.jpg" alt="Blueprint &amp; Scale Model, Lorelei and the Laser Eyes, Simogo (2024)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig07.jpg" alt="Blueprint &amp; Scale Model, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-xs leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 07</span> — Blueprint &amp; Scale Model, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
@@ -1726,7 +1787,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
                 <!-- Fig 08: Sir John Soane's Museum -->
                 <figure class="photo-slot" data-fig-id="fig-08" data-fig-label="Fig. 08" data-fig-title="Sir John Soane’s Museum — Sir John Soane (1813–1837), London">
-                  <div class="photo-media"><img src="assets/fig08.jpg" alt="Sir John Soane’s Museum — Sir John Soane (1813–1837), London" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig08.jpg" alt="Sir John Soane’s Museum — Sir John Soane (1813–1837), London" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-xs leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 08</span> — <em>Sir John Soane’s Museum</em>, London (1813–1837).
@@ -1742,14 +1803,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <article class="notebook-spread" data-spread-index="3">
             <!-- Left Page: Essay Prose -->
             <div class="page-left">
-              <div class="space-y-2.5 text-[15.2px] sm:text-[15.6px] leading-[1.49] text-[#241c15] pt-0.5">
+              <div class="notebook-prose pt-0.5">
                 <p class="drop-cap">
                   Within the broader history of video game spatial design, <em>Lorelei and the Laser Eyes</em> enters into direct dialogue with Shinji Mikami’s <em>Resident Evil</em> (1996) and its Spencer Mansion. Both share an identical structural grammar: fixed camera angles obscuring blind corners, a claustrophobic manor estate, and lock-and-key progression requiring continuous backtracking. Yet while <em>Resident Evil</em> weaponises the labyrinth to generate visceral terror amid dwindling ammunition, <em>Lorelei</em> strips away physical combat, transforming survival anxiety into pure curiosity. In this respect, it aligns with Jonathan Blow’s <em>The Witness</em> (2016). These architectural set pieces cease to be decorative backdrops, but further become the primary text that demands patience and reverence beyond mere reflex.
                 </p>
                 <p>
                   In the 1960 epilogue to <em>El Hacedor</em> (<em>The Maker</em>), Borges sketches a image of an elderly artisan spending a lifetime filling a space with provinces, kingdoms, rooms, instruments, and stars, only to discover at the moment of death that
                 </p>
-                <blockquote class="single-line-quote my-1.5 py-1.5 px-2.5 border-l-2 border-[#9e1c24] bg-[#241c15]/[0.04] italic font-antique text-[#241c15] text-center">
+                <blockquote class="single-line-quote my-1.5 py-1 px-2 border-l-2 border-[#9e1c24] bg-[#241c15]/[0.04] italic font-antique text-[#241c15] text-center">
                   “that patient labyrinth of lines traces the image of his own face”.
                 </blockquote>
                 <p>
@@ -1760,7 +1821,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 </p>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
                 <span>IV</span>
                 <span>04 / 05</span>
               </div>
@@ -1771,7 +1832,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div class="photo-grid photo-grid-four">
                 <!-- Fig 09: Resident Evil (1996) -->
                 <figure class="photo-slot" data-fig-id="fig-09" data-fig-label="Fig. 09" data-fig-title="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)">
-                  <div class="photo-media"><img src="assets/fig09.jpg" alt="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig09.jpg" alt="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)" decoding="async"></div>
                   <figcaption class="slot-caption">
                     <div class="font-prose text-[11.5px] leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 09</span> — <em>Resident Evil</em>, Capcom (1996).
@@ -1781,7 +1842,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
                 <!-- Fig 10: The Witness (2016) -->
                 <figure class="photo-slot" data-fig-id="fig-10" data-fig-label="Fig. 10" data-fig-title="The Witness — Jonathan Blow / Thekla, Inc. (2016)">
-                  <div class="photo-media"><img src="assets/fig10.jpg" alt="The Witness — Jonathan Blow / Thekla, Inc. (2016)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig10.jpg" alt="The Witness — Jonathan Blow / Thekla, Inc. (2016)" decoding="async"></div>
                   <figcaption class="slot-caption">
                     <div class="font-prose text-[11.5px] leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 10</span> — <em>The Witness</em>, Thekla, Inc. (2016).
@@ -1791,7 +1852,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
                 <!-- Fig 11: Borges — El Hacedor / The Maker (1960) -->
                 <figure class="photo-slot" data-fig-id="fig-11" data-fig-label="Fig. 11" data-fig-title="El Hacedor (The Maker) — Jorge Luis Borges (1960)">
-                  <div class="photo-media"><img src="assets/fig11.jpg" alt="El Hacedor (The Maker) — Jorge Luis Borges (1960)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig11.jpg" alt="El Hacedor (The Maker) — Jorge Luis Borges (1960)" decoding="async"></div>
                   <figcaption class="slot-caption">
                     <div class="font-prose text-[11.5px] leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 11</span> — <em>El Hacedor</em> (<em>The Maker</em>), Borges (1960).
@@ -1801,7 +1862,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
                 <!-- Fig 12: Red Maze Snow-Lit Courtyard Finale -->
                 <figure class="photo-slot" data-fig-id="fig-12" data-fig-label="Fig. 12" data-fig-title="The Centre of the Red Labyrinth, Lorelei and the Laser Eyes, Simogo (2024)">
-                  <div class="photo-media"><img src="assets/fig12.jpg" alt="The Centre of the Red Labyrinth, Lorelei and the Laser Eyes, Simogo (2024)" loading="lazy" decoding="async"></div>
+                  <div class="photo-media"><img src="assets/fig12.jpg" alt="The Centre of the Red Labyrinth, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
                   <figcaption class="slot-caption">
                     <div class="font-prose text-[11.5px] leading-snug">
                       <span class="font-antique-sc text-[#e04852]">Fig. 12</span> — The Centre of the Red Labyrinth, <em>Lorelei and the Laser Eyes</em>, Simogo (2024).
@@ -1817,29 +1878,28 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <!-- Left Page: Works Cited (Harvard Style) -->
             <div class="page-left">
               <div>
-                <h2 class="font-antique text-[1.85rem] sm:text-[2rem] text-[#241c15] leading-tight mb-3.5 pb-2 border-b border-[#241c15]/15">
+                <h2 class="font-antique notebook-ref-heading text-[#241c15] border-b border-[#241c15]/15">
                   Reference
                 </h2>
-                <ul id="spread-refs-list" class="space-y-2.5 text-[13.5px] sm:text-[14px] leading-[1.45] text-[#241c15]"></ul>
+                <ul id="spread-refs-list" class="notebook-refs text-[#241c15]"></ul>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
                 <span>V</span>
                 <span>05 / 05</span>
               </div>
             </div>
 
-            <!-- Right Page: List of Figures / Image References (Harvard Style) -->
             <!-- Right Page: Figure & Archival Source Notes -->
             <div class="page-right-text">
               <div>
-                <h2 class="font-antique text-[1.75rem] sm:text-[1.9rem] text-[#241c15] leading-tight mb-3.5 pb-2 border-b border-[#241c15]/15">
+                <h2 class="font-antique notebook-ref-heading text-[#241c15] border-b border-[#241c15]/15">
                   Figure &amp; Archival Source Notes
                 </h2>
-                <ul id="spread-image-refs-list" class="space-y-1.5 text-[12px] sm:text-[12.5px] leading-[1.38] text-[#241c15]"></ul>
+                <ul id="spread-image-refs-list" class="notebook-img-refs text-[#241c15]"></ul>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d]">
+              <div class="mt-2.5 pt-2 border-t border-[#241c15]/15 flex justify-between items-center font-antique-sc text-xs tracking-widest text-[#594b3d] shrink-0">
                 <span>Figures 01 – 12</span>
               </div>
             </div>
@@ -1848,7 +1908,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
 
       <!-- Bottom Notebook Navigation Controls -->
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 px-2">
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-3 px-2">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
           <!-- Discreet colophon mark to toggle hidden Author Mode (or press Shift+E) -->
           <button id="btn-secret-edit" type="button" aria-label="Toggle author controls" class="font-antique text-sm text-[#c8bca4]/20 hover:text-[#c8bca4]/55 transition-colors select-none px-1">
@@ -2233,6 +2293,71 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
 
       /**
+       * Automatically resolves .png / .jpg / .webp / .jpeg (and case/hyphen variants)
+       * inside ./assets/ if the initial extension returns 404.
+       */
+      function buildImageFallbackList(currentSrc, figId) {
+        if (!currentSrc || currentSrc.startsWith('data:') || currentSrc.startsWith('blob:')) return [];
+        const cleanSrc = currentSrc.split('?')[0];
+        const slashIdx = cleanSrc.lastIndexOf('/');
+        const dir = slashIdx >= 0 ? cleanSrc.slice(0, slashIdx + 1) : 'assets/';
+        const file = slashIdx >= 0 ? decodeURIComponent(cleanSrc.slice(slashIdx + 1)) : decodeURIComponent(cleanSrc);
+        const dotIdx = file.lastIndexOf('.');
+        const base = dotIdx > 0 ? file.slice(0, dotIdx) : file;
+
+        const baseVariants = [base];
+        if (figId) {
+          const compact = figId.replace('-', '');
+          const capCompact = compact.charAt(0).toUpperCase() + compact.slice(1);
+          [compact, figId, capCompact].forEach(v => {
+            if (!baseVariants.includes(v)) baseVariants.push(v);
+          });
+        }
+
+        const exts = ['.png', '.jpg', '.webp', '.jpeg', '.PNG', '.JPG', '.JPEG', '.WEBP'];
+        const candidates = [];
+        baseVariants.forEach(b => {
+          exts.forEach(ext => {
+            const url = dir + encodeURIComponent(b + ext);
+            if (url !== cleanSrc && !candidates.includes(url)) {
+              candidates.push(url);
+            }
+          });
+        });
+        return candidates;
+      }
+
+      function attachImageAutoFallback(img, figId) {
+        if (!img || img.dataset.fallbackBound === '1') return;
+        const initialSrc = img.getAttribute('src') || '';
+        if (!initialSrc || initialSrc.startsWith('data:') || initialSrc.startsWith('blob:')) return;
+
+        img.dataset.fallbackBound = '1';
+        const candidates = buildImageFallbackList(initialSrc, figId);
+        let attempt = 0;
+
+        function tryNext() {
+          if (attempt >= candidates.length) return;
+          const nextUrl = candidates[attempt++];
+          img.setAttribute('src', nextUrl);
+        }
+
+        img.addEventListener('error', tryNext);
+
+        // If the image already failed before the script ran, trigger fallback right away
+        if (img.complete && img.naturalWidth === 0) {
+          tryNext();
+        }
+      }
+
+      function initExportedAssetFallbacks() {
+        document.querySelectorAll('.photo-slot').forEach(slot => {
+          const img = slot.querySelector('.photo-media > img');
+          if (img) attachImageAutoFallback(img, slot.dataset.figId);
+        });
+      }
+
+      /**
        * Safely clones an <img> or <svg> node into the lightbox container.
        * Uses setAttribute('class', ...) instead of .className because SVGElement.className is read-only.
        */
@@ -2362,14 +2487,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           // If exporting for GitHub Pages (`assets/` folder), replace heavy Base64 data with lightweight external paths
           if (useAssetsFolder) {
             docClone.querySelectorAll('.photo-slot').forEach(slot => {
-              const assetName = slot.dataset.assetFile || getDefaultAssetFilename(slot);
+              const rawName = (slot.dataset.assetFile || getDefaultAssetFilename(slot)).replace(/^\.?\/?assets\//i, '');
               const mediaBox = slot.querySelector('.photo-media');
               if (mediaBox) {
                 mediaBox.innerHTML = '';
                 const img = document.createElement('img');
-                img.setAttribute('src', 'assets/' + encodeURIComponent(assetName));
+                img.setAttribute('src', 'assets/' + encodeURIComponent(rawName));
                 img.setAttribute('alt', slot.dataset.figTitle || '');
-                img.setAttribute('loading', 'lazy');
                 img.setAttribute('decoding', 'async');
                 mediaBox.appendChild(img);
               }
@@ -2377,8 +2501,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
             const bgmClone = docClone.querySelector('#bgm-audio');
             if (bgmClone) {
-              const bgmFileName = bgmAudio.dataset.assetFile || bgmAudio.dataset.defaultAsset || 'bgm.mp3';
-              bgmClone.setAttribute('src', 'assets/' + encodeURIComponent(bgmFileName));
+              const rawBgm = (bgmAudio.dataset.assetFile || bgmAudio.dataset.defaultAsset || 'bgm.mp3').replace(/^\.?\/?assets\//i, '');
+              bgmClone.setAttribute('src', 'assets/' + encodeURIComponent(rawBgm));
               bgmClone.setAttribute('preload', 'none');
             }
           }
@@ -2569,7 +2693,25 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         bgmAudio.addEventListener('play', () => updateBgmUI(true));
         bgmAudio.addEventListener('pause', () => updateBgmUI(false));
+
+        const bgmExtCandidates = ['.mp3', '.wav', '.ogg', '.m4a', '.MP3', '.WAV'];
+        let bgmFallbackIdx = 0;
         bgmAudio.addEventListener('error', () => {
+          const curSrc = bgmAudio.getAttribute('src') || '';
+          if (curSrc && !curSrc.startsWith('data:') && !curSrc.startsWith('blob:') && bgmFallbackIdx < bgmExtCandidates.length) {
+            const dot = curSrc.lastIndexOf('.');
+            const base = dot > 0 ? curSrc.slice(0, dot) : curSrc;
+            while (bgmFallbackIdx < bgmExtCandidates.length) {
+              const nextSrc = base + bgmExtCandidates[bgmFallbackIdx++];
+              if (nextSrc !== curSrc) {
+                bgmAudio.setAttribute('src', nextSrc);
+                bgmAudio.load();
+                const retryPlay = bgmAudio.play();
+                if (retryPlay && typeof retryPlay.catch === 'function') retryPlay.catch(() => {});
+                return;
+              }
+            }
+          }
           updateBgmUI(false);
           showToast('Audio file could not be decoded.');
         });
@@ -2578,10 +2720,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       /* -------------------------------------------------------------------
          8. INITIALIZE ON LOAD
       ------------------------------------------------------------------- */
+      initExportedAssetFallbacks();
+
       window.onload = function () {
         resizeSnow();
         updateScrollTarget();
         goToSpread(0);
+        initExportedAssetFallbacks();
         startIntroLoop();
       };
     })();
