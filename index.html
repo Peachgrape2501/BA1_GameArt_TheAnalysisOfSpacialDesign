@@ -470,6 +470,9 @@
     .photo-slot:hover .photo-media > svg {
       transform: scale(1.04);
     }
+    .photo-slot .photo-media > img[data-resolving="1"] {
+      opacity: 0;
+    }
 
     .slot-caption {
       position: absolute;
@@ -556,7 +559,7 @@
       opacity: 1;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-1{bottom:0.25rem}.bottom-20{bottom:5rem}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-1\/2{left:50%}.left-6{left:1.5rem}.left-\[5px\]{left:5px}.right-0{right:0px}.top-0{top:0px}.top-1{top:0.25rem}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[110\]{z-index:110}.z-\[120\]{z-index:120}.mx-auto{margin-left:auto;margin-right:auto}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.-ml-\[18\.5px\]{margin-left:-18.5px}.mb-2\.5{margin-bottom:0.625rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-5{margin-top:1.25rem}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-1\.5{height:0.375rem}.h-11{height:2.75rem}.h-2\.5{height:0.625rem}.h-7{height:1.75rem}.h-full{height:100%}.max-h-\[55vh\]{max-height:55vh}.max-h-\[88vh\]{max-height:88vh}.w-1\.5{width:0.375rem}.w-2\.5{width:0.625rem}.w-44{width:11rem}.w-\[1\.5px\]{width:1.5px}.w-\[1px\]{width:1px}.w-full{width:100%}.min-w-0{min-width:0px}.min-w-\[2\.1rem\]{min-width:2.1rem}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[1260px\]{max-width:1260px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-7{gap:1.75rem}.gap-x-3\.5{column-gap:0.875rem}.gap-x-4{column-gap:1rem}.gap-y-2{row-gap:0.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-\[\#241c15\]\/15{border-color:rgb(36 28 21 / 0.15)}.border-\[\#9e1c24\]{--tw-border-opacity:1;border-color:rgb(158 28 36 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.border-\[\#b8222c\]\/50{border-color:rgb(184 34 44 / 0.5)}.border-\[\#dfd3b8\]\/15{border-color:rgb(223 211 184 / 0.15)}.border-\[\#dfd3b8\]\/20{border-color:rgb(223 211 184 / 0.2)}.border-\[\#dfd3b8\]\/25{border-color:rgb(223 211 184 / 0.25)}.border-\[\#dfd3b8\]\/30{border-color:rgb(223 211 184 / 0.3)}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.bg-\[\#0d0a08\]{--tw-bg-opacity:1;background-color:rgb(13 10 8 / var(--tw-bg-opacity, 1))}.bg-\[\#120e0b\]{--tw-bg-opacity:1;background-color:rgb(18 14 11 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]{--tw-bg-opacity:1;background-color:rgb(24 19 16 / var(--tw-bg-opacity, 1))}.bg-\[\#181310\]\/95{background-color:rgb(24 19 16 / 0.95)}.bg-\[\#241c15\]\/\[0\.05\]{background-color:rgb(36 28 21 / 0.05)}.bg-\[\#9e1c24\]{--tw-bg-opacity:1;background-color:rgb(158 28 36 / var(--tw-bg-opacity, 1))}.bg-\[\#9e1c24\]\/25{background-color:rgb(158 28 36 / 0.25)}.bg-\[\#b8222c\]{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]{--tw-bg-opacity:1;background-color:rgb(200 188 164 / var(--tw-bg-opacity, 1))}.bg-\[\#c8bca4\]\/50{background-color:rgb(200 188 164 / 0.5)}.bg-\[\#dfd3b8\]\/20{background-color:rgb(223 211 184 / 0.2)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pl-5{padding-left:1.25rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pl-4{padding-left:1rem}.text-left{text-align:left}.text-center{text-align:center}.-indent-4{text-indent:-1rem}.-indent-5{text-indent:-1.25rem}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[14px\]{font-size:14px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-snug{line-height:1.375}.tracking-\[0\.06em\]{letter-spacing:0.06em}.tracking-\[0\.16em\]{letter-spacing:0.16em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#1e1610\]{--tw-text-opacity:1;color:rgb(30 22 16 / var(--tw-text-opacity, 1))}.text-\[\#1e1610\]\/0{color:rgb(30 22 16 / 0)}.text-\[\#554739\]{--tw-text-opacity:1;color:rgb(85 71 57 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]{--tw-text-opacity:1;color:rgb(200 188 164 / var(--tw-text-opacity, 1))}.text-\[\#c8bca4\]\/20{color:rgb(200 188 164 / 0.2)}.text-\[\#c8bca4\]\/70{color:rgb(200 188 164 / 0.7)}.text-\[\#c8bca4\]\/75{color:rgb(200 188 164 / 0.75)}.text-\[\#c8bca4\]\/80{color:rgb(200 188 164 / 0.8)}.text-\[\#c8bca4\]\/85{color:rgb(200 188 164 / 0.85)}.text-\[\#dfd3b8\]{--tw-text-opacity:1;color:rgb(223 211 184 / var(--tw-text-opacity, 1))}.text-\[\#dfd3b8\]\/80{color:rgb(223 211 184 / 0.8)}.text-\[\#e04852\]{--tw-text-opacity:1;color:rgb(224 72 82 / var(--tw-text-opacity, 1))}.text-\[\#e6dac0\]{--tw-text-opacity:1;color:rgb(230 218 192 / var(--tw-text-opacity, 1))}.text-\[\#ece2ce\]\/90{color:rgb(236 226 206 / 0.9)}.text-\[\#f3ead6\]{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.text-\[\#f8f2e4\]{--tw-text-opacity:1;color:rgb(248 242 228 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#9e1c24\]\/70{-webkit-text-decoration-color:rgb(158 28 36 / 0.7);text-decoration-color:rgb(158 28 36 / 0.7)}.underline-offset-4{text-underline-offset:4px}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-\[\#b8222c\]:hover{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.hover\:border-\[\#dfd3b8\]\/60:hover{border-color:rgb(223 211 184 / 0.6)}.hover\:bg-\[\#9e1c24\]\/50:hover{background-color:rgb(158 28 36 / 0.5)}.hover\:bg-\[\#b8222c\]:hover{--tw-bg-opacity:1;background-color:rgb(184 34 44 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#c8bca4\]\/55:hover{color:rgb(200 188 164 / 0.55)}.hover\:text-\[\#f3ead6\]:hover{--tw-text-opacity:1;color:rgb(243 234 214 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-\[\#b8222c\]:focus{--tw-border-opacity:1;border-color:rgb(184 34 44 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:opacity-35:disabled{opacity:0.35}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:bottom-24{bottom:6rem}.sm\:gap-2{gap:0.5rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[16px\]{font-size:16px}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex{display:flex}}</style></head>
+</head>
 <body class="">
 
   <!-- Film Grain Overlay -->
@@ -583,7 +586,7 @@
   </header>
 
   <!-- Hidden BGM Audio Element & Local Pickers -->
-  <audio id="bgm-audio" loop="" preload="none" data-default-asset="bgm.mp3" src="assets/bgm.mp3"></audio>
+  <audio id="bgm-audio" loop="" preload="none" data-default-asset="bgm.mp3" src="assets/bgm.mp3" data-asset-file="bgm.mp3"></audio>
   <input id="input-bgm-file" type="file" accept="audio/*" class="hidden">
   <input id="input-batch-assets" type="file" multiple="" accept="image/*,audio/*" class="hidden">
   <input id="input-single-asset-pick" type="file" accept="image/*,audio/*" class="hidden">
@@ -774,7 +777,7 @@
           </g>
 
           <!-- Open Antique Pocket Notebook -->
-          <g id="study-diary" style="transform-origin: 720px 465px;">
+          <g id="study-diary" style="transform-origin: 720px 465px; transform: scale(1.24);">
             <rect x="405" y="255" width="630" height="420" rx="10" fill="#1e1712" stroke="#3d3025" stroke-width="2"></rect>
             <rect x="422" y="270" width="296" height="390" rx="3" fill="#dfd3b8"></rect>
             <rect x="722" y="270" width="296" height="390" rx="3" fill="#d5c6a7"></rect>
@@ -802,7 +805,7 @@
       <aside class="hidden md:flex flex-col items-start fixed left-6 top-1/2 -translate-y-1/2 z-30 pointer-events-auto" id="ariadne-nav">
         <div class="relative flex flex-col gap-7 pl-5">
           <div class="absolute left-[5px] top-1 bottom-1 w-[1px] bg-[#dfd3b8]/20"></div>
-          <div id="ariadne-fill" class="absolute left-[5px] top-1 w-[1.5px] bg-[#b8222c]" style="height: 0%;"></div>
+          <div id="ariadne-fill" class="absolute left-[5px] top-1 w-[1.5px] bg-[#b8222c]" style="height: 100%;"></div>
 
           <button type="button" data-stage="0" class="stage-jump group flex items-center gap-3 text-left">
             <span class="ariadne-dot w-2.5 h-2.5 rounded-full bg-[#c8bca4] border border-black -ml-[18.5px]"></span>
@@ -891,7 +894,7 @@
             <div class="page-right">
               <div class="photo-grid photo-grid-one">
                 <!-- Fig 01: Borges — The House of Asterion (1947) -->
-                <figure class="photo-slot" data-fig-id="fig-01" data-fig-label="Fig. 01" data-fig-title="The House of Asterion — Jorge Luis Borges (1947)">
+                <figure class="photo-slot" data-fig-id="fig-01" data-fig-label="Fig. 01" data-fig-title="The House of Asterion — Jorge Luis Borges (1947)" data-asset-file="fig01.jpg">
                   <div class="photo-media"><img src="assets/fig01.jpg" alt="The House of Asterion — Jorge Luis Borges (1947)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -928,7 +931,7 @@
             <div class="page-right">
               <div class="photo-grid photo-grid-two">
                 <!-- Fig 02: Hotel Letztes Jahr Exterior -->
-                <figure class="photo-slot" data-fig-id="fig-02" data-fig-label="Fig. 02" data-fig-title="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)">
+                <figure class="photo-slot" data-fig-id="fig-02" data-fig-label="Fig. 02" data-fig-title="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)" data-asset-file="fig02.jpg">
                   <div class="photo-media"><img src="assets/fig02.jpg" alt="Hotel Letztes Jahr, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -939,7 +942,7 @@
                 </figure>
 
                 <!-- Fig 03: Ilya Kabakov (1990) -->
-                <figure class="photo-slot" data-fig-id="fig-03" data-fig-label="Fig. 03" data-fig-title="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)">
+                <figure class="photo-slot" data-fig-id="fig-03" data-fig-label="Fig. 03" data-fig-title="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)" data-asset-file="fig03.jpg">
                   <div class="photo-media"><img src="assets/fig03.jpg" alt="Labyrinth (My Mother's Album) — Ilya Kabakov (1990)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -976,7 +979,7 @@
             <div class="page-right">
               <div class="photo-grid photo-grid-two">
                 <!-- Fig 04: Resnais (1961) -->
-                <figure class="photo-slot" data-fig-id="fig-04" data-fig-label="Fig. 04" data-fig-title="Last Year at Marienbad — Alain Resnais (1961)">
+                <figure class="photo-slot" data-fig-id="fig-04" data-fig-label="Fig. 04" data-fig-title="Last Year at Marienbad — Alain Resnais (1961)" data-asset-file="fig04.jpg">
                   <div class="photo-media"><img src="assets/fig04.jpg" alt="Last Year at Marienbad — Alain Resnais (1961)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -987,7 +990,7 @@
                 </figure>
 
                 <!-- Fig 05: Chiharu Shiota (2015) -->
-                <figure class="photo-slot" data-fig-id="fig-05" data-fig-label="Fig. 05" data-fig-title="The Key in the Hand — Chiharu Shiota (2015)">
+                <figure class="photo-slot" data-fig-id="fig-05" data-fig-label="Fig. 05" data-fig-title="The Key in the Hand — Chiharu Shiota (2015)" data-asset-file="fig05.jpg">
                   <div class="photo-media"><img src="assets/fig05.jpg" alt="The Key in the Hand — Chiharu Shiota (2015)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -1021,7 +1024,7 @@
             <div class="page-right">
               <div class="photo-grid photo-grid-one">
                 <!-- Fig 06: Simogo Fixed Camera & Crimson Gaze -->
-                <figure class="photo-slot" data-fig-id="fig-06" data-fig-label="Fig. 06" data-fig-title="Fixed Camera &amp; Crimson Gaze, Lorelei and the Laser Eyes, Simogo (2024)">
+                <figure class="photo-slot" data-fig-id="fig-06" data-fig-label="Fig. 06" data-fig-title="Fixed Camera &amp; Crimson Gaze, Lorelei and the Laser Eyes, Simogo (2024)" data-asset-file="fig06.jpg">
                   <div class="photo-media"><img src="assets/fig06.jpg" alt="Fixed Camera &amp; Crimson Gaze, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -1055,7 +1058,7 @@
             <div class="page-right">
               <div class="photo-grid photo-grid-one">
                 <!-- Fig 07: Simogo Blueprint & Scale Model -->
-                <figure class="photo-slot" data-fig-id="fig-07" data-fig-label="Fig. 07" data-fig-title="Blueprint &amp; Scale Model, Lorelei and the Laser Eyes, Simogo (2024)">
+                <figure class="photo-slot" data-fig-id="fig-07" data-fig-label="Fig. 07" data-fig-title="Blueprint &amp; Scale Model, Lorelei and the Laser Eyes, Simogo (2024)" data-asset-file="fig07.jpg">
                   <div class="photo-media"><img src="assets/fig07.jpg" alt="Blueprint &amp; Scale Model, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -1087,7 +1090,7 @@
             <div class="page-right">
               <div class="photo-grid photo-grid-one">
                 <!-- Fig 08: Sir John Soane's Museum -->
-                <figure class="photo-slot" data-fig-id="fig-08" data-fig-label="Fig. 08" data-fig-title="Sir John Soane’s Museum — Sir John Soane (1813–1837), London">
+                <figure class="photo-slot" data-fig-id="fig-08" data-fig-label="Fig. 08" data-fig-title="Sir John Soane’s Museum — Sir John Soane (1813–1837), London" data-asset-file="fig08.jpg">
                   <div class="photo-media"><img src="assets/fig08.jpg" alt="Sir John Soane’s Museum — Sir John Soane (1813–1837), London" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -1118,7 +1121,7 @@
             <div class="page-right">
               <div class="photo-grid photo-grid-two">
                 <!-- Fig 09: Resident Evil (1996) -->
-                <figure class="photo-slot" data-fig-id="fig-09" data-fig-label="Fig. 09" data-fig-title="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)">
+                <figure class="photo-slot" data-fig-id="fig-09" data-fig-label="Fig. 09" data-fig-title="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)" data-asset-file="fig09.jpg">
                   <div class="photo-media"><img src="assets/fig09.jpg" alt="Spencer Mansion — Capcom / Shinji Mikami (Resident Evil, 1996)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -1129,7 +1132,7 @@
                 </figure>
 
                 <!-- Fig 10: The Witness (2016) -->
-                <figure class="photo-slot" data-fig-id="fig-10" data-fig-label="Fig. 10" data-fig-title="The Witness — Jonathan Blow / Thekla, Inc. (2016)">
+                <figure class="photo-slot" data-fig-id="fig-10" data-fig-label="Fig. 10" data-fig-title="The Witness — Jonathan Blow / Thekla, Inc. (2016)" data-asset-file="fig10.jpg">
                   <div class="photo-media"><img src="assets/fig10.jpg" alt="The Witness — Jonathan Blow / Thekla, Inc. (2016)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -1164,7 +1167,7 @@
             <div class="page-right">
               <div class="photo-grid photo-grid-one">
                 <!-- Fig 11: Borges — El Hacedor / The Maker (1960) -->
-                <figure class="photo-slot" data-fig-id="fig-11" data-fig-label="Fig. 11" data-fig-title="El Hacedor (The Maker) — Jorge Luis Borges (1960)">
+                <figure class="photo-slot" data-fig-id="fig-11" data-fig-label="Fig. 11" data-fig-title="El Hacedor (The Maker) — Jorge Luis Borges (1960)" data-asset-file="fig11.jpg">
                   <div class="photo-media"><img src="assets/fig11.jpg" alt="El Hacedor (The Maker) — Jorge Luis Borges (1960)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -1198,7 +1201,7 @@
             <div class="page-right">
               <div class="photo-grid photo-grid-one">
                 <!-- Fig 12: Red Maze Snow-Lit Courtyard Finale -->
-                <figure class="photo-slot" data-fig-id="fig-12" data-fig-label="Fig. 12" data-fig-title="The Centre of the Red Labyrinth, Lorelei and the Laser Eyes, Simogo (2024)">
+                <figure class="photo-slot" data-fig-id="fig-12" data-fig-label="Fig. 12" data-fig-title="The Centre of the Red Labyrinth, Lorelei and the Laser Eyes, Simogo (2024)" data-asset-file="fig12.jpg">
                   <div class="photo-media"><img src="assets/fig12.jpg" alt="The Centre of the Red Labyrinth, Lorelei and the Laser Eyes, Simogo (2024)" decoding="async"></div>
                   <figcaption class="slot-caption flex items-end justify-between gap-3">
                     <div class="font-prose text-sm leading-snug">
@@ -1305,10 +1308,10 @@
           </div>
         </div>
         <div class="flex items-center gap-3">
-          <button id="btn-prev-bottom" type="button" class="font-antique-sc text-xs tracking-wider px-4 py-1.5 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white disabled:opacity-35 transition-colors">
+          <button id="btn-prev-bottom" type="button" class="font-antique-sc text-xs tracking-wider px-4 py-1.5 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white disabled:opacity-35 transition-colors" disabled="">
             ← Previous
           </button>
-          <button id="btn-next-bottom" type="button" class="font-antique-sc text-xs tracking-wider px-4 py-1.5 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white disabled:opacity-35 transition-colors" disabled="">
+          <button id="btn-next-bottom" type="button" class="font-antique-sc text-xs tracking-wider px-4 py-1.5 rounded border border-[#dfd3b8]/25 text-[#dfd3b8] hover:border-[#b8222c] hover:text-white disabled:opacity-35 transition-colors">
             Next →
           </button>
         </div>
@@ -1379,6 +1382,14 @@
         </button>
         <button id="btn-export-index-assets" type="button" class="font-antique-sc text-xs tracking-wider px-3.5 py-2 rounded border border-[#b8222c] bg-[#9e1c24]/25 text-[#f8f2e4] hover:bg-[#9e1c24]/50 transition-colors">
           Download index.html (assets/)
+        </button>
+      </div>
+
+      <div class="px-5 py-2.5 bg-[#15100d] border-b border-[#dfd3b8]/15 flex flex-wrap items-center gap-2 shrink-0">
+        <span class="font-prose text-xs text-[#c8bca4]/80 shrink-0">Or sync exact filenames from GitHub:</span>
+        <input id="input-github-repo" type="text" placeholder="https://username.github.io/repo/ or username/repo" class="flex-1 min-w-[200px] bg-[#0b0907] border border-[#dfd3b8]/25 rounded px-2.5 py-1 text-[#f3ead6] font-mono text-[11px] focus:outline-none focus:border-[#b8222c]">
+        <button id="btn-sync-github" type="button" class="font-antique-sc text-[11px] tracking-wider px-3 py-1 rounded border border-[#dfd3b8]/30 text-[#f3ead6] hover:border-[#b8222c] hover:text-white transition-colors shrink-0">
+          Sync from GitHub
         </button>
       </div>
 
@@ -1641,6 +1652,7 @@
         spreadTabs.forEach((tab, i) => tab.classList.toggle('active', i === currentSpread));
         btnPrevBottom.disabled = currentSpread === 0;
         btnNextBottom.disabled = currentSpread === spreads.length - 1;
+        ensureSpreadImagesLoaded(spreads[currentSpread]);
       }
 
       spreadTabs.forEach(t => t.addEventListener('click', () => goToSpread(Number(t.dataset.spread))));
@@ -1705,28 +1717,93 @@
         return m ? parseInt(m[1], 10) : 0;
       }
 
-      // Layer 2: Automatic GitHub Pages `assets/` directory discovery via GitHub REST API (cached once)
+      // Parse owner/repo from current github.io URL or user-entered repo/Pages URL
+      function parseGithubOwnerRepo(inputStr) {
+        const raw = String(inputStr || '').trim();
+        if (!raw) {
+          const host = window.location.hostname || '';
+          if (!host.endsWith('.github.io')) return null;
+          const owner = host.split('.')[0];
+          const pathParts = window.location.pathname.split('/').filter(Boolean);
+          const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
+          return { owner, repo };
+        }
+        try {
+          if (/^https?:\/\//i.test(raw)) {
+            const u = new URL(raw);
+            if (u.hostname.endsWith('.github.io')) {
+              const owner = u.hostname.split('.')[0];
+              const parts = u.pathname.split('/').filter(Boolean);
+              return { owner, repo: parts[0] || `${owner}.github.io` };
+            }
+            if (u.hostname.includes('github.com')) {
+              const parts = u.pathname.split('/').filter(Boolean);
+              if (parts.length >= 2) return { owner: parts[0], repo: parts[1].replace(/\.git$/i, '') };
+            }
+          } else {
+            const parts = raw.replace(/^\/+|\/+$/g, '').split('/');
+            if (parts.length >= 2) return { owner: parts[0], repo: parts[1].replace(/\.git$/i, '') };
+          }
+        } catch (err) {
+          return null;
+        }
+        return null;
+      }
+
+      // Layer 2: Cached GitHub `assets/` directory discovery (24h localStorage cache + 2.5s timeout to prevent rate-limit stalls)
       let githubAssetsPromise = null;
-      function fetchGithubAssetsListing() {
-        if (githubAssetsPromise) return githubAssetsPromise;
-        githubAssetsPromise = (async () => {
+      function fetchGithubAssetsListing(customRepoInput = '', forceRefresh = false) {
+        const info = parseGithubOwnerRepo(customRepoInput);
+        if (!info) return Promise.resolve([]);
+
+        if (!customRepoInput && !forceRefresh && githubAssetsPromise) {
+          return githubAssetsPromise;
+        }
+
+        const cacheKey = `asterion_gh_assets_${info.owner}_${info.repo}`;
+        if (!forceRefresh) {
           try {
-            const host = window.location.hostname || '';
-            if (!host.endsWith('.github.io')) return [];
-            const owner = host.split('.')[0];
-            const pathParts = window.location.pathname.split('/').filter(Boolean);
-            const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
-            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/assets`;
-            const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github.v3+json' } });
+            const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+            if (cached && Array.isArray(cached.files) && cached.files.length > 0 && (Date.now() - cached.ts) < 24 * 60 * 60 * 1000) {
+              return Promise.resolve(cached.files);
+            }
+          } catch (err) {
+            // Ignore storage access errors in private browsing
+          }
+        }
+
+        const reqPromise = (async () => {
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = controller ? setTimeout(() => controller.abort(), 2500) : null;
+          try {
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(info.owner)}/${encodeURIComponent(info.repo)}/contents/assets`;
+            const res = await fetch(apiUrl, {
+              headers: { Accept: 'application/vnd.github.v3+json' },
+              signal: controller ? controller.signal : undefined
+            });
             if (!res.ok) return [];
             const data = await res.json();
             if (!Array.isArray(data)) return [];
-            return data.filter(item => item && item.type === 'file').map(item => item.name);
+            const files = data.filter(item => item && item.type === 'file').map(item => item.name);
+            if (files.length > 0) {
+              try {
+                localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), files }));
+              } catch (err) {
+                // Ignore quota errors
+              }
+            }
+            return files;
           } catch (err) {
             return [];
+          } finally {
+            if (timer) clearTimeout(timer);
           }
         })();
-        return githubAssetsPromise;
+
+        if (!customRepoInput) {
+          githubAssetsPromise = reqPromise;
+        }
+        return reqPromise;
       }
 
       function matchFilenameForFig(fileList, figId) {
@@ -1752,8 +1829,15 @@
         return audioFiles.find(n => /bgm|music|audio|theme|sound/i.test(n)) || audioFiles[0];
       }
 
-      function buildImageFallbackList(currentSrc, figId) {
-        if (!currentSrc || currentSrc.startsWith('data:') || currentSrc.startsWith('blob:')) return [];
+      /**
+       * Builds a prioritized fallback list:
+       *  - fastCandidates: direct extension swaps on the exact base name & compact figXX/figX (tried FIRST, zero API dependency)
+       *  - deepCandidates: uppercase & hyphen/underscore variants (tried only if fast + GitHub API both miss)
+       */
+      function buildImageFallbackLists(currentSrc, figId) {
+        if (!currentSrc || currentSrc.startsWith('data:') || currentSrc.startsWith('blob:')) {
+          return { fastCandidates: [], deepCandidates: [] };
+        }
         const cleanSrc = currentSrc.split('?')[0];
         const slashIdx = cleanSrc.lastIndexOf('/');
         const dir = slashIdx >= 0 ? cleanSrc.slice(0, slashIdx + 1) : 'assets/';
@@ -1763,31 +1847,28 @@
 
         const num = getFigNumber(figId);
         const pad2 = String(num).padStart(2, '0');
-        const baseVariants = [base];
-        [
-          `fig${pad2}`,
-          `fig-${pad2}`,
-          `fig_${pad2}`,
-          `Fig${pad2}`,
-          `fig${num}`,
-          `Fig ${pad2}`,
-          `${pad2}`,
-          `${num}`
-        ].forEach(v => {
-          if (v && !baseVariants.includes(v)) baseVariants.push(v);
+        const fastCandidates = [];
+        const deepCandidates = [];
+
+        function pushUnique(arr, name) {
+          const url = dir + encodeURIComponent(name);
+          if (url !== cleanSrc && !fastCandidates.includes(url) && !deepCandidates.includes(url)) {
+            arr.push(url);
+          }
+        }
+
+        // Fast pass: most common extensions on current base, then fig0X / figX
+        ['.png', '.jpg', '.jpeg', '.webp', '.PNG', '.JPG'].forEach(ext => pushUnique(fastCandidates, base + ext));
+        [`fig${pad2}`, `fig${num}`].forEach(b => {
+          ['.png', '.jpg', '.jpeg', '.webp'].forEach(ext => pushUnique(fastCandidates, b + ext));
         });
 
-        const exts = ['.png', '.jpg', '.webp', '.jpeg', '.PNG', '.JPG', '.JPEG', '.WEBP'];
-        const candidates = [];
-        baseVariants.forEach(b => {
-          exts.forEach(ext => {
-            const url = dir + encodeURIComponent(b + ext);
-            if (url !== cleanSrc && !candidates.includes(url)) {
-              candidates.push(url);
-            }
-          });
+        // Deep pass: secondary naming & uppercase variants
+        [`Fig${pad2}`, `fig-${pad2}`, `fig_${pad2}`, `Fig ${pad2}`, `${pad2}`, `${num}`].forEach(b => {
+          ['.png', '.jpg', '.jpeg', '.webp', '.PNG', '.JPG', '.JPEG', '.WEBP'].forEach(ext => pushUnique(deepCandidates, b + ext));
         });
-        return candidates;
+
+        return { fastCandidates, deepCandidates };
       }
 
       function attachImageAutoFallback(img, slot) {
@@ -1797,12 +1878,31 @@
 
         img.dataset.fallbackBound = '1';
         const figId = slot.dataset.figId;
-        const candidates = buildImageFallbackList(initialSrc, figId);
-        let attempt = 0;
+        const { fastCandidates, deepCandidates } = buildImageFallbackLists(initialSrc, figId);
+        let fastIdx = 0;
+        let deepIdx = 0;
         let triedGithubApi = false;
+        let handlingError = false;
+
+        img.addEventListener('load', () => {
+          handlingError = false;
+          img.removeAttribute('data-resolving');
+        });
 
         async function handleLoadError() {
-          // Try GitHub Pages repo API first for exact real filename match
+          if (handlingError) return;
+          handlingError = true;
+          img.setAttribute('data-resolving', '1');
+
+          // Step 1: Try fast direct extension swaps first (instant, never blocked by GitHub API rate limits)
+          if (fastIdx < fastCandidates.length) {
+            const nextFast = fastCandidates[fastIdx++];
+            handlingError = false;
+            img.setAttribute('src', nextFast);
+            return;
+          }
+
+          // Step 2: Query cached GitHub `assets/` listing for custom filenames
           if (!triedGithubApi && window.location.hostname.endsWith('.github.io')) {
             triedGithubApi = true;
             const repoFiles = await fetchGithubAssetsListing();
@@ -1811,19 +1911,24 @@
               const matchedUrl = 'assets/' + encodeURIComponent(exactMatch);
               if (img.getAttribute('src') !== matchedUrl) {
                 slot.dataset.assetFile = exactMatch;
+                handlingError = false;
                 img.setAttribute('src', matchedUrl);
                 return;
               }
             }
           }
 
-          // Fallback through extension & naming variants
-          if (attempt < candidates.length) {
-            img.setAttribute('src', candidates[attempt++]);
+          // Step 3: Deep naming variants fallback
+          if (deepIdx < deepCandidates.length) {
+            const nextDeep = deepCandidates[deepIdx++];
+            handlingError = false;
+            img.setAttribute('src', nextDeep);
             return;
           }
 
-          // Final graceful fallback: restore clean SVG illustration instead of broken icon
+          // Step 4: Exhausted all candidates — reveal clean SVG placeholder if available
+          handlingError = false;
+          img.removeAttribute('data-resolving');
           const fallbackSvg = originalPlaceholders.get(figId);
           const mediaBox = slot.querySelector('.photo-media');
           if (fallbackSvg && mediaBox && !fallbackSvg.includes('<img')) {
@@ -1832,10 +1937,24 @@
         }
 
         img.addEventListener('error', handleLoadError);
+        img._retryFallback = handleLoadError;
 
         if (img.complete && img.naturalWidth === 0) {
           handleLoadError();
         }
+      }
+
+      function ensureSpreadImagesLoaded(spreadEl) {
+        if (!spreadEl) return;
+        spreadEl.querySelectorAll('.photo-slot').forEach(slot => {
+          const img = slot.querySelector('.photo-media > img');
+          if (!img) return;
+          if (img.dataset.fallbackBound !== '1') {
+            attachImageAutoFallback(img, slot);
+          } else if (img.complete && img.naturalWidth === 0 && typeof img._retryFallback === 'function') {
+            img._retryFallback();
+          }
+        });
       }
 
       function initExportedAssetFallbacks() {
@@ -1976,6 +2095,8 @@
       const btnBatchSelect = document.getElementById('btn-batch-select');
       const inputBatchAssets = document.getElementById('input-batch-assets');
       const inputSingleAssetPick = document.getElementById('input-single-asset-pick');
+      const inputGithubRepo = document.getElementById('input-github-repo');
+      const btnSyncGithub = document.getElementById('btn-sync-github');
       const assetsChecklistBody = document.getElementById('assets-checklist-body');
       let singlePickTarget = null;
 
@@ -2078,6 +2199,10 @@
 
       if (btnOpenAssetsMgr) {
         btnOpenAssetsMgr.addEventListener('click', () => {
+          if (inputGithubRepo && !inputGithubRepo.value) {
+            const detected = parseGithubOwnerRepo('');
+            if (detected) inputGithubRepo.value = `${detected.owner}/${detected.repo}`;
+          }
           renderAssetsChecklist();
           assetsModal.classList.remove('hidden');
           assetsModal.classList.add('flex');
@@ -2087,6 +2212,43 @@
       assetsModal.addEventListener('click', e => {
         if (e.target === assetsModal) closeAllModals();
       });
+
+      if (btnSyncGithub && inputGithubRepo) {
+        btnSyncGithub.addEventListener('click', async () => {
+          const repoStr = inputGithubRepo.value.trim();
+          const parsed = parseGithubOwnerRepo(repoStr);
+          if (!parsed) {
+            showToast('Enter your GitHub Pages URL or "username/repo" first.');
+            return;
+          }
+          btnSyncGithub.disabled = true;
+          btnSyncGithub.textContent = 'Syncing...';
+          try {
+            const repoFiles = await fetchGithubAssetsListing(repoStr, true);
+            if (!repoFiles.length) {
+              showToast('Could not list assets/ (check repo name, public visibility, or API rate limit).');
+              return;
+            }
+            let matchedFigs = 0;
+            allPhotoSlots.forEach(slot => {
+              const hit = matchFilenameForFig(repoFiles, slot.dataset.figId);
+              if (hit) {
+                slot.dataset.assetFile = hit;
+                matchedFigs++;
+              }
+            });
+            const audioHit = matchFilenameForAudio(repoFiles);
+            if (audioHit) {
+              bgmAudio.dataset.assetFile = audioHit;
+            }
+            renderAssetsChecklist();
+            showToast(`Synced ${matchedFigs}/12 figures${audioHit ? ' + BGM' : ''} from ${parsed.owner}/${parsed.repo}/assets.`);
+          } finally {
+            btnSyncGithub.disabled = false;
+            btnSyncGithub.textContent = 'Sync from GitHub';
+          }
+        });
+      }
 
       if (btnBatchSelect && inputBatchAssets) {
         btnBatchSelect.addEventListener('click', () => inputBatchAssets.click());
@@ -2153,6 +2315,13 @@
           // Strip any preview-environment injected scripts so exported HTML is spotless
           docClone.querySelectorAll('[data-bard-client-injected]').forEach(el => el.remove());
 
+          // Strip Tailwind CDN's runtime-injected style sheet so exported file stays clean & fresh
+          docClone.querySelectorAll('head style').forEach(st => {
+            if (st.textContent && st.textContent.includes('tailwindcss')) {
+              st.remove();
+            }
+          });
+
           // Always export in spotless Presentation Mode
           const bodyClone = docClone.querySelector('body');
           if (bodyClone) bodyClone.classList.remove('edit-mode');
@@ -2181,6 +2350,7 @@
           if (useAssetsFolder) {
             docClone.querySelectorAll('.photo-slot').forEach(slot => {
               const rawName = (slot.dataset.assetFile || getDefaultAssetFilename(slot)).replace(/^\.?\/?assets\//i, '');
+              slot.setAttribute('data-asset-file', rawName);
               const mediaBox = slot.querySelector('.photo-media');
               if (mediaBox) {
                 mediaBox.innerHTML = '';
@@ -2195,6 +2365,7 @@
             const bgmClone = docClone.querySelector('#bgm-audio');
             if (bgmClone) {
               const rawBgm = (bgmAudio.dataset.assetFile || bgmAudio.dataset.defaultAsset || 'bgm.mp3').replace(/^\.?\/?assets\//i, '');
+              bgmClone.setAttribute('data-asset-file', rawBgm);
               bgmClone.setAttribute('src', 'assets/' + encodeURIComponent(rawBgm));
               bgmClone.setAttribute('preload', 'none');
             }
@@ -2210,13 +2381,13 @@
             if (el) el.removeAttribute('transform');
           });
           const studyDiaryClone = docClone.querySelector('#study-diary');
-          if (studyDiaryClone) studyDiaryClone.setAttribute('style', 'transform-origin: 720px 465px;');
-          const ariadneFillClone = docClone.querySelector('#ariadne-fill');
-          if (ariadneFillClone) ariadneFillClone.setAttribute('style', 'height: 0%;');
-
-          // Reset notebook to Spread I
+          // Reset notebook to Spread I and button states cleanly
           docClone.querySelectorAll('.notebook-spread').forEach((sp, idx) => sp.classList.toggle('active', idx === 0));
           docClone.querySelectorAll('.spread-tab-btn').forEach((tab, idx) => tab.classList.toggle('active', idx === 0));
+          const prevClone = docClone.querySelector('#btn-prev-bottom');
+          if (prevClone) prevClone.setAttribute('disabled', '');
+          const nextClone = docClone.querySelector('#btn-next-bottom');
+          if (nextClone) nextClone.removeAttribute('disabled');
 
           // Reset BGM button & toast state
           const bgmLabelClone = docClone.querySelector('#bgm-label');
